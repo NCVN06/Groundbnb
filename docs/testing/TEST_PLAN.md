@@ -25,12 +25,12 @@
 
 
 
-**Equipo / empresa:**  Groundbnb
-**Repositorio:** github.com/NCVN06/Groundbnb
-**Versión del documento:** 0.5  
-**Responsable de mantener el plan:** Pedro Jesús
-**Sprint / iteración actual:** 7  
-**Última actualización:** 18/11/2026
+**Equipo / empresa:**  Groundbnb \
+**Repositorio:** github.com/NCVN06/Groundbnb \
+**Versión del documento:** 0.5  \
+**Responsable de mantener el plan:** Pedro Jesús \
+**Sprint / iteración actual:** 7  \
+**Última actualización:** 18/11/2026 \
 
 
 ---
@@ -144,10 +144,10 @@ Funcionalidades modificadas o susceptibles de regresión.
 
 
 
-**Válido:** comprueba comportamiento esperado con datos correctos.
-**Inválido:** comprueba que una entrada o situación incorrecta se trata de forma controlada.
-**Límite:** comprueba valores frontera o casos especialmente sensibles.
-**Regresión:** protege un comportamiento ante cambios futuros.
+**Válido:** comprueba comportamiento esperado con datos correctos. \
+**Inválido:** comprueba que una entrada o situación incorrecta se trata de forma controlada. \
+**Límite:** comprueba valores frontera o casos especialmente sensibles. \
+**Regresión:** protege un comportamiento ante cambios futuros. \
 
 
 ---
@@ -249,15 +249,15 @@ ser repetibles desde Maven.
 
 
 
-[x] Las pruebas están relacionadas con requisitos, criterios o comportamientos relevantes.
-[x] Existen casos válidos, inválidos y límite cuando corresponda.
-[x] Las aserciones comprueban resultados significativos.
-[x] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
-[X] No existen pruebas vacías o que siempre pasen.
-[X] No se mezclan demasiados objetivos no relacionados en una misma prueba.
-[X] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
-[X] El equipo comprende qué protege cada prueba relevante.
-[X] Las pruebas pueden ejecutarse de forma reproducible con Maven.
+- [x] Las pruebas están relacionadas con requisitos, criterios o comportamientos relevantes. 
+- [x] Existen casos válidos, inválidos y límite cuando corresponda. 
+- [x] Las aserciones comprueban resultados significativos. 
+- [x] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido. 
+- [X] No existen pruebas vacías o que siempre pasen. 
+- [X] No se mezclan demasiados objetivos no relacionados en una misma prueba. 
+- [X] Se han detectado y corregido pruebas frágiles cuando ha sido necesario. 
+- [X] El equipo comprende qué protege cada prueba relevante. 
+- [X] Las pruebas pueden ejecutarse de forma reproducible con Maven. 
 
 ### Pruebas frágiles, débiles o poco significativas detectadas
 
@@ -283,13 +283,13 @@ ser repetibles desde Maven.
 
 
 
-**Prueba seleccionada:** (src/main/test/java/es/uclm/rental_platfom/InitialPropertyDataLoaderTests.java)
-**Comportamiento protegido:** Comprobar que la persistencia simulada funciona creando 5 propiedades al arrancar el programa. 
-**Defecto introducido:** Crear solo 4 propiedades en vez de 5.
-**Resultado esperado:**  Debe fallar al realizar la comprobación "assertTrue(homes=>5)".
-**¿La prueba falló?:** Sí. ![alt text](DefectoDeliberado.png)
-**Corrección realizada:** Implementar nuevamente la propiedad eliminada.
-**Resultado después de corregir:**  BUILD SUCCESS
+**Prueba seleccionada:** (src/main/test/java/es/uclm/rental_platfom/InitialPropertyDataLoaderTests.java) \
+**Comportamiento protegido:** Comprobar que la persistencia simulada funciona creando 5 propiedades al arrancar el programa. \ 
+**Defecto introducido:** Crear solo 4 propiedades en vez de 5. \
+**Resultado esperado:**  Debe fallar al realizar la comprobación "assertTrue(homes=>5)". \
+**¿La prueba falló?:** Sí. ![alt text](DefectoDeliberado.png) \
+**Corrección realizada:** Implementar nuevamente la propiedad eliminada. \
+**Resultado después de corregir:**  BUILD SUCCESS \
 
 
 ### Evidencia de ejecución
@@ -306,9 +306,9 @@ ser repetibles desde Maven.
 
 
 
-**Resultado antes del defecto:** BUILD SUCCESS
-**Resultado con el defecto:**  BUILD FAILURE
-**Resultado tras la corrección:**  BUILD SUCCESS
+**Resultado antes del defecto:** BUILD SUCCESS \
+**Resultado con el defecto:**  BUILD FAILURE \
+**Resultado tras la corrección:**  BUILD SUCCESS \
 
 
 > La finalidad no es romper el proyecto sin motivo, sino demostrar que la prueba puede detectar el defecto que afirma proteger.
@@ -341,19 +341,19 @@ ser repetibles desde Maven.
 
 
 
-[X] El conjunto de pruebas puede ejecutarse desde Maven.
-[X] El build completo finaliza correctamente.
-[X] Los fallos existentes están identificados y documentados.
-[X] No existen pruebas deshabilitadas o eliminadas únicamente para obtener un build verde.
-
+- [X] El conjunto de pruebas puede ejecutarse desde Maven. 
+- [X] El build completo finaliza correctamente. 
+- [X] Los fallos existentes están identificados y documentados. 
+- [X] No existen pruebas deshabilitadas o eliminadas únicamente para obtener un build verde. 
+ 
 
 ### Última ejecución
 
 
 
-**Fecha:** 18-11-2026  
-**Resultado:**  BUID SUCCESS
-**Incidencias:**  Ninguna
+**Fecha:** 28-11-2026  \
+**Resultado:**  BUILD SUCCESS \
+**Incidencias:**  Ninguna \
 
 ---
 
@@ -379,9 +379,9 @@ ser repetibles desde Maven.
 
 
 
-**Fecha de verificación:**  
-**Rama / commit verificado:**  
-**Comandos ejecutados:**
+**Fecha de verificación:**  28-11-2026 \
+**Rama / commit verificado:**  feat/04-Verificacion-automatizada \
+**Comandos ejecutados:** 
 
 
 ```powershell
@@ -394,25 +394,30 @@ ser repetibles desde Maven.
 
 
 
-**Resultado de `test`:**  
-**Resultado de `verify`:**  
-**Número de tests ejecutados:**  
-**Fallos o errores relevantes:**  
+**Resultado de `test`:**  BUILD SUCCESS \
+**Resultado de `verify`:**  BUILD SUCCESS \
+**Número de tests ejecutados:**  14 \
+**Fallos o errores relevantes:**  0 \
 **Informe Surefire revisado:** `target/surefire-reports/`  
 **Evidencia / enlace:**  
 
+| Evidencia | Enlace |
+|Comando `test`|[Ver captura de los resultados](../VerificacionMavenSurefireTest.png)|
+|Comando `verify`|[Ver captura de los resultados](../VerificacionMavenSurefireVerify.png)|
 
 ### 10.2 Cobertura — S7 · JaCoCo
 
 
 
-**Informe generado:** `target/site/jacoco/index.html`  
-**Cobertura observada de forma global:**  
-**Clase / paquete / comportamiento revisado:**  
+**Informe generado:** `target/site/jacoco/index.html`  \
+**Cobertura observada de forma global:**  97% \
+**Clase / paquete / comportamiento revisado:** RentalPlatformApplication.java \
+
 **Zonas importantes con cobertura insuficiente:**
   -
-
+  Aplicación
   -
+
 
 
 
@@ -442,11 +447,11 @@ ser repetibles desde Maven.
 
 
 
-**Carencia o riesgo detectado:**  
-**Caso(s) del plan afectados:**  
-**Decisión:** Añadir prueba / Mejorar prueba / Mantener sin cambios / Justificar no cobertura  
-**Cambio realizado:**  
-**Motivo:**  
+**Carencia o riesgo detectado:**  No se prueba el main en RentalPlatformApplication.java
+**Caso(s) del plan afectados:**  Ninguno
+**Decisión:** Justificar no cobertura  
+**Cambio realizado:**  Ninguno
+**Motivo:**  El metodo main ejecuta la aplicación spring boot, con el comando verify no se ejecuta el spring boot
 **Resultado tras repetir `test` / `verify`:**  
 **Relación con AI-02, si procede:**  
 **Evidencia / enlace:**  
@@ -519,8 +524,8 @@ cambie la estrategia de pruebas del equipo.
 
 
 
-**Principales comportamientos protegidos:**  
-**Pruebas automatizadas relevantes:**  
-**Carencias actuales:**  
-**Próxima prioridad de pruebas:**  
-**Estado general:** Pendiente / En progreso / Suficiente para la iteración 
+**Principales comportamientos protegidos:**  Creacion de propiedades y recuperación de información en la pagina web
+**Pruebas automatizadas relevantes:**  CP-01 y CP-03
+**Carencias actuales:**  Sin carencias relevantes observadas
+**Próxima prioridad de pruebas:**  Baja
+**Estado general:**  En progreso
