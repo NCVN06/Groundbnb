@@ -30,7 +30,7 @@
 **Versión del documento:** 0.5  \
 **Responsable de mantener el plan:** Pedro Jesús \
 **Sprint / iteración actual:** 7  \
-**Última actualización:** 18/11/2026 \
+**Última actualización:** 18/11/2026 
 
 
 ---
@@ -147,7 +147,7 @@ Funcionalidades modificadas o susceptibles de regresión.
 **Válido:** comprueba comportamiento esperado con datos correctos. \
 **Inválido:** comprueba que una entrada o situación incorrecta se trata de forma controlada. \
 **Límite:** comprueba valores frontera o casos especialmente sensibles. \
-**Regresión:** protege un comportamiento ante cambios futuros. \
+**Regresión:** protege un comportamiento ante cambios futuros. 
 
 
 ---
@@ -353,7 +353,7 @@ ser repetibles desde Maven.
 
 **Fecha:** 28-11-2026  \
 **Resultado:**  BUILD SUCCESS \
-**Incidencias:**  Ninguna \
+**Incidencias:**  Ninguna 
 
 ---
 
@@ -402,8 +402,9 @@ ser repetibles desde Maven.
 **Evidencia / enlace:**  
 
 | Evidencia | Enlace |
-|Comando `test`|[Ver captura de los resultados](../VerificacionMavenSurefireTest.png)|
-|Comando `verify`|[Ver captura de los resultados](../VerificacionMavenSurefireVerify.png)|
+| Comando `test` | [Ver captura de los resultados](../VerificacionMavenSurefireTest.png) |
+
+| Comando `verify` | [Ver captura de los resultados](../VerificacionMavenSurefireVerify.png) |
 
 ### 10.2 Cobertura — S7 · JaCoCo
 
@@ -447,13 +448,13 @@ ser repetibles desde Maven.
 
 
 
-**Carencia o riesgo detectado:**  No se prueba el main en RentalPlatformApplication.java
-**Caso(s) del plan afectados:**  Ninguno
-**Decisión:** Justificar no cobertura  
-**Cambio realizado:**  Ninguno
-**Motivo:**  El metodo main ejecuta la aplicación spring boot, con el comando verify no se ejecuta el spring boot
-**Resultado tras repetir `test` / `verify`:**  
-**Relación con AI-02, si procede:**  
+**Carencia o riesgo detectado:**  No se prueba el main en RentalPlatformApplication.java \
+**Caso(s) del plan afectados:**  Ninguno \
+**Decisión:** Justificar no cobertura  \
+**Cambio realizado:**  Ninguno \
+**Motivo:**  El metodo main ejecuta la aplicación spring boot, con el comando verify no se ejecuta el spring boot \
+**Resultado tras repetir `test` / `verify`:**  \
+**Relación con AI-02, si procede:**  \
 **Evidencia / enlace:**  
 
 
@@ -524,8 +525,8 @@ cambie la estrategia de pruebas del equipo.
 
 
 
-**Principales comportamientos protegidos:**  Creacion de propiedades y recuperación de información en la pagina web
-**Pruebas automatizadas relevantes:**  CP-01 y CP-03
-**Carencias actuales:**  Sin carencias relevantes observadas
-**Próxima prioridad de pruebas:**  Baja
+**Principales comportamientos protegidos:**  Creacion de propiedades y recuperación de información en la pagina web \
+**Pruebas automatizadas relevantes:**  CP-01 y CP-03 \
+**Carencias actuales:**  Sin carencias relevantes observadas \
+**Próxima prioridad de pruebas:**  Baja \
 **Estado general:**  En progreso
