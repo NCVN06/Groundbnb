@@ -25,12 +25,12 @@
 
 
 
-**Equipo / empresa:**  Groundbnb
-**Repositorio:** github.com/NCVN06/Groundbnb
-**Versión del documento:** 0.4  
-**Responsable de mantener el plan:** Pedro Jesús
-**Sprint / iteración actual:** 6  
-**Última actualización:** 17/11/2026
+**Equipo / empresa:**  Groundbnb \
+**Repositorio:** github.com/NCVN06/Groundbnb \
+**Versión del documento:** 0.5  \
+**Responsable de mantener el plan:** Pedro Jesús \
+**Sprint / iteración actual:** 7  \
+**Última actualización:** 18/11/2026 
 
 
 ---
@@ -95,7 +95,10 @@ Funcionalidades modificadas o susceptibles de regresión.
 
 | FP-01 | Alta de prioridades propiedades  | 13 | Comprobar la funcionalidad básica de creación de propiedades | Cubierto |
 
-| FP-02 | Buscar propiedades | 11 | Comprobar la recuperación de informacióncon mediante la funcionalidad de búsqueda | Cubierto  |
+| FP-02 | Buscar propiedades | 11 | Comprobar la recuperación de información con mediante la funcionalidad de búsqueda | Cubierto  |
+
+| FP-03 | Inicializar programa con datos cargados | 35 | Comprobar que la web muestre las propiedades | Cubierto  |
+
 
 
 
@@ -113,12 +116,27 @@ Funcionalidades modificadas o susceptibles de regresión.
 
 | ID | Funcionalidad | Criterio protegido | Tipo de caso | Entrada / situación | Resultado esperado | Prioridad |
 
-| CP-01 | FP-01 | Deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece. | Válido | Rellenamos los campos con valores validos para crear una propiedad  | Se crea la propiedad | Alta |
+| CP-01 | FP-01 | Las propiedades deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece. | Válido | Rellenamos los campos con valores validos para crear una propiedad  | Se crea la propiedad | Alta |
 
-| CP-02 | FP-01 | Deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece | Inválido | Rellenamos los campos con valores incorrectos al crear la vivienda | El sistema informa que los datos introducidos no son correctos | Media |
+| CP-02 | FP-01 | Deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece | Inválido | Rellenamos los campos con valores incorrectos al crear la vivienda | El sistema informa que los datos introducidos no son correctos | Alta |
 
 | CP-03 | FP-02 | El sistema debe devolver y mostrar el listado de propiedades resultantes que coincidan con la búsqueda
  | Valido | Introducimos los datos de una propiedad que existe en la base de datos | Se recupera la información de la propiedad | Alta |
+
+| CP-04 | FP-03 | El sistema debe mostrar al menos cinco propiedades en la pestaña de inicio de la aplicción
+ | Regresión | Hay datos cargados en la base de datos | Se recupera la información | Baja |
+ 
+| CP-05 | FP-01 | Las propiedades deben tener un precio por noche
+ | Valido | Introducimos un valor valido en el campo de precio por noche | Se crea la propiedad | Alta |
+
+| CP-06 | FP-01 | Las propiedades deben tener un precio por noche
+ | Limite | Introducimos un valor limite en el campo de precio por noche | Se crea la propiedad | Media |
+
+| CP-07 | FP-01 | Las propiedades deben tener un precio por noche
+ | Invalido | Introducimos un valor invalido en el campo de precio por noche | No se crea la propiedad | Alta |
+
+| CP-08 | FP-01 | Las propiedades pueden tener de manera opcional una dirección extendida 
+ | Valido | Introducimos los datos en los campos opcionales de dirección | Se crea la propiedad | Media |
 
 
 
@@ -126,10 +144,10 @@ Funcionalidades modificadas o susceptibles de regresión.
 
 
 
-**Válido:** comprueba comportamiento esperado con datos correctos.
-**Inválido:** comprueba que una entrada o situación incorrecta se trata de forma controlada.
-**Límite:** comprueba valores frontera o casos especialmente sensibles.
-**Regresión:** protege un comportamiento ante cambios futuros.
+**Válido:** comprueba comportamiento esperado con datos correctos. \
+**Inválido:** comprueba que una entrada o situación incorrecta se trata de forma controlada. \
+**Límite:** comprueba valores frontera o casos especialmente sensibles. \
+**Regresión:** protege un comportamiento ante cambios futuros. 
 
 
 ---
@@ -150,7 +168,7 @@ Funcionalidades modificadas o susceptibles de regresión.
 
 | Dato / condición | Partición válida | Partición inválida | Casos asociados |
 
-| Precio por noche | 85.50 | 0.00 | CP-01  | 
+| Precio por noche | 50.00 | 0.00 | CP-05  | 
 
 
 ### Valores límite
@@ -159,7 +177,7 @@ Funcionalidades modificadas o susceptibles de regresión.
 
 | Dato / condición | Valores límite relevantes | Comportamiento esperado | Casos asociados |
 
-| Precio por noche | 0.01 | Se acepta el valor introducido | CP-01 |
+| Precio por noche | 0.01 | Se acepta el valor introducido | CP-06 |
 
 
 
@@ -179,11 +197,21 @@ Funcionalidades modificadas o susceptibles de regresión.
 | ID caso | Clase / método JUnit | Tipo | Comportamiento protegido | Estado |
 
 
-| CP-01 | `PropertyRegistrationTests.shouldCreatePropertyWhenDataIsValid` | Integración / Web | Registra y persiste una propiedad con datos válidos | Implementada |
+| CP-01 | `PropertyRegistrationTests.shouldCreatePropertyWhenDataIsValid` | Integración | Registra y persiste una propiedad con datos válidos | Implementada |
 
-| CP-02 | `PropertyRegistrationTests.shouldRejectPropertyWhenDataIsInvalid` | Integración / Web | Rechaza un formulario incompleto y no crea una propiedad | Implementada |
+| CP-02 | `PropertyRegistrationTests.shouldRejectPropertyWhenDataIsInvalid` | Integración | Rechaza un formulario incompleto y no crea una propiedad | Implementada |
 
 | CP-03 | `PropertySearchTests.shouldReturnPropertyWhenExists` | Integración / Web | Recupera la propiedad coincidente y excluye propiedades que no coinciden | Implementada |
+
+| CP-04 | `InitialPropertyDataLoaderTests.loadsAtLeastFivePropertiesOnStartup` | Web | Muestra el catalogo de ejemplo en la web | Implementada |
+
+| CP-05 | `PropertyPricePerNight.shouldAcceptPricePerNightWhenDataIsValid` | Unitaria | Registra una propiedad con un valor valido | Implementada |
+
+| CP-06 | `PropertyPricePerNight.shouldAcceptPricePerNightWhenDataIsLimitValue` | Unitaria | Registra una propiedad con un valor límite | Implementada |
+
+| CP-07 | `PropertyPricePerNight.shouldRejectPricePerNightWhenDataIsInvalid` | Unitaria | Introduce un valor invalido en precio por noche |
+
+| CP-08 | `PropertyAddresTest.shouldReturnPropertyWhenExists` | Integración | Registra una propiedad con una dirección extendida | Implementada |
 
 
 
@@ -221,15 +249,15 @@ ser repetibles desde Maven.
 
 
 
-[x] Las pruebas están relacionadas con requisitos, criterios o comportamientos relevantes.
-[x] Existen casos válidos, inválidos y límite cuando corresponda.
-[x] Las aserciones comprueban resultados significativos.
-[x] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido.
-[X] No existen pruebas vacías o que siempre pasen.
-[X] No se mezclan demasiados objetivos no relacionados en una misma prueba.
-[X] Se han detectado y corregido pruebas frágiles cuando ha sido necesario.
-[X] El equipo comprende qué protege cada prueba relevante.
-[X] Las pruebas pueden ejecutarse de forma reproducible con Maven.
+- [x] Las pruebas están relacionadas con requisitos, criterios o comportamientos relevantes. 
+- [x] Existen casos válidos, inválidos y límite cuando corresponda. 
+- [x] Las aserciones comprueban resultados significativos. 
+- [x] Las pruebas pueden fallar ante defectos reales relacionados con el comportamiento protegido. 
+- [X] No existen pruebas vacías o que siempre pasen. 
+- [X] No se mezclan demasiados objetivos no relacionados en una misma prueba. 
+- [X] Se han detectado y corregido pruebas frágiles cuando ha sido necesario. 
+- [X] El equipo comprende qué protege cada prueba relevante. 
+- [X] Las pruebas pueden ejecutarse de forma reproducible con Maven. 
 
 ### Pruebas frágiles, débiles o poco significativas detectadas
 
@@ -237,11 +265,9 @@ ser repetibles desde Maven.
 
 | Prueba | Problema detectado | Decisión | Estado |
 
-|---|---|---|---|
+| CP-01 | No puede comprobr valores límite ni negativos  | Dividir | Resuelto |
 
-|  |  | Modificar / Dividir / Eliminar / Mantener justificada | Pendiente / Resuelto |
-
-|  |  |  |  |
+| CP-01 | No comprueba los parametros opcionales | Dividir | Resuelto |
 
 
 
@@ -257,13 +283,13 @@ ser repetibles desde Maven.
 
 
 
-**Prueba seleccionada:** (src/main/test/java/es/uclm/rental_platfom/InitialPropertyDataLoaderTests.java)
-**Comportamiento protegido:** Comprobar que la persistencia simulada funciona creando 5 propiedades al arrancar el programa. 
-**Defecto introducido:** Crear solo 4 propiedades en vez de 5.
-**Resultado esperado:**  Debe fallar al realizar la comprobación "assertTrue(homes=>5)".
-**¿La prueba falló?:** Sí. ![alt text](DefectoDeliberado.png)
-**Corrección realizada:** Implementar nuevamente la propiedad eliminada.
-**Resultado después de corregir:**  BUILD SUCCESS
+**Prueba seleccionada:** (src/main/test/java/es/uclm/rental_platfom/InitialPropertyDataLoaderTests.java) \
+**Comportamiento protegido:** Comprobar que la persistencia simulada funciona creando 5 propiedades al arrancar el programa. \ 
+**Defecto introducido:** Crear solo 4 propiedades en vez de 5. \
+**Resultado esperado:**  Debe fallar al realizar la comprobación "assertTrue(homes=>5)". \
+**¿La prueba falló?:** Sí. ![alt text](DefectoDeliberado.png) \
+**Corrección realizada:** Implementar nuevamente la propiedad eliminada. \
+**Resultado después de corregir:**  BUILD SUCCESS \
 
 
 ### Evidencia de ejecución
@@ -280,9 +306,9 @@ ser repetibles desde Maven.
 
 
 
-**Resultado antes del defecto:** BUILD SUCCESS
-**Resultado con el defecto:**  BUILD FAILURE
-**Resultado tras la corrección:**  BUILD SUCCESS
+**Resultado antes del defecto:** BUILD SUCCESS \
+**Resultado con el defecto:**  BUILD FAILURE \
+**Resultado tras la corrección:**  BUILD SUCCESS \
 
 
 > La finalidad no es romper el proyecto sin motivo, sino demostrar que la prueba puede detectar el defecto que afirma proteger.
@@ -315,19 +341,19 @@ ser repetibles desde Maven.
 
 
 
-[X] El conjunto de pruebas puede ejecutarse desde Maven.
-[X] El build completo finaliza correctamente.
-[X] Los fallos existentes están identificados y documentados.
-[X] No existen pruebas deshabilitadas o eliminadas únicamente para obtener un build verde.
-
+- [X] El conjunto de pruebas puede ejecutarse desde Maven. 
+- [X] El build completo finaliza correctamente. 
+- [X] Los fallos existentes están identificados y documentados. 
+- [X] No existen pruebas deshabilitadas o eliminadas únicamente para obtener un build verde. 
+ 
 
 ### Última ejecución
 
 
 
-**Fecha:** 17-11-2026  
-**Resultado:**  BUID SUCCESS
-**Incidencias:**  Ninguna
+**Fecha:** 28-11-2026  \
+**Resultado:**  BUILD SUCCESS \
+**Incidencias:**  Ninguna 
 
 ---
 
@@ -353,9 +379,9 @@ ser repetibles desde Maven.
 
 
 
-**Fecha de verificación:**  
-**Rama / commit verificado:**  
-**Comandos ejecutados:**
+**Fecha de verificación:**  28-11-2026 \
+**Rama / commit verificado:**  feat/04-Verificacion-automatizada \
+**Comandos ejecutados:** 
 
 
 ```powershell
@@ -368,25 +394,31 @@ ser repetibles desde Maven.
 
 
 
-**Resultado de `test`:**  
-**Resultado de `verify`:**  
-**Número de tests ejecutados:**  
-**Fallos o errores relevantes:**  
+**Resultado de `test`:**  BUILD SUCCESS \
+**Resultado de `verify`:**  BUILD SUCCESS \
+**Número de tests ejecutados:**  14 \
+**Fallos o errores relevantes:**  0 \
 **Informe Surefire revisado:** `target/surefire-reports/`  
 **Evidencia / enlace:**  
 
+| Evidencia | Enlace |
+| Comando `test` | [Ver captura de los resultados](../VerificacionMavenSurefireTest.png) |
+
+| Comando `verify` | [Ver captura de los resultados](../VerificacionMavenSurefireVerify.png) |
 
 ### 10.2 Cobertura — S7 · JaCoCo
 
 
 
-**Informe generado:** `target/site/jacoco/index.html`  
-**Cobertura observada de forma global:**  
-**Clase / paquete / comportamiento revisado:**  
+**Informe generado:** `target/site/jacoco/index.html`  \
+**Cobertura observada de forma global:**  97% \
+**Clase / paquete / comportamiento revisado:** RentalPlatformApplication.java \
+
 **Zonas importantes con cobertura insuficiente:**
   -
-
+  Aplicación
   -
+
 
 
 
@@ -416,13 +448,13 @@ ser repetibles desde Maven.
 
 
 
-**Carencia o riesgo detectado:**  
-**Caso(s) del plan afectados:**  
-**Decisión:** Añadir prueba / Mejorar prueba / Mantener sin cambios / Justificar no cobertura  
-**Cambio realizado:**  
-**Motivo:**  
-**Resultado tras repetir `test` / `verify`:**  
-**Relación con AI-02, si procede:**  
+**Carencia o riesgo detectado:**  No se prueba el main en RentalPlatformApplication.java \
+**Caso(s) del plan afectados:**  Ninguno \
+**Decisión:** Justificar no cobertura  \
+**Cambio realizado:**  Ninguno \
+**Motivo:**  El metodo main ejecuta la aplicación spring boot, con el comando verify no se ejecuta el spring boot \
+**Resultado tras repetir `test` / `verify`:**  \
+**Relación con AI-02, si procede:**  \
 **Evidencia / enlace:**  
 
 
@@ -493,8 +525,8 @@ cambie la estrategia de pruebas del equipo.
 
 
 
-**Principales comportamientos protegidos:**  
-**Pruebas automatizadas relevantes:**  
-**Carencias actuales:**  
-**Próxima prioridad de pruebas:**  
-**Estado general:** Pendiente / En progreso / Suficiente para la iteración 
+**Principales comportamientos protegidos:**  Creacion de propiedades y recuperación de información en la pagina web \
+**Pruebas automatizadas relevantes:**  CP-01 y CP-03 \
+**Carencias actuales:**  Sin carencias relevantes observadas \
+**Próxima prioridad de pruebas:**  Baja \
+**Estado general:**  En progreso
