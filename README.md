@@ -71,14 +71,22 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 
 - Solucionar errores de pruebas al integrarlas con otras.
 - Actualizar backlog.
-- Avanzar HITO_2.md.
-- Avanzar TEST_PLAN.md.
+- Avances en el hito 2.
+- Avances en `TEST_PLAN.md`.
 - Impelementar Jacoco.
 
 ### Sprint 7
 19/11/2026 - 01/12/2026
 
-Por determinar.
+- `TEST_PLAN.md` completado.
+- Preparaciones para el hito 3.
+- Mejorar jerarquía del proyecto; Creadas carpetas 'assets' para guardar los recursos referenciados en la documentación.
+
+### Sprint 8
+02/12/2026 - 09/12/2026
+> Fechas provisionales.
+
+> Contenido por determinar.
 
 ## Funcionalidad candidata para el hito 1
 
@@ -95,4 +103,6 @@ La documentación viva del proyecto se mantiene en:
 - `docs/decisions/`: decisiones relevantes y plan de gestion.
 - `docs/ai/`: información sobre el uso de la IA e Hitos.
 - `docs/testing/`: información sobre los tests.
+- `docs/quality/`: plan de calidad.
 
+> Las carpetas `assets/` encontradas dentro de algunas de las anteriores contienen imagenes o recursos que se referencian en la documentación.
