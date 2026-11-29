@@ -254,9 +254,9 @@ git diff
 
 | Evidencia | Captura / enlace |
 |---|---|
-| Plan propuesto por el agente | [Ver captura del plan de IA](../PlanIAagentica.png) |
-| Funcionalidad ejecutada | [Ver captura de la funcionalidad](../funcionalidad.png) |
-| Verificación / persistencia | [Ver captura de la prueba en base de datos](../basedatosprueba.png) |
+| Plan propuesto por el agente | [Ver captura del plan de IA](./assets/PlanIAagentica.png) |
+| Funcionalidad ejecutada | [Ver captura de la funcionalidad](./assets/funcionalidad.png) |
+| Verificación / persistencia | [Ver captura de la prueba en base de datos](./assets/basedatosprueba.png) |
 | Pull Request | |
 
 
@@ -620,9 +620,9 @@ git diff
 
 | Evidencia | Captura / enlace |
 |---|---|
-| Plan propuesto por el agente | [Ver captura del plan de IA](../PlanIAagentica.png) |
-| Funcionalidad ejecutada | [Ver captura de la funcionalidad](../funcionalidad.png) |
-| Verificación / persistencia | [Ver captura de la prueba en base de datos](../basedatosprueba.png) |
+| Plan propuesto por el agente | [Ver captura del plan de IA](./assets/PlanIAagentica.png) |
+| Funcionalidad ejecutada | [Ver captura de la funcionalidad](./assets/funcionalidad.png) |
+| Verificación / persistencia | [Ver captura de la prueba en base de datos](./assets/basedatosprueba.png) |
 | Pull Request | |
 
 
