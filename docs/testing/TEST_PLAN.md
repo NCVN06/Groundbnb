@@ -287,7 +287,7 @@ ser repetibles desde Maven.
 **Comportamiento protegido:** Comprobar que la persistencia simulada funciona creando 5 propiedades al arrancar el programa. \ 
 **Defecto introducido:** Crear solo 4 propiedades en vez de 5. \
 **Resultado esperado:**  Debe fallar al realizar la comprobación "assertTrue(homes=>5)". \
-**¿La prueba falló?:** Sí. ![alt text](DefectoDeliberado.png) \
+**¿La prueba falló?:** Sí. ![Ver captura de los resultados](./assets/DefectoDeliberado.png) \
 **Corrección realizada:** Implementar nuevamente la propiedad eliminada. \
 **Resultado después de corregir:**  BUILD SUCCESS \
 
@@ -402,9 +402,9 @@ ser repetibles desde Maven.
 **Evidencia / enlace:**  
 
 | Evidencia | Enlace |
-| Comando `test` | [Ver captura de los resultados](../VerificacionMavenSurefireTest.png) |
+| Comando `test` | [Ver captura de los resultados](./assets/VerificacionMavenSurefireTest.png) |
 
-| Comando `verify` | [Ver captura de los resultados](../VerificacionMavenSurefireVerify.png) |
+| Comando `verify` | [Ver captura de los resultados](./assets/VerificacionMavenSurefireVerify.png) |
 
 ### 10.2 Cobertura — S7 · JaCoCo
 
