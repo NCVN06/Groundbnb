@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FD3F0"/>
+      <stop offset="1" stop-color="#E4F3FB"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F7FB0"/>
+      <stop offset="1" stop-color="#1F5F8B"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1E3BE"/>
+      <stop offset="1" stop-color="#E2CC96"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="520" fill="url(#sky)"/>
+  <circle cx="1210" cy="110" r="54" fill="#F2B705" opacity="0.9"/>
+  <!-- Colinas lejanas -->
+  <path d="M0 300 C180 230 330 250 480 280 S800 220 980 250 1280 230 1440 260 V360 H0z" fill="#9CC3A6"/>
+  <!-- Skyline genérico -->
+  <g fill="#7FA6B8" opacity="0.75">
+    <rect x="140" y="215" width="34" height="95"/>
+    <rect x="180" y="185" width="28" height="125"/>
+    <rect x="214" y="235" width="40" height="75"/>
+    <rect x="262" y="200" width="22" height="110"/>
+    <rect x="290" y="245" width="36" height="65"/>
+    <rect x="1020" y="225" width="30" height="85"/>
+    <rect x="1056" y="195" width="24" height="115"/>
+    <rect x="1086" y="240" width="44" height="70"/>
+  </g>
+  <!-- Mar -->
+  <path d="M0 310 H1440 V420 H0z" fill="url(#sea)"/>
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.35" fill="none">
+    <path d="M120 345 q20 -8 40 0 t40 0"/>
+    <path d="M520 370 q20 -8 40 0 t40 0"/>
+    <path d="M900 340 q20 -8 40 0 t40 0"/>
+    <path d="M1240 380 q20 -8 40 0 t40 0"/>
+  </g>
+  <!-- Costa y colinas cercanas -->
+  <path d="M0 420 C240 380 420 400 640 410 S1080 370 1440 395 V520 H0z" fill="url(#sand)"/>
+  <path d="M0 470 C260 440 520 470 760 460 S1200 430 1440 455 V520 H0z" fill="#1E7B3C" opacity="0.9"/>
+  <!-- Casitas -->
+  <g>
+    <path d="M1150 400 l34 -28 34 28 v34 h-68z" fill="#FFFFFF"/>
+    <rect x="1176" y="414" width="16" height="20" fill="#1E7B3C"/>
+    <path d="M1142 402 l42 -36 42 36" fill="none" stroke="#C0392B" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M250 418 l26 -22 26 22 v26 h-52z" fill="#FFFFFF"/>
+    <rect x="270" y="429" width="12" height="15" fill="#2F7FB0"/>
+    <path d="M244 420 l32 -28 32 28" fill="none" stroke="#F2B705" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>
