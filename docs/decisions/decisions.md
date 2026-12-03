@@ -17,6 +17,9 @@ Elegida esta funcionalidad para presentar un producto minimo viable de la plataf
 Para ello también se ha de implementar la funcionalidad de inquilino, aunque no sea una versión final y completamente funcional, o bien implementar una función que según unos parámetros pueda dar alta propiedades.
 También estaría bien implementar la búsqueda de propiedades para poder mostrar los inmuebles publicados.
 
-## Hito 2
+Al final se implementaron el alta y la búsqueda de propiedades.
 
 ## Otras decisiones
+
+### Frontend
+Hemos utilizado JavaScript y css a parte de html para una mejor apariencia de la UI.
