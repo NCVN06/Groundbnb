@@ -7,10 +7,10 @@ Esta versión inicial se prepara antes de la entrega intermedia con carácter fo
 ## 1. Identificación
 
 - **Equipo / empresa: Groundbnb**  
-- **Fecha:20/10/2026** 
-- **Versión del documento:** 0.4
-- **Responsable de mantener el plan: Nuria** 
-- **Sprint actual del equipo:** Sprint 4 
+- **Fecha:** 3/12/2026
+- **Versión del documento:** 0.5
+- **Responsable de mantener el plan:** Nuria 
+- **Sprint actual del equipo:** Sprint 8 
 
 ---
 
@@ -28,7 +28,7 @@ En este momento se centra en:
 - protección de credenciales y datos sensibles;
 - preparación para las sesiones posteriores de pruebas, verificación automatizada, cobertura, Sonar y mantenimiento de la calidad.
 
-> En esta versión inicial todavía no se establecen objetivos de cobertura ni resultados de Sonar, ya que estas técnicas se introducirán en sesiones posteriores.
+> En esta versión ya se ha implementado la linea base de SonarQube y la cobertura automatizada de JaCoCo.
 >
 > Esta versión se revisa en la entrega intermedia con finalidad formativa; la dimensión de **Calidad se evalúa al 100 % en la entrega final**.
 
@@ -122,8 +122,13 @@ Criterios actuales:
 ## 4. Problemas, limitaciones y aspectos pendientes
 
 | Aspecto pendiente | Tipo | Acción prevista | Responsable | Estado |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Persistencia | Funcional | Implementar script que simule persistencia | Nicolás | Hecho |
+| Constructor de Property tiene 8 parametros | Integracion | Quitar el parametro 'city' del constructor | Pedro | Pendiente |
+| Metodo de Property tiene 8 parametros | Integracion | Quitar el parametro city del constructor | Pedro | Pendiente |
+| Patron de PropertyForm.java con caracteres especiales | Integración | Quitar el caracter especial | Pedro | Pendiente |
+
+
 
 > El equipo debe adaptar esta tabla a los problemas, limitaciones o dependencias reales de su proyecto. No es necesario conservar ejemplos que no apliquen.
 
@@ -134,9 +139,11 @@ Criterios actuales:
 Registrar únicamente deuda que el equipo conoce y ha decidido posponer de forma consciente.
 
 | Deuda técnica | Motivo por el que se pospone | Prioridad | Acción futura |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Mostrar propiedades cuando la cadena de búsqueda esté vacia | No es un error que impida el funcionamiento de la aplicación | 1 | Buscar donde reside el error y solucionarlo |
-|  |  |  |  |
+| SonarQube sugiere tener 20 opciones en vez de 51 para las provincias | Se pospone porque el formulario debe contemplar todas las opciones | 0 | No modificar nada |
+| Usar '\d' en vez de '[0-9]' en PropertyForm.java | Usar '\d' para indicar un digito | 0 | No cambiar nada |
+
 
 Ejemplos posibles:
 
@@ -219,9 +226,8 @@ Este documento debe actualizarse cuando:
 
 ### Próxima revisión prevista
 
-- **Fecha / sesión:** 04/11/2026
-- **Responsable:** Nuria
-
+- **Fecha / sesión:** 09/12/2026
+- **Responsable:** Pedro
 ---
 
 ## 10. Resumen
