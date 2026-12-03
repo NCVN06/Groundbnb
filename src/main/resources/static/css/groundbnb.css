@@ -163,7 +163,8 @@ img, svg { display: block; max-width: 100%; }
 }
 .brand:hover { color: var(--gb-ink); }
 .brand img { width: 38px; height: 38px; }
-.brand span { color: var(--gb-green); }
+/* "Ground" y "BnB" van en un mismo elemento para que el gap del flex no los separe. */
+.brand-name > span { color: var(--gb-green); }
 
 .main-nav { display: flex; align-items: center; gap: .35rem; }
 .nav-link {
@@ -225,7 +226,7 @@ img, svg { display: block; max-width: 100%; }
     gap: 1rem;
 }
 .site-footer .brand { color: #fff; font-size: 1.15rem; }
-.site-footer .brand span { color: var(--gb-gold); }
+.site-footer .brand-name > span { color: var(--gb-gold); }
 .site-footer .brand img { width: 30px; height: 30px; }
 .site-footer a { color: #fff; }
 .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
