@@ -118,7 +118,8 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 **Alcance de esta evidencia:** resultado comunicado por el agente en la conversación; 
 
-** adjuntar captura o informe Surefire de la ejecución. Este fallo por desactualización **no es** la demostración de defecto deliberado verde → rojo → verde.
+**Captura o informe Surefire de la ejecución:**
+
 ![alt text](./assets/InformeSurefire.png)
 
 ### Valoración inicial del equipo
@@ -134,29 +135,34 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 ### Carencia detectada
 
--  
+-  - La propuesta de IA comprueba que existe un error en `title`, pero no garantiza que sea el único error del formulario. Otros campos inválidos podrían impedir el alta y ocultar problemas de validación o datos de prueba incorrectos.
 
 ### Cambio realizado
 
--  
+-  Se propone conservar CP-02 original y añadir el método sugerido por Codex, incorporando una aserción adicional:
+
+```java
+.andExpect(model().attributeHasFieldErrors("propertyForm", "title"))
+
+```
 
 ### Motivo del cambio
 
--  
+-  Aislar el título como única causa de rechazo y evitar que otros errores enmascaren el comportamiento que se pretende comprobar.
 
 ### Defecto que ahora puede detectar
 
--  
+-  Una validación que rechace indebidamente otro campo válido, además del título. El escenario completo también permite detectar la pérdida de la validación del título o una persistencia indebida.
 
 ### Decisión sobre la propuesta
 
 - [ ] Aceptada sin cambios.
-- [ ] Modificada.
+- [x] Modificada.
 - [ ] Rechazada y sustituida por otra propuesta.
 
 **Justificación:**
 
--  
+-  Se propone modificar la prueba para comprobar exactamente un error
 
 ---
 
@@ -171,9 +177,11 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 - **Resultado:**  
 
+![alt text](./assets/VerificacionPrueba.png)
+
 ### Defecto deliberado
 
-- **Defecto introducido:**  
+- **Defecto introducido:** 
 - **Resultado esperado con el defecto:**  
 - **¿La prueba falló?:** Sí / No  
 - **Qué demuestra ese fallo:**  
