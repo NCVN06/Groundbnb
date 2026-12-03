@@ -76,14 +76,22 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 - Impelementar Jacoco.
 
 ### Sprint 7
-19/11/2026 - 01/12/2026
+19/11/2026 - 02/12/2026
 
-- `TEST_PLAN.md` completado.
+- `TEST_PLAN.md` al día.
 - Preparaciones para el hito 3.
 - Mejorar jerarquía del proyecto; Creadas carpetas 'assets' para guardar los recursos referenciados en la documentación.
+- Añadidas Dependencias de SonaQube.
+- Añadida skill de análisis de calidad.
 
 ### Sprint 8
 02/12/2026 - 09/12/2026
+
+> Contenido por determinar.
+
+### Sprint 9
+10/12/2026 -16/12/2026
+
 > Fechas provisionales.
 
 > Contenido por determinar.
