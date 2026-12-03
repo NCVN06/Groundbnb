@@ -12,17 +12,17 @@
 
 ## 1. Identificación
 
-- **Equipo / empresa:**  
-- **Integrantes:**  
-- **Repositorio:**  
-- **Rama de trabajo:**  
-- **Commit / versión de partida:**  
-- **Problema de calidad / deuda / issue seleccionada:**  
-- **Regla Sonar, métrica o referencia asociada, si procede:**  
-- **Quality Profile activo:**  
-- **Quality Gate aplicado:**  
-- **Responsable principal del Hito 3:**  
-- **Participantes y contribución de cada uno:**  
+- **Equipo / empresa:Groundbnb**  
+- **Integrantes: Ángel Leonardo Curiel Cañizalez, Pablo Dalda Sánchez, Pedro Jesús de los Reyes Cabañas, Nuria Sanhonorato Ruiz y Nicolás Carlos Vladila Nastasoiu.**  
+- **Repositorio: https://github.com/NCVN06/Groundbnb**  
+- **Rama de trabajo: 05-Calidad-con-SonarQube. Caso CP-02 del plan de pruebas**  
+- **Commit / versión de partida: 0633429**  
+- **Problema de calidad / deuda / issue seleccionada: Constructor has 8 parameters, which is greater than 7 authorized.**  
+- **Regla Sonar, métrica o referencia asociada, si procede: java:S107**  
+- **Quality Profile activo: Perfil_AlquilaYa**  
+- **Quality Gate aplicado: PlayTime-Code-Gate**  
+- **Responsable principal del Hito 3: Pablo Dalda Sánchez**  
+- **Participantes y contribución de cada uno: Ángel Leonardo Curiel Cañizalez: Gestión de Mantenibilidad en SonarQube, Pablo Dalda Sánchez: creación token para SonarQube, AGENTS.md, documentación HITO_3.md, Pedro Jesús de los Reyes Cabañas: Documentación TEST_PLAN.md, QUALITY_PLAN.md, Nuria Sanhonorato Ruiz : Terminar HITO_2.md, Documentación, Nicolás Carlos Vladila Nastasoiu: Supervisión y documentación**  
 
 ---
 
@@ -32,54 +32,54 @@
 
 ### Evidencia de partida
 
-- **Referencia en `docs/quality/QUALITY_PLAN.md`:**  
-- **Línea base Sonar utilizada:**  
-- **Fecha del análisis:**  
-- **Rama / commit analizado:**  
-- **Quality Profile activo:**  
+- **Referencia en `docs/quality/QUALITY_PLAN.md`:Sección de Línea base SonarQube e Incidencias priorizadas**  
+- **Línea base Sonar utilizada: Análisis inicial del proyecto Groundbnb**  
+- **Fecha del análisis: 02/12/2026**  
+- **Rama / commit analizado: 05-Calidad-con-SonarQube**  
+- **Quality Profile activo: Perfil_AlquilaYa**  
 - **Reglas relevantes del Quality Profile relacionadas con el problema seleccionado:**  
-- **Quality Gate aplicado:**  
-- **Estado del Quality Gate:** PASS / FAIL  
+- **Quality Gate aplicado: PlayTime-Code-Gate**  
+- **Estado del Quality Gate: PASS**   
 - **Condición(es) del Quality Gate relevantes para el análisis, si procede:**  
-- **Métrica, issue o deuda relevante:**  
-- **Archivo / componente afectado:**  
+- **Métrica, issue o deuda relevante: java:S107**  
+- **Archivo / componente afectado: Property.java, PropertyService.java, PropertyForm.java**  
 
 ### Motivo de selección
 
-- **Qué problema se observa:**  
-- **Por qué es relevante para el producto:**  
-- **Por qué se prioriza ahora:**  
-- **Qué impacto puede tener si no se trata:**  
-- **Por qué su alcance es adecuado para el Hito 3:**  
+- **Qué problema se observa:** Un método de la capa de servicio (`PropertyService.java`) recibe 8 parámetros individuales sueltos, superando el umbral de 7 parámetros establecido por la regla `java:S107` de SonarQube (mientras que la misma regla en el constructor de `Property.java` se ha justificado y aceptado como deuda al tratarse de una entidad de dominio sin lógica). 
+- **Por qué es relevante para el producto:** Mejora la mantenibilidad, legibilidad y facilidad de evolución del código en la capa de negocio, evitando errores al invocar el método con múltiples parámetros del mismo tipo o al añadir nuevos atributos de propiedad en el futuro. 
+- **Por qué se prioriza ahora:** Porque afecta directamente a la lógica de servicio principal de gestión de propiedades y permite aplicar una refactorización preventiva/perfectiva limpia antes de ampliar funcionalidades en siguientes hitos.  
+- **Qué impacto puede tener si no se trata:** Aumenta la carga cognitiva al mantener el servicio, dificulta las pruebas unitarias y eleva el riesgo de intercambiar argumentos por error cuando se modifique la firma del método.
+- **Por qué su alcance es adecuado para el Hito 3:** Es un problema acotado a un método concreto de `PropertyService.java` y sus llamadas directas, no requiere añadir funcionalidad nueva, permite contrastar alternativas y su efecto es verificable con los tests existentes y un nuevo análisis de SonarQube.  
 
 ### Comprensión de Quality Profile y Quality Gate
 
 > El equipo debe identificar y comprender la configuración de calidad que se está aplicando al proyecto. No es obligatorio modificar el Quality Profile ni el Quality Gate, pero sí saber interpretar su función y justificar cualquier cambio realizado.
 
-- **Quality Profile activo:**  
-- **Lenguaje(s) al que se aplica:**  
-- **Reglas relevantes activas para el problema seleccionado:**  
-- **¿Se ha revisado alguna regla concreta del perfil?:** Sí / No  
-- **Regla(s) revisada(s) y motivo:**  
-- **Quality Gate aplicado:**  
-- **Condición(es) principales del Quality Gate:**  
-- **Estado del Quality Gate en la línea base:** PASS / FAIL  
-- **¿Qué condición ha fallado, si procede?:**  
-- **Interpretación del equipo:**  
-- **¿Se ha modificado el Quality Profile o el Quality Gate?:** Sí / No  
-- **Si se ha modificado, qué se ha cambiado y por qué:**  
+- **Quality Profile activo: Perfil_AlquilaYa**  
+- **Lenguaje(s) al que se aplica: Java**  
+- **Reglas relevantes activas para el problema seleccionado: java:S107**  
+- **¿Se ha revisado alguna regla concreta del perfil?: Sí **  
+- **Regla(s) revisada(s) y motivo:** Se ha revisado `java:S107` para distinguir entre su aparición en el constructor de la entidad `Property.java` (donde solo asigna campos del dominio y se decide aceptar la deuda) y su aparición en `PropertyService.java` (donde sí conviene encapsular los parámetros de entrada en un objeto de datos para mejorar la mantenibilidad).  
+- **Quality Gate aplicado: PlayTime-Code-Gate**  
+- **Condición(es) principales del Quality Gate:** Umbrales mínimos de cobertura, duplicación de código y ausencia de incidencias bloqueantes/críticas sobre el código analizado.
+- **Estado del Quality Gate en la línea base:** PASS  
+- **¿Qué condición ha fallado, si procede?:** Ninguna, está en PASS  
+- **Interpretación del equipo:** Que el Quality Gate esté en `PASS` no significa que el código esté libre de deuda técnica. SonarQube detecta 5 *Code Smells* de mantenibilidad que el equipo debe evaluar con criterio técnico para decidir cuáles corregir y cuáles aceptar justificadamente.  
+- **¿Se ha modificado el Quality Profile o el Quality Gate?:** No  
+- **Si se ha modificado, qué se ha cambiado y por qué:**  No aplica
 
 > **Recordatorio:** el **Quality Profile** define qué reglas se aplican al análisis; el **Quality Gate** define qué condiciones debe cumplir el resultado para considerarse aceptable. No deben modificarse únicamente para “obtener verde”.
 
 ### Comprobación de que es un buen candidato
 
-- [ ] Está respaldado por una evidencia real de calidad.
-- [ ] La causa puede localizarse y comprenderse.
-- [ ] El cambio previsto tiene un alcance acotado.
-- [ ] No exige añadir funcionalidad innecesaria.
-- [ ] Requiere una decisión técnica justificable.
-- [ ] Su efecto puede comprobarse mediante pruebas.
-- [ ] Permite comparar evidencia de calidad antes/después.
+- [x] Está respaldado por una evidencia real de calidad.
+- [x] La causa puede localizarse y comprenderse.
+- [x] El cambio previsto tiene un alcance acotado.
+- [x] No exige añadir funcionalidad innecesaria.
+- [x] Requiere una decisión técnica justificable.
+- [x] Su efecto puede comprobarse mediante pruebas.
+- [x] Permite comparar evidencia de calidad antes/después.
 
 ---
 
@@ -89,55 +89,70 @@
 
 ### Comprensión del problema
 
-- **Qué significa la issue / métrica / deuda:**  
-- **Causa probable:**  
-- **Código o responsabilidades implicadas:**  
-- **Comportamiento funcional que debe conservarse:**  
-- **Riesgo técnico actual:**  
-- **Impacto estimado en mantenibilidad / fiabilidad / seguridad / otro:**  
+- **Qué significa la issue / métrica / deuda:** La regla `java:S107` de SonarQube advierte que un método en `PropertyService.java` recibe 8 parámetros individuales, superando el límite máximo recomendado de 7 parámetros para mantener el código legible y adaptable.
+- **Causa probable:** Durante la implementación inicial del alta o actualización de propiedades, se pasaron todos los atributos del formulario como argumentos sueltos desde el controlador hacia la capa de servicio en lugar de agruparlos en un objeto de transferencia o comando.
+- **Código o responsabilidades implicadas:** La firma del método en `PropertyService.java`, las invocaciones realizadas desde la capa web (`PropertyController`) y las llamadas directas desde las clases de prueba (`PropertyRegistrationTests` y resto de tests de servicio).
+- **Comportamiento funcional que debe conservarse:**  Las validaciones de negocio, la creación y persistencia de la entidad `Property` en base de datos, los códigos de respuesta HTTP/redirecciones y los mensajes de error ante datos inválidos deben mantenerse exactamente iguales.
+- **Riesgo técnico actual:** Alta carga cognitiva al leer o invocar el método, riesgo elevado de intercambiar el orden de parámetros del mismo tipo sin que el compilador lo detecte, y acoplamiento rígido en la firma del servicio ante cualquier atributo nuevo de las propiedades.
+- **Impacto estimado en mantenibilidad / fiabilidad / seguridad / otro:** Impacto directo en **mantenibilidad** y **adaptabilidad** 
 
 ### Alternativas consideradas por el equipo
 
-| Alternativa | Ventajas | Inconvenientes / riesgos | Verificación necesaria |
+|             Alternativa               |        Ventajas      |Inconvenientes / riesgos|  Verificación necesaria |
 |---|---|---|---|
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
+| **Alternativa 1: Encapsular los parámetros en un objeto de datos / DTO (p. ej. `PropertyData` o `CreatePropertyCommand`)** | Reduce la firma del método a 1 parámetro claro; elimina el riesgo de confundir el orden de varios `String`; facilita añadir campos futuros sin romper firmas. | Requiere crear una clase/record auxiliar y actualizar las llamadas en el controlador y los tests existentes. | Ejecutar `./mvnw.cmd clean verify` para comprobar que todos los tests unitarios y de integración siguen en verde y verificar en SonarQube que desaparece `java:S107`. |
+| **Alternativa 2: Reutilizar directamente el formulario web (`PropertyForm`) como parámetro del servicio** | No requiere crear ninguna clase nueva; cambio rápido y con pocas líneas modificadas. | Acopla la capa de negocio (`service`) con una clase de presentación/validación web (`web`), rompiendo la separación de responsabilidades de la arquitectura. | Ejecutar `./mvnw.cmd clean verify` y revisar en el `diff` que no se introducen dependencias circulares entre paquetes. |
+| **Alternativa 3: Aceptar la deuda y no modificar el método (posponer)** | Riesgo cero de introducir regresiones funcionales inmediatas; no requiere cambiar llamadas ni tests. | Mantiene el Code Smell *Major* en la capa de servicio y perpetúa una firma difícil de mantener cuando crezca el modelo de propiedades. | Documentar la justificación en `QUALITY_PLAN.md` y el registro de incidencias. |
 
 ### Propuesta humana inicial
 
-1.  
-2.  
-3.  
+1.  Crear un objeto inmutable ligero (record o clase DTO en el paquete de servicio/dominio, como `PropertyInput` o `CreatePropertyRequest`) que agrupe los 8 atributos necesarios para registrar la propiedad.
+2.  Refactorizar la firma del método en `PropertyService.java` para que reciba dicho objeto en lugar de los 8 parámetros sueltos, manteniendo intacta la lógica interna de creación y persistencia.
+3.  Actualizar las llamadas en el controlador web y en las clases de test existentes (`PropertyRegistrationTests`, etc.), asegurando que se conservan todas las aserciones y casos de prueba sin añadir funcionalidad nueva.
 
-**Alternativa preferida inicialmente:**  
+**Alternativa preferida inicialmente:**  Alternativa 1
 
-**Justificación:**  
+**Justificación:** Es menos complicado y mantenemos las responsabilidades.
 
 ---
 
 ## 4. Contexto proporcionado al agente
 
-- [ ] Repositorio abierto.
-- [ ] Rama correcta.
-- [ ] `AGENTS.md` y skills aplicables.
-- [ ] `docs/quality/QUALITY_PLAN.md`.
-- [ ] Evidencia de Sonar / issue / métrica seleccionada.
-- [ ] Quality Profile activo y reglas relevantes.
-- [ ] Quality Gate aplicado y condición(es) relevantes.
-- [ ] Código afectado y contexto necesario.
-- [ ] Pruebas existentes relacionadas.
-- [ ] Diagnóstico humano ya realizado.
+- [x] Repositorio abierto.
+- [x] Rama correcta.
+- [x] `AGENTS.md` y skills aplicables.
+- [x] `docs/quality/QUALITY_PLAN.md`.
+- [x] Evidencia de Sonar / issue / métrica seleccionada.
+- [x] Quality Profile activo y reglas relevantes.
+- [x] Quality Gate aplicado y condición(es) relevantes.
+- [x] Código afectado y contexto necesario.
+- [x] Pruebas existentes relacionadas.
+- [x] Diagnóstico humano ya realizado.
 
-**Herramienta / agente:**  
-**Entorno:**  
-**Modelo, si procede:**  
+**Herramienta / agente:** Codex 
+**Entorno:**  Visual Studio Code con GitHub Copilot
+**Modelo, si procede:** Auto  
 
 ### Prompt principal
 
 ```text
 [Incluir el prompt utilizado o una versión resumida fiel.]
 ```
+
+Analiza este objetivo de mantenimiento aplicando la skill de calidad definida en AGENTS.md:
+
+- Problema seleccionado: Regla java:S107 ("Method has 8 parameters, which is greater than 7 authorized") en src/main/java/es/uclm/rental_platform/service/PropertyService.java.
+- Contexto y restricciones: El comportamiento funcional, validaciones y persistencia deben mantenerse intactos. No debemos modificar Property.java (cuya deuda en el constructor ya fue evaluada y aceptada por el equipo).
+
+Sigue exactamente estos pasos:
+1. Lee docs/quality/QUALITY_PLAN.md para alinear el análisis con nuestros objetivos de calidad.
+2. Revisa la incidencia java:S107 e inspecciona el código afectado en PropertyService.java y sus llamadas.
+3. Contrasta nuestro diagnóstico humano previo (especialmente el trade-off entre crear un DTO específico frente a reutilizar PropertyForm directamente en el servicio).
+4. Propón alternativas concretas de refactorización detallando ventajas, inconvenientes y alcance.
+5. Indica los riesgos técnicos y las pruebas de regresión necesarias para verificar el cambio.
+6. No modifiques ningún archivo todavía.
+7. Espera aprobación humana explícita antes de implementar cualquier cambio.
+
 
 > El prompt debe pedir análisis y alternativas antes de modificar archivos, y debe exigir aprobación humana previa a cualquier implementación.
 
@@ -147,28 +162,28 @@
 
 ### Interpretación del problema
 
-- **Qué regla / problema identifica:**  
-- **Por qué aparece según el agente:**  
-- **Impacto real que atribuye:**  
-- **Relación con el contexto del proyecto:**  
-- **Relación con `QUALITY_PLAN.md`:**  
-- **Relación con el Quality Profile y las reglas activas:**  
-- **Relación con el Quality Gate, si procede:**  
+- **Qué regla / problema identifica:** Regla `java:S107` en `PropertyService.java`, donde el método `createProperty` recibe ocho valores individuales para construir y persistir una entidad `Property`.
+- **Por qué aparece según el agente:** Porque `createProperty` recibe ocho argumentos sueltos desde `PropertyController.java` en lugar de agrupar los datos de entrada en un objeto específico de la capa de servicio/aplicación.   
+- **Impacto real que atribuye:**  Problema de **mantenibilidad**
+- **Relación con el contexto del proyecto:**  La llamada de producción está en `PropertyController.java`, que ya depende del servicio manteniendo el sentido de las capas; además, el agente respeta que el constructor de `Property.java` queda fuera de esta intervención al haberse aceptado conscientemente como deuda.
+- **Relación con `QUALITY_PLAN.md`:**  El Plan de Calidad prioriza la mantenibilidad, las responsabilidades acotadas, la separación entre `Controller`, `Service` y `Repository`, y la fiabilidad mediante cambios controlados, errores visibles y un *build* verificable.
+- **Relación con el Quality Profile y las reglas activas:** Se analiza bajo el Quality Profile `Perfil_AlquilaYa`, manteniendo activa la regla `java:S107` para evitar firmas con exceso de parámetros en la lógica de servicio.
+- **Relación con el Quality Gate, si procede:** El Quality Gate `PlayTime-Code-Gate` está en estado `PASS`, pero el agente señala que ese aprobado no elimina la deuda técnica existente y que conviene resolverla de forma controlada.
 
 ### Alternativas propuestas
 
 | Alternativa propuesta por el agente | Ventajas | Riesgos / inconvenientes | Pruebas sugeridas |
 |---|---|---|---|
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
+| **Alternativa 1: Comando/DTO de creación dedicado (`CreatePropertyCommand` o `PropertyInput`)** | Mantiene las capas desacopladas (`Controller` → `Service`), hace explícito el contrato del servicio y evita pasar argumentos sueltos. | Añade un tipo nuevo y obliga a adaptar el controlador y los tests; además, hay que verificar en SonarQube que el nuevo objeto no genere otra incidencia `java:S107` (p. ej., por un constructor con 8 parámetros). | Ejecutar `PropertyRegistrationTests`, `PropertyAddressTests`, `PropertyPricePerNightTest`, comprobar que se persisten todos los campos con `./mvnw.cmd clean verify` y repetir SonarQube con el mismo perfil. |
+| **Alternativa 2: Pasar `PropertyForm` directamente al servicio** | Requiere el menor cambio inmediato y elimina la llamada con ocho argumentos sin crear una clase adicional. | Acopla la capa de negocio (`service`) con la de presentación/validación web (`web`), invirtiendo la separación de capas establecida en `AGENTS.md` y en `QUALITY_PLAN.md` (el agente la descarta). | Ejecutar las pruebas existentes de registro y formulario (`PropertyRegistrationTests`, `PropertyAddressTests`) y `./mvnw.cmd clean verify`. |
+| **Alternativa 3: Mantener la firma actual y posponer** | No introduce riesgo de regresión por refactorización y mantiene el Quality Gate actual en `PASS`. | Deja activo el *Code Smell* y el riesgo de mantenimiento en `PropertyService.java`, obligando a registrar la decisión como deuda aceptada. | Mantener la batería de pruebas actual en verde sin cambios en el código. |
 
 ### Recomendación del agente
 
-- **Opción recomendada:**  
-- **Justificación:**  
-- **Archivos que propone modificar:**  
-- **Pruebas / regresión que propone ejecutar:**  
+- **Opción recomendada:** Alternativa 1: usar un objeto de entrada específico de la capa de servicio/aplicación (`CreatePropertyCommand` o `PropertyInput`), descartando reutilizar `PropertyForm`.
+- **Justificación:**  Preserva la separación arquitectónica entre `web` y `service` definida en `AGENTS.md` y en `QUALITY_PLAN.md`, mantiene la validación del formulario en el controlador y conserva intacta la construcción y persistencia de `Property` (vigilando que el constructor del nuevo comando no vuelva a disparar `java:S107`).
+- **Archivos que propone modificar:** `PropertyService.java` (firma de `createProperty`), el nuevo objeto de entrada (`CreatePropertyCommand` o `PropertyInput`), `PropertyController.java` (llamada al servicio y mapeo desde el formulario) y las clases de prueba afectadas (`PropertyRegistrationTests.java`, `PropertyAddressTests.java`, etc.), dejando `Property.java` intacto.
+- **Pruebas / regresión que propone ejecutar:**  Verificar los tests existentes (`PropertyRegistrationTests.java`, `PropertyAddressTests.java`, `PropertyPricePerNightTest.java`) comprobando que se conservan todos los campos, validaciones, persistencia y redirecciones mediante `./mvnw.cmd clean verify`, y relanzar el análisis de SonarQube con el perfil `Perfil_AlquilaYa` para confirmar el cierre de `java:S107`.
 
 ---
 
@@ -178,38 +193,37 @@
 
 | Aspecto | Diagnóstico humano | Análisis del agente | Coincidencia / diferencia |
 |---|---|---|---|
-| Causa |  |  |  |
-| Impacto |  |  |  |
-| Alternativas |  |  |  |
-| Riesgos |  |  |  |
-| Verificación |  |  |  |
-
+| Causa | Pasar los 8 atributos de la propiedad como argumentos sueltos desde el controlador hacia `PropertyService` en lugar de agruparlos. | El método `createProperty` en `PropertyService.java` recibe 8 valores individuales desde `PropertyController.java` para construir y persistir `Property`. | **Coincidencia total.** Ambos identifican el exceso de argumentos sueltos en la firma del servicio como origen de `java:S107`. |
+| Impacto | Degradación de la mantenibilidad y adaptabilidad, riesgo de confundir argumentos del mismo tipo (`String`) y mayor esfuerzo al ampliar campos. | Problema exclusivo de mantenibilidad (firma difícil de leer y riesgo de confundir parámetros), sin tratarse de un fallo funcional. | **Coincidencia.** Ambos coinciden en que es un problema estructural/preventivo y no un defecto funcional. |
+| Alternativas | 1) Crear un DTO/Command dedicado; 2) Reutilizar `PropertyForm` en el servicio; 3) Aceptar la deuda y posponer. | Las mismas tres opciones, pero descarta explícitamente reutilizar `PropertyForm` para no violar la separación de capas entre `web` y `service`. | **Diferencia clave (aporte del agente).** El agente advierte que pasar `PropertyForm` acoplaría `service` con `web`, incumpliendo `AGENTS.md` y `QUALITY_PLAN.md`. |
+| Riesgos | Romper invocaciones existentes en controladores y tests o alterar validaciones y persistencia. | Añade dos riesgos concretos: mapear algún campo al equivocado desde el formulario y provocar una nueva `java:S107` si el constructor del DTO nuevo tiene 8 parámetros. | **Aporte significativo del agente.** Detecta el riesgo de reproducir `java:S107` en la clase nueva y concreta el riesgo de mapeo de campos. |
+| Verificación | Ejecutar `./mvnw.cmd clean verify` sobre los tests existentes (`PropertyRegistrationTests`, etc.) y relanzar SonarQube. | Identifica los tests exactos (`PropertyRegistrationTests`, `PropertyAddressTests`, `PropertyPricePerNightTest`), señala que en `PropertyPricePerNightTest` faltan anotaciones `@Test` en casos límite y pide verificar todos los campos persistidos. | **Aporte técnico del agente.** Concreta exactamente qué clases de test cubren cada flujo y qué limitaciones tienen actualmente. |
 ### Revisión humana de la propuesta
 
-- [ ] Coincidimos con la propuesta del agente.
+- [x] Coincidimos con la propuesta del agente.
 - [ ] La modificamos antes de implementarla.
 - [ ] La rechazamos y elegimos otra alternativa.
 - [ ] Decidimos no intervenir y justificamos la deuda / posposición.
 
-**Qué se acepta:**  
+**Qué se acepta:** Se acepta la recomendación del agente de descartar `PropertyForm` para mantener desacopladas las capas `web` y `service` según `AGENTS.md` y `QUALITY_PLAN.md`, creando un objeto de entrada específico (`CreatePropertyCommand`) para `PropertyService.createProperty(...)` y dejando intacta la entidad `Property.java`.  
 
-**Qué se modifica o rechaza:**  
+**Qué se modifica o rechaza:** Para evitar el riesgo advertido por el propio agente de generar una nueva incidencia `java:S107` al crear `CreatePropertyCommand`, se especifica en el diseño que `CreatePropertyCommand` no tendrá un constructor de 8 parámetros (se construirá mediante patrón *Builder* o constructor sin argumentos + *setters* / métodos fluidos). 
 
-**Justificación de la decisión:**  
+**Justificación de la decisión:**  Aunque reutilizar `PropertyForm` requería menos líneas de código, acoplaría la capa de dominio/servicio con un formulario de presentación web, contradiciendo la arquitectura del proyecto. Usar `CreatePropertyCommand` (sin constructor de 8 argumentos) resuelve definitivamente `java:S107` en `PropertyService`, respeta la separación de responsabilidades y mantiene una intervención acotada y verificable mediante regresión.
 
 ### Plan final aprobado
 
-1.  
-2.  
-3.  
-4.  
+1. Crear la clase `CreatePropertyCommand` en el paquete de servicio/aplicación con los 8 atributos de alta de propiedad, evitando un constructor de 8 parámetros (mediante *Builder* o *setters*) para no disparar `java:S107`.
+2. Refactorizar la firma de `createProperty` en `PropertyService.java` para que reciba `CreatePropertyCommand` como único parámetro, conservando exactamente la misma construcción de `Property` y llamada al repositorio.
+3. Actualizar `PropertyController.java` (mapeando los datos validados de `PropertyForm` a `CreatePropertyCommand`) y adaptar las llamadas directas en las clases de test afectadas.
+4. Añadir o revisar las aserciones de regresión en `PropertyRegistrationTests.java` para garantizar que todos los campos de la propiedad se persisten correctamente, ejecutar `./mvnw.cmd clean verify` y lanzar un nuevo análisis en SonarQube con el perfil `Perfil_AlquilaYa`.
 
 ### Límites de la intervención
 
-- **Qué archivos / componentes se pueden modificar:**  
-- **Qué queda fuera de alcance:**  
-- **Qué comportamiento debe permanecer inalterado:**  
-- **Qué comprobaciones son obligatorias antes de integrar:**  
+- **Qué archivos / componentes se pueden modificar:** `CreatePropertyCommand.java` (nuevo archivo en paquete de servicio), `PropertyService.java`, `PropertyController.java` y las clases de test que invoquen directamente a `createProperty` (como `PropertyRegistrationTests.java`). 
+- **Qué queda fuera de alcance:** El constructor de `Property.java` (deuda `java:S107` ya aceptada por el equipo), la lógica de validación de anotaciones de `PropertyForm.java`, otras incidencias de SonarQube no seleccionadas en Hito 3, el Quality Profile `Perfil_AlquilaYa` y el Quality Gate `PlayTime-Code-Gate`. 
+- **Qué comportamiento debe permanecer inalterado:** Todas las reglas de validación del formulario en el controlador, las redirecciones y códigos HTTP, los mensajes de error, el comportamiento transaccional y la persistencia íntegra de los 8 atributos de `Property` en base de datos. 
+- **Qué comprobaciones son obligatorias antes de integrar:**  Revisión manual del `git diff` para verificar que no hay cambios ajenos ni aserciones eliminadas, ejecución limpia de `./mvnw.cmd clean verify` con todos los tests en verde y nuevo análisis de SonarQube confirmando la desaparición de `java:S107` en `PropertyService.java` sin introducir nuevas incidencias.
 
 ---
 
