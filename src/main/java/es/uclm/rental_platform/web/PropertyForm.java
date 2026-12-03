@@ -30,7 +30,7 @@ public class PropertyForm {
 
     /** Tipo de vía elegido en el desplegable. */
     @NotBlank
-    @Pattern(regexp = "Calle|Avenida|Plaza|Paseo|Carretera|Camino|Travesía|Otro",
+    @Pattern(regexp = "Calle|Avenida|Plaza|Paseo|Carretera|Camino|Travesia|Otro",
             message = "Selecciona un tipo de vía válido.")
     private String streetType;
 

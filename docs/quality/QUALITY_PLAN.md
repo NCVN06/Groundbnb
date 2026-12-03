@@ -124,9 +124,9 @@ Criterios actuales:
 | Aspecto pendiente | Tipo | Acción prevista | Responsable | Estado |
 | --- | --- | --- | --- | --- |
 | Persistencia | Funcional | Implementar script que simule persistencia | Nicolás | Hecho |
-| Constructor de Property tiene 8 parametros | Integracion | Quitar el parametro 'city' del constructor | Pedro | Pendiente |
-| Metodo de Property tiene 8 parametros | Integracion | Quitar el parametro city del constructor | Pedro | Pendiente |
-| Patron de PropertyForm.java con caracteres especiales | Integración | Quitar el caracter especial | Pedro | Pendiente |
+| Constructor de PropertyForm.java tiene 8 parametros | Integracion | Quitar el parametro 'city' del constructor | Pedro | Pendiente |
+| Metodo de PropertyForm.java tiene 8 parametros | Integracion | Quitar el parametro 'city' del constructor | Pedro | Pendiente |
+| Patron de PropertyForm.java con caracteres especiales | Integración | Quitar el caracter especial | Pedro | Hecho |
 
 
 
