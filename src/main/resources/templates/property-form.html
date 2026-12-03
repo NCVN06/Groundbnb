@@ -1,72 +1,133 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <meta charset="UTF-8">
-        <title>Publicar propiedad</title>
-    </head>
-    <body>
-        <h1>Publicar una propiedad</h1>
-        <p th:if="${created}" role="status">La propiedad se ha registrado correctamente.</p>
+<head th:replace="~{fragments/layout :: head('Publicar propiedad')}">
+    <title>Publicar propiedad · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('publish')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
 
-        <form th:action="@{/properties}" th:object="${propertyForm}" method="post">
-            <div>
-                <label for="title">Nombre</label>
-                <input id="title" type="text" th:field="*{title}" required>
-                <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+<main id="main" class="container">
+    <div class="page-head">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+            <ol>
+                <li><a th:href="@{/}">Inicio</a></li>
+                <li aria-current="page">Publicar propiedad</li>
+            </ol>
+        </nav>
+        <h1>Publicar una propiedad</h1>
+        <p>Completa los tres pasos. Los campos marcados con <span class="req" aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+    </div>
+
+    <div th:if="${created}" class="alert alert-success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+        <div>
+            <p class="alert-title" role="status">La propiedad se ha registrado correctamente.</p>
+            <p>Ya aparece en el catálogo de GroundBnB.</p>
+            <div class="alert-actions">
+                <a class="btn btn-primary" th:href="@{/}">Ver catálogo</a>
+                <a class="btn btn-secondary" href="#info">Publicar otra</a>
             </div>
-            <div>
-                <label for="description">Descripción</label>
-                <textarea id="description" th:field="*{description}" required></textarea>
-                <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+        </div>
+    </div>
+
+    <div class="form-layout">
+        <nav class="steps" aria-label="Pasos del formulario">
+            <ol>
+                <li><a href="#info" class="is-current"><span class="step-num">1</span> Información</a></li>
+                <li><a href="#address"><span class="step-num">2</span> Dirección</a></li>
+                <li><a href="#conditions"><span class="step-num">3</span> Precio y condiciones</a></li>
+            </ol>
+        </nav>
+
+        <form class="property-form" th:action="@{/properties}" th:object="${propertyForm}" method="post">
+            <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5h.01"/></svg>
+                <div>
+                    <p class="alert-title">No se ha podido publicar la propiedad.</p>
+                    <p>Revisa los campos marcados en rojo y vuelve a intentarlo.</p>
+                </div>
             </div>
-            <fieldset>
-                <legend>Dirección</legend>
-                <div>
-                    <label for="streetType">Tipo de vía</label>
-                    <select id="streetType" th:field="*{streetType}" required>
-                        <option value="">Selecciona un tipo de vía</option>
-                        <option value="Calle">Calle</option>
-                        <option value="Avenida">Avenida</option>
-                        <option value="Plaza">Plaza</option>
-                        <option value="Paseo">Paseo</option>
-                        <option value="Carretera">Carretera</option>
-                        <option value="Camino">Camino</option>
-                        <option value="Travesía">Travesía</option>
-                        <option value="Otro">Otro</option>
-                    </select>
-                    <span th:if="${#fields.hasErrors('streetType')}" th:errors="*{streetType}"></span>
+
+            <!-- Paso 1: información básica -->
+            <fieldset id="info" class="form-card">
+                <legend><span class="step-num">1</span> Información básica</legend>
+                <div class="field-grid">
+                    <div class="field col-6">
+                        <label for="title">Nombre<span class="req" aria-hidden="true">*</span></label>
+                        <input id="title" type="text" th:field="*{title}" required
+                               placeholder="Ej.: Ático luminoso con terraza">
+                        <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                    </div>
+                    <div class="field col-6">
+                        <label for="description">Descripción<span class="req" aria-hidden="true">*</span></label>
+                        <textarea id="description" th:field="*{description}" required data-counter="descriptionCounter"
+                                  placeholder="Cuenta qué hace especial a tu alojamiento"></textarea>
+                        <span id="descriptionCounter" class="counter" aria-live="polite"></span>
+                        <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+                    </div>
+                    <div class="field col-6">
+                        <label for="amenities">Comodidades<span class="req" aria-hidden="true">*</span></label>
+                        <textarea id="amenities" th:field="*{amenities}" required aria-describedby="amenitiesHint"
+                                  placeholder="Wi-Fi, cocina equipada, terraza"></textarea>
+                        <span id="amenitiesHint" class="hint">Sepáralas con comas: se mostrarán como etiquetas en el catálogo.</span>
+                        <span class="field-error" th:if="${#fields.hasErrors('amenities')}" th:errors="*{amenities}"></span>
+                    </div>
                 </div>
-                <div>
-                    <label for="streetName">Calle o nombre de la vía</label>
-                    <input id="streetName" type="text" th:field="*{streetName}"
-                           autocomplete="address-line1" required>
-                    <span th:if="${#fields.hasErrors('streetName')}" th:errors="*{streetName}"></span>
-                </div>
-                <div>
-                    <label for="number">Número</label>
-                    <input id="number" type="text" th:field="*{number}"
-                           maxlength="20" placeholder="Ej.: 10 o s/n" required>
-                    <span th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></span>
-                </div>
-                <div>
-                    <label for="portal">Portal / Escalera (opcional)</label>
-                    <input id="portal" type="text" th:field="*{portal}" maxlength="20">
-                    <span th:if="${#fields.hasErrors('portal')}" th:errors="*{portal}"></span>
-                </div>
-                <div>
-                    <label for="floor">Piso o planta (opcional)</label>
-                    <input id="floor" type="text" th:field="*{floor}" maxlength="20">
-                    <span th:if="${#fields.hasErrors('floor')}" th:errors="*{floor}"></span>
-                </div>
-                <div>
-                    <label for="door">Puerta / Letra (opcional)</label>
-                    <input id="door" type="text" th:field="*{door}" maxlength="20">
-                    <span th:if="${#fields.hasErrors('door')}" th:errors="*{door}"></span>
-                </div>
-                <div>
-                    <label for="province">Provincia</label>
-                    <select id="province" th:field="*{province}" autocomplete="address-level1" required>
-                        <option value="">Selecciona una provincia</option>
+            </fieldset>
+
+            <!-- Paso 2: dirección -->
+            <fieldset id="address" class="form-card">
+                <legend><span class="step-num">2</span> Dirección</legend>
+                <p class="form-card-intro">Elige primero la provincia: la ciudad y el código postal se activan a continuación.</p>
+                <div class="field-grid">
+                    <div class="field col-2">
+                        <label for="streetType">Tipo de vía<span class="req" aria-hidden="true">*</span></label>
+                        <select id="streetType" th:field="*{streetType}" required>
+                            <option value="">Selecciona un tipo de vía</option>
+                            <option value="Calle">Calle</option>
+                            <option value="Avenida">Avenida</option>
+                            <option value="Plaza">Plaza</option>
+                            <option value="Paseo">Paseo</option>
+                            <option value="Carretera">Carretera</option>
+                            <option value="Camino">Camino</option>
+                            <option value="Travesía">Travesía</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('streetType')}" th:errors="*{streetType}"></span>
+                    </div>
+                    <div class="field col-4">
+                        <label for="streetName">Calle o nombre de la vía<span class="req" aria-hidden="true">*</span></label>
+                        <input id="streetName" type="text" th:field="*{streetName}"
+                               autocomplete="address-line1" required>
+                        <span class="field-error" th:if="${#fields.hasErrors('streetName')}" th:errors="*{streetName}"></span>
+                    </div>
+                    <div class="field col-3">
+                        <label for="number">Número<span class="req" aria-hidden="true">*</span></label>
+                        <input id="number" type="text" th:field="*{number}"
+                               maxlength="20" placeholder="Ej.: 10 o s/n" required>
+                        <span class="field-error" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></span>
+                    </div>
+                    <div class="field col-3">
+                        <label for="portal">Portal / Escalera (opcional)</label>
+                        <input id="portal" type="text" th:field="*{portal}" maxlength="20">
+                        <span class="field-error" th:if="${#fields.hasErrors('portal')}" th:errors="*{portal}"></span>
+                    </div>
+                    <div class="field col-3">
+                        <label for="floor">Piso o planta (opcional)</label>
+                        <input id="floor" type="text" th:field="*{floor}" maxlength="20">
+                        <span class="field-error" th:if="${#fields.hasErrors('floor')}" th:errors="*{floor}"></span>
+                    </div>
+                    <div class="field col-3">
+                        <label for="door">Puerta / Letra (opcional)</label>
+                        <input id="door" type="text" th:field="*{door}" maxlength="20">
+                        <span class="field-error" th:if="${#fields.hasErrors('door')}" th:errors="*{door}"></span>
+                    </div>
+                    <div class="field col-2">
+                        <label for="province">Provincia<span class="req" aria-hidden="true">*</span></label>
+                        <select id="province" th:field="*{province}" autocomplete="address-level1" required>
+                            <option value="">Selecciona una provincia</option>
                         <optgroup label="Provincias">
                             <option value="Álava">Álava</option>
                             <option value="Albacete">Albacete</option>
@@ -123,154 +184,194 @@
                             <option value="Ciudad Autónoma de Ceuta">Ceuta</option>
                             <option value="Ciudad Autónoma de Melilla">Melilla</option>
                         </optgroup>
-                    </select>
-                    <span th:if="${#fields.hasErrors('province')}" th:errors="*{province}"></span>
-                </div>
-                <div>
-                    <label for="city">Ciudad / Municipio</label>
-                    <select id="city" th:field="*{city}" autocomplete="address-level2" required disabled>
-                        <option value="">Selecciona una provincia primero</option>
-                    </select>
-                    <span th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
-                </div>
-                <div>
-                    <label for="postalCode">Código postal</label>
-                    <input id="postalCode" type="text" th:field="*{postalCode}"
-                           inputmode="numeric" pattern="[0-9]{5}" maxlength="5"
-                           placeholder="Se completará al elegir la ciudad"
-                           autocomplete="postal-code" required readonly>
-                    <select id="postalCodeOptions" autocomplete="postal-code" required disabled hidden>
-                        <option value="">Selecciona un código postal</option>
-                    </select>
-                    <span th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></span>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('province')}" th:errors="*{province}"></span>
+                    </div>
+                    <div class="field col-2">
+                        <label for="city">Ciudad / Municipio<span class="req" aria-hidden="true">*</span></label>
+                        <select id="city" th:field="*{city}" autocomplete="address-level2" required disabled>
+                            <option value="">Selecciona una provincia primero</option>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+                    </div>
+                    <div class="field col-2">
+                        <label for="postalCode">Código postal<span class="req" aria-hidden="true">*</span></label>
+                        <input id="postalCode" type="text" th:field="*{postalCode}"
+                               inputmode="numeric" pattern="[0-9]{5}" maxlength="5"
+                               placeholder="Se completará al elegir la ciudad"
+                               autocomplete="postal-code" required readonly>
+                        <select id="postalCodeOptions" autocomplete="postal-code" required disabled hidden>
+                            <option value="">Selecciona un código postal</option>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></span>
+                    </div>
                 </div>
                 <small id="municipalityError" role="alert" hidden></small>
             </fieldset>
-            <div>
-                <label for="pricePerNight">Precio por noche</label>
-                <input id="pricePerNight" type="number" min="0.01" step="0.01"
-                       th:field="*{pricePerNight}" required>
-                <span th:if="${#fields.hasErrors('pricePerNight')}" th:errors="*{pricePerNight}"></span>
-            </div>
-            <div>
-                <label for="amenities">Comodidades</label>
-                <textarea id="amenities" th:field="*{amenities}" required></textarea>
-                <span th:if="${#fields.hasErrors('amenities')}" th:errors="*{amenities}"></span>
-            </div>
-            <div>
-                <label for="type">Tipo de alojamiento</label>
-                <select id="type" th:field="*{type}" required>
-                    <option value="">Selecciona una opción</option>
-                    <option value="HOME">Vivienda completa</option>
-                    <option value="ROOM">Habitación</option>
-                </select>
-                <span th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></span>
-            </div>
-            <fieldset>
-                <legend>¿Permitir reservas directas?</legend>
-                <label>
-                    <input type="radio" th:field="*{instantBooking}" value="true" required>
-                    Sí
-                </label>
-                <label>
-                    <input type="radio" th:field="*{instantBooking}" value="false" required>
-                    No
-                </label>
-                <span th:if="${#fields.hasErrors('instantBooking')}" th:errors="*{instantBooking}"></span>
+
+            <!-- Paso 3: precio y condiciones -->
+            <fieldset id="conditions" class="form-card">
+                <legend><span class="step-num">3</span> Precio y condiciones</legend>
+                <div class="field-grid">
+                    <div class="field col-3">
+                        <label for="pricePerNight">Precio por noche<span class="req" aria-hidden="true">*</span></label>
+                        <div class="input-affix">
+                            <span class="affix" aria-hidden="true">€</span>
+                            <input id="pricePerNight" type="number" min="0.01" step="0.01"
+                                   th:field="*{pricePerNight}" required placeholder="0,00"
+                                   aria-describedby="pricePreview">
+                        </div>
+                        <span id="pricePreview" class="hint" aria-live="polite">Importe en euros, con hasta dos decimales.</span>
+                        <span class="field-error" th:if="${#fields.hasErrors('pricePerNight')}" th:errors="*{pricePerNight}"></span>
+                    </div>
+                    <fieldset class="option-group col-6">
+                        <legend>Tipo de alojamiento<span class="req" aria-hidden="true">*</span></legend>
+                        <div class="option-cards">
+                            <label class="option-card">
+                                <input type="radio" th:field="*{type}" value="HOME" required>
+                                <span class="option-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+                                </span>
+                                <span class="option-text"><strong>Vivienda completa</strong><small>Los huéspedes tienen todo el espacio</small></span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" th:field="*{type}" value="ROOM" required>
+                                <span class="option-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>
+                                </span>
+                                <span class="option-text"><strong>Habitación</strong><small>Espacio privado en una vivienda</small></span>
+                            </label>
+                        </div>
+                        <span class="field-error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></span>
+                    </fieldset>
+                    <fieldset class="option-group col-6">
+                        <legend>¿Permitir reservas directas?<span class="req" aria-hidden="true">*</span></legend>
+                        <div class="option-cards">
+                            <label class="option-card">
+                                <input type="radio" th:field="*{instantBooking}" value="true" required>
+                                <span class="option-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+                                </span>
+                                <span class="option-text"><strong>Sí</strong><small>Reserva inmediata, sin esperar tu aprobación</small></span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" th:field="*{instantBooking}" value="false" required>
+                                <span class="option-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                </span>
+                                <span class="option-text"><strong>No</strong><small>Revisarás cada solicitud antes de aceptarla</small></span>
+                            </label>
+                        </div>
+                        <span class="field-error" th:if="${#fields.hasErrors('instantBooking')}" th:errors="*{instantBooking}"></span>
+                    </fieldset>
+                </div>
             </fieldset>
-            <button type="submit">Registrar propiedad</button>
+
+            <div class="form-actions">
+                <span class="hint">Podrás ver la propiedad en el catálogo nada más publicarla.</span>
+                <a class="btn btn-ghost" th:href="@{/}">Volver al inicio</a>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+                    <span class="btn-label">Registrar propiedad</span>
+                </button>
+            </div>
         </form>
-        <a th:href="@{/}">Volver al inicio</a>
-        <script th:inline="javascript">
-            const provinceSelect = document.getElementById("province");
-            const citySelect = document.getElementById("city");
-            const postalCodeInput = document.getElementById("postalCode");
-            const postalCodeSelect = document.getElementById("postalCodeOptions");
-            const municipalityError = document.getElementById("municipalityError");
-            const municipalityCatalogUrl = /*[[@{/data/municipalities.json}]]*/ "/data/municipalities.json";
-            const initialCity = /*[[${propertyForm.city}]]*/ "";
-            const initialPostalCode = postalCodeInput.value;
-            let municipalityCatalog;
+    </div>
+</main>
 
-            function resetPostalCode() {
-                postalCodeInput.value = "";
-                postalCodeInput.disabled = false;
-                postalCodeInput.readOnly = true;
-                postalCodeInput.hidden = false;
-                postalCodeSelect.replaceChildren(new Option("Selecciona un código postal", ""));
-                postalCodeSelect.disabled = true;
-                postalCodeSelect.hidden = true;
-                postalCodeSelect.removeAttribute("name");
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+    <script th:inline="javascript">
+        const provinceSelect = document.getElementById("province");
+        const citySelect = document.getElementById("city");
+        const postalCodeInput = document.getElementById("postalCode");
+        const postalCodeSelect = document.getElementById("postalCodeOptions");
+        const municipalityError = document.getElementById("municipalityError");
+        const municipalityCatalogUrl = /*[[@{/data/municipalities.json}]]*/ "/data/municipalities.json";
+        const initialCity = /*[[${propertyForm.city}]]*/ "";
+        const initialPostalCode = postalCodeInput.value;
+        let municipalityCatalog;
+
+        function resetPostalCode() {
+            postalCodeInput.value = "";
+            postalCodeInput.disabled = false;
+            postalCodeInput.readOnly = true;
+            postalCodeInput.hidden = false;
+            postalCodeSelect.replaceChildren(new Option("Selecciona un código postal", ""));
+            postalCodeSelect.disabled = true;
+            postalCodeSelect.hidden = true;
+            postalCodeSelect.removeAttribute("name");
+        }
+
+        function updatePostalCodes(city, preferredPostalCode = "") {
+            const postalCodes = city ? city.postalCodes : [];
+            resetPostalCode();
+
+            if (postalCodes.length === 1) {
+                postalCodeInput.value = postalCodes[0];
+                return;
             }
 
-            function updatePostalCodes(city, preferredPostalCode = "") {
-                const postalCodes = city ? city.postalCodes : [];
+            if (postalCodes.length > 1) {
+                postalCodeInput.disabled = true;
+                postalCodeInput.hidden = true;
+                postalCodeSelect.name = "postalCode";
+                postalCodeSelect.disabled = false;
+                postalCodeSelect.hidden = false;
+
+                for (const postalCode of postalCodes) {
+                    postalCodeSelect.add(new Option(postalCode, postalCode));
+                }
+
+                if (postalCodes.includes(preferredPostalCode)) {
+                    postalCodeSelect.value = preferredPostalCode;
+                }
+            }
+        }
+
+        function updateCities(preferredCity = "", preferredPostalCode = "") {
+            const municipalities = municipalityCatalog[provinceSelect.value] || [];
+            citySelect.replaceChildren(new Option("Selecciona una ciudad", ""));
+            citySelect.disabled = municipalities.length === 0;
+
+            for (const municipality of municipalities) {
+                citySelect.add(new Option(municipality.name, municipality.name));
+            }
+
+            if (municipalities.some(municipality => municipality.name === preferredCity)) {
+                citySelect.value = preferredCity;
+                const selectedCity = municipalities.find(municipality => municipality.name === preferredCity);
+                updatePostalCodes(selectedCity, preferredPostalCode);
+            } else {
+                citySelect.value = "";
                 resetPostalCode();
-
-                if (postalCodes.length === 1) {
-                    postalCodeInput.value = postalCodes[0];
-                    return;
-                }
-
-                if (postalCodes.length > 1) {
-                    postalCodeInput.disabled = true;
-                    postalCodeInput.hidden = true;
-                    postalCodeSelect.name = "postalCode";
-                    postalCodeSelect.disabled = false;
-                    postalCodeSelect.hidden = false;
-
-                    for (const postalCode of postalCodes) {
-                        postalCodeSelect.add(new Option(postalCode, postalCode));
-                    }
-
-                    if (postalCodes.includes(preferredPostalCode)) {
-                        postalCodeSelect.value = preferredPostalCode;
-                    }
-                }
             }
+        }
 
-            function updateCities(preferredCity = "", preferredPostalCode = "") {
-                const municipalities = municipalityCatalog[provinceSelect.value] || [];
-                citySelect.replaceChildren(new Option("Selecciona una ciudad", ""));
-                citySelect.disabled = municipalities.length === 0;
-
-                for (const municipality of municipalities) {
-                    citySelect.add(new Option(municipality.name, municipality.name));
+        fetch(municipalityCatalogUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`El catálogo respondió con HTTP ${response.status}.`);
                 }
-
-                if (municipalities.some(municipality => municipality.name === preferredCity)) {
-                    citySelect.value = preferredCity;
-                    const selectedCity = municipalities.find(municipality => municipality.name === preferredCity);
-                    updatePostalCodes(selectedCity, preferredPostalCode);
-                } else {
-                    citySelect.value = "";
-                    resetPostalCode();
-                }
-            }
-
-            fetch(municipalityCatalogUrl)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`El catálogo respondió con HTTP ${response.status}.`);
-                    }
-                    return response.json();
-                })
-                .then(catalog => {
-                    municipalityCatalog = catalog;
-                    provinceSelect.addEventListener("change", () => updateCities());
-                    citySelect.addEventListener("change", () => {
-                        const municipality = (municipalityCatalog[provinceSelect.value] || [])
-                            .find(option => option.name === citySelect.value);
-                        updatePostalCodes(municipality);
-                    });
-                    updateCities(initialCity, initialPostalCode);
-                })
-                .catch(error => {
-                    console.error("No se pudo cargar el catálogo de municipios.", error);
-                    municipalityError.textContent =
-                        "No se pudo cargar el listado de ciudades. Recarga la página para volver a intentarlo.";
-                    municipalityError.hidden = false;
+                return response.json();
+            })
+            .then(catalog => {
+                municipalityCatalog = catalog;
+                provinceSelect.addEventListener("change", () => updateCities());
+                citySelect.addEventListener("change", () => {
+                    const municipality = (municipalityCatalog[provinceSelect.value] || [])
+                        .find(option => option.name === citySelect.value);
+                    updatePostalCodes(municipality);
                 });
-        </script>
-    </body>
+                updateCities(initialCity, initialPostalCode);
+            })
+            .catch(error => {
+                console.error("No se pudo cargar el catálogo de municipios.", error);
+                municipalityError.textContent =
+                    "No se pudo cargar el listado de ciudades. Recarga la página para volver a intentarlo.";
+                municipalityError.hidden = false;
+            });
+    </script>
+<script th:src="@{/js/form-enhancements.js}" defer></script>
+</body>
 </html>

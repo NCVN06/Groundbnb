@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Algo no ha ido bien')}">
+    <title>Error · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('none')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+
+<main id="main" class="container error-page">
+    <span class="error-code" th:text="${status != null ? status : 'Ups'}">404</span>
+    <th:block th:switch="${status}">
+        <th:block th:case="404">
+            <h1>No encontramos esta página</h1>
+            <p>Puede que la dirección esté mal escrita o que la página ya no exista. Vuelve al inicio para seguir explorando alojamientos.</p>
+        </th:block>
+        <th:block th:case="*">
+            <h1>Algo no ha ido bien</h1>
+            <p>Se ha producido un problema al procesar la petición. Inténtalo de nuevo en unos instantes.</p>
+        </th:block>
+    </th:block>
+    <div class="error-actions">
+        <a class="btn btn-primary btn-lg" th:href="@{/}">Volver al inicio</a>
+        <a class="btn btn-secondary btn-lg" th:href="@{/properties/new}">Publicar una propiedad</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
