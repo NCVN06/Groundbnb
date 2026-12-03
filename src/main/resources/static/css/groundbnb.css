@@ -235,19 +235,20 @@ img, svg { display: block; max-width: 100%; }
     position: relative;
     isolation: isolate;
     padding: clamp(3rem, 8vw, 6rem) 0 clamp(4.5rem, 10vw, 7rem);
-    background: url("../img/hero.svg") center bottom / cover no-repeat, var(--gb-sea-soft);
+    background: url("../img/fondoinicio.webp") center / cover no-repeat, var(--gb-green-dark);
     overflow: hidden;
 }
+/* Capa oscura para que el texto blanco se lea sobre la foto. */
 .hero::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, rgba(255, 255, 255, .15) 0%, rgba(255, 255, 255, 0) 60%);
+    background: linear-gradient(180deg, rgba(10, 20, 15, .55) 0%, rgba(10, 20, 15, .35) 100%);
 }
 .hero-content { max-width: 760px; }
-.hero h1 { color: var(--gb-ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
-.hero-lead { font-size: 1.15rem; color: #34413A; max-width: 560px; margin-bottom: 1.5rem; }
+.hero h1 { color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.hero-lead { font-size: 1.15rem; color: rgba(255, 255, 255, .92); max-width: 560px; margin-bottom: 1.5rem; }
 
 .search-bar {
     display: flex;
@@ -274,7 +275,7 @@ img, svg { display: block; max-width: 100%; }
 }
 .search-bar input:focus { outline: none; box-shadow: none; }
 .search-bar input::placeholder { color: #8A8F90; }
-.search-hint { margin-top: .75rem; font-size: .9rem; color: #34413A; }
+.search-hint { margin-top: .75rem; font-size: .9rem; color: rgba(255, 255, 255, .9); }
 
 @media (max-width: 560px) {
     .search-bar { border-radius: var(--radius); flex-wrap: wrap; }
