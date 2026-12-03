@@ -10,15 +10,13 @@
 
 ## 1. Identificación
 
-- **Equipo / empresa:Groundbnb** 
-- **Integrantes: Ángel Leonardo Curiel Cañizalez, Pablo Dalda Sánchez, Pedro Jesús de los Reyes Cabañas, Nuria Sanhonorato Ruiz y Nicolás Carlos Vladila Nastasoiu.** 
-- **Repositorio: https://github.com/NCVN06/Groundbnb**  
-- **Issue / requisito relacionado: Issue #13 — Alta de propiedades. Caso CP-02 del plan de pruebas**  
-- **Criterio o comportamiento protegido: Un formulario de alta incompleto debe rechazarse mostrando errores de validación y sin persistir una nueva propiedad.**  
-- **Responsable principal del Hito 2:Nuria Sanhonorato**  
-- **Participantes y contribución de cada uno: (PENDIENTE) Ángel Leonardo Curiel Cañizalez: tests, Pablo Dalda Sánchez: creación del test PropertyAddressTests.java, Pedro Jesús de los Reyes Cabañas: Documentación, Nuria Sanhonorato Ruiz : Documentación , Nicolás Carlos Vladila Nastasoiu: Documentación**  
-
----
+- **Equipo / empresa:** Groundbnb 
+- **Integrantes:** Ángel Leonardo Curiel Cañizalez, Pablo Dalda Sánchez, Pedro Jesús de los Reyes Cabañas, Nuria Sanhonorato Ruiz y Nicolás Carlos Vladila Nastasoiu. 
+- **Repositorio:** https://github.com/NCVN06/Groundbnb
+- **Issue / requisito relacionado:** Issue #13 — Alta de propiedades. Caso CP-02 del plan de pruebas Issue #43 — Verificación automatizada.
+- **Criterio o comportamiento protegido:** Un formulario de alta incompleto debe rechazarse mostrando errores de validación y sin persistir una nueva propiedad.  
+- **Responsable principal del Hito 2:** Nuria Sanhonorato  
+- **Participantes y contribución de cada uno:** Ángel Leonardo Curiel Cañizalez: tests, Pablo Dalda Sánchez: creación del test PropertyAddressTests.java, Pedro Jesús de los Reyes Cabañas: Documentación, Nuria Sanhonorato Ruiz : Documentación , Nicolás Carlos Vladila Nastasoiu: Documentación  
 
 ## 2. Diseño humano previo
 
@@ -31,16 +29,20 @@
 - **Qué defecto debería detectar una buena prueba:** Que el sistema acepte un registro incompleto, omita validaciones obligatorias o persista una propiedad pese a haber rechazado el formulario. 
 - **Qué aserción o resultado observable debería comprobar:** Respuesta HTTP 200 y vista `property-form`; errores asociados a `propertyForm` en los campos obligatorios; mismo número de propiedades en el repositorio antes y después de la petición.
 
+### Prueba existente de partida
+
+Ángel Leonardo Curiel Cañizalez implementó inicialmente `shouldRejectPropertyWhenDataIsInvalid()` en `PropertyRegistrationTests.java`. Según su descripción, la prueba envía un formulario vacío, comprueba los errores de los campos obligatorios y verifica que no se persiste ninguna propiedad. Está organizada en Arrange–Act–Assert y utiliza JUnit.
+
 ### Contexto proporcionado al agente
 
-- [ ] Repositorio abierto.
-- [ ] `AGENTS.md` y skill de revisión de pruebas aplicable.
-- [ ] Issue / criterio de aceptación.
-- [ ] `docs/testing/TEST_PLAN.md`.
-- [ ] Código de producción relevante.
-- [ ] Pruebas existentes relacionadas.
+- [x] Repositorio abierto.
+- [x] `AGENTS.md` y skill de revisión de pruebas aplicable.
+- [x] Issue / criterio de aceptación.
+- [x] `docs/testing/TEST_PLAN.md`.
+- [x] Código de producción relevante.
+- [x] Pruebas existentes relacionadas.
 
-**Herramienta / agente:**  
+**Herramienta / agente:** OpenAI Codex integrado en Visual Studio Code. 
 
 **Prompt principal:**
 
@@ -116,8 +118,8 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 **Alcance de esta evidencia:** resultado comunicado por el agente en la conversación; 
 
-**PENDIENTE** adjuntar captura o informe Surefire de la ejecución. Este fallo por desactualización **no es** la demostración de defecto deliberado verde → rojo → verde.
-
+** adjuntar captura o informe Surefire de la ejecución. Este fallo por desactualización **no es** la demostración de defecto deliberado verde → rojo → verde.
+![alt text](./assets/InformeSurefire.png)
 
 ### Valoración inicial del equipo
 
