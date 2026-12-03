@@ -402,6 +402,7 @@ ser repetibles desde Maven.
 **Evidencia / enlace:**  
 
 | Evidencia | Enlace |
+
 | Comando `test` | [Ver captura de los resultados](./assets/VerificacionMavenSurefireTest.png) |
 
 | Comando `verify` | [Ver captura de los resultados](./assets/VerificacionMavenSurefireVerify.png) |
@@ -413,26 +414,11 @@ ser repetibles desde Maven.
 **Informe generado:** `target/site/jacoco/index.html`  \
 **Cobertura observada de forma global:**  97% \
 **Clase / paquete / comportamiento revisado:** RentalPlatformApplication.java \
-
-**Zonas importantes con cobertura insuficiente:**
-  -
-  Aplicación
-  -
+- **Ramas o casos relevantes no ejercitados:**
+  - Rama main(String[] args): ejecuta el Spring Boot. No se ejecuta en ls pruebas
 
 
-
-
-**Ramas o casos relevantes no ejercitados:**
-  -
-
-  -
-
-
-
-**Justificación de zonas no cubiertas cuando proceda:**
-  -
-
-  -
+**Conclusion:** Se ha logrado la cobertura esperada, el 3% restante corresponde a ramas no ejercitadas 
 
 
 
@@ -463,15 +449,15 @@ ser repetibles desde Maven.
 
 
 Problemas o incidencias que sugieren añadir o revisar pruebas:
-  -
-
+  - 
+    No se ha observado ninguna incidencia. SonarQube no informa de ninguna incidencia que jacoco no haya observado y se haya justificado antes.
   -
 
 
 
 Pruebas añadidas o modificadas como consecuencia del análisis de calidad:
-  -
-
+  - 
+    Los tests no se modifican ya que la cobertura actual no requiere de ninguna modificación.
   -
 
 

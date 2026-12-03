@@ -30,7 +30,7 @@ public class PropertyForm {
 
     /** Tipo de vía elegido en el desplegable. */
     @NotBlank
-    @Pattern(regexp = "Calle|Avenida|Plaza|Paseo|Carretera|Camino|Travesía|Otro",
+    @Pattern(regexp = "Calle|Avenida|Plaza|Paseo|Carretera|Camino|Travesia|Otro",
             message = "Selecciona un tipo de vía válido.")
     private String streetType;
 
@@ -74,6 +74,7 @@ public class PropertyForm {
             + "Salamanca|Santa Cruz de Tenerife|Cantabria|Segovia|Sevilla|Soria|Tarragona|Teruel|"
             + "Toledo|Valencia/València|Valladolid|Bizkaia|Zamora|Zaragoza|"
             + "Ciudad Autónoma de Ceuta|Ciudad Autónoma de Melilla",
+            flags = Pattern.Flag.CANON_EQ,
             message = "Selecciona una provincia válida.")
     private String province;
 
