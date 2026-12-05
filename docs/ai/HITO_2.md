@@ -135,7 +135,7 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 ### Carencia detectada
 
--  - La propuesta de IA comprueba que existe un error en `title`, pero no garantiza que sea el único error del formulario. Otros campos inválidos podrían impedir el alta y ocultar problemas de validación o datos de prueba incorrectos.
+- La propuesta de IA comprueba que existe un error en `title`, pero no garantiza que sea el único error del formulario. Otros campos inválidos podrían impedir el alta y ocultar problemas de validación o datos de prueba incorrectos.
 
 ### Cambio realizado
 
@@ -181,12 +181,12 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 ### Defecto deliberado
 
-- **Defecto introducido:** 
-- **Resultado esperado con el defecto:**  
-- **¿La prueba falló?:** Sí / No  
-- **Qué demuestra ese fallo:**  
-- **Corrección realizada:**  
-- **Resultado tras corregir:**  
+- **Defecto introducido:** Sustitur el campo `getInstantBooking()` del metodo `createPropery()` de la clase `PropertyController.java` y forzarlo a que siempre sea falso. 
+- **Resultado esperado con el defecto:**  La prueba falla porque comprueba si la propiedad se ha públicado con los campos especificados.
+- **¿La prueba falló?:** Sí  
+- **Qué demuestra ese fallo:** Que la propiedad se ha públicado con campos distintos a los especificados
+- **Corrección realizada:** Revertir el cambio anterior, cambiando false por `getInstantBooking()`.
+- **Resultado tras corregir:** BUILD SUCCESS
 
 ### Evidencia mínima obligatoria
 
