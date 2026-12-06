@@ -181,21 +181,22 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 ### Defecto deliberado
 
-- **Defecto introducido:** Sustitur el campo `getInstantBooking()` del metodo `createPropery()` de la clase `PropertyController.java` y forzarlo a que siempre sea falso. 
-- **Resultado esperado con el defecto:**  La prueba falla porque comprueba si la propiedad se ha públicado con los campos especificados.
-- **¿La prueba falló?:** Sí  
-- **Qué demuestra ese fallo:** Que la propiedad se ha públicado con campos distintos a los especificados
-- **Corrección realizada:** Revertir el cambio anterior, cambiando false por `getInstantBooking()`.
+- **Defecto introducido:** Retirar temporalmente la anotación `@NotBlank` del atributo `title` en `PropertyForm.java`.
+- **Prueba seleccionada:** `PropertyRegistrationTests.shouldRejectIncompletePropertyWhenTitleIsBlank`.
+- **Resultado esperado con el defecto:** La petición con `title = " "` dejaría de generar un error de validación en ese campo; el controlador aceptaría el formulario y la prueba fallaría al esperar HTTP 200 y un error de `title`.
+- **¿La prueba falló?:** Si.
+- **Qué demuestra ese fallo:** Falla porque el formulario se acepta en lugar de rechazarse, la prueba detecta la ausencia de la validación del título.
+- **Corrección realizada:** Volver a añadir `@NotBlank` a `title`.
 - **Resultado tras corregir:** BUILD SUCCESS
 
 ### Evidencia mínima obligatoria
 
-- **Prueba propuesta por IA:**  
-- **Carencia detectada:**  
-- **Cambio realizado:**  
-- **Motivo:**  
-- **Defecto que ahora puede detectar:**  
-- **Resultado de ejecución:**  
+- **Prueba propuesta por IA:** Forzar el atributo `instantBooking` a false en la clase `PropertyController.java` para validar el test `shouldCreatePropertyWhenDataIsValid()`.  
+- **Carencia detectada:** Mostrar que el conjunto detecta un defecto de mapeo.
+- **Cambio realizado:** Retirar temporalmente la anotación `@NotBlank` del atributo `title` en `PropertyForm.java`.
+- **Motivo:** No está alineado con la prueba introducida en el hito 2.
+- **Defecto que ahora puede detectar:** Detecta que se ha perdido la validación obligatoria del título.
+- **Resultado de ejecución:** BUILD SUCCESS
 
 ---
 
