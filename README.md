@@ -87,7 +87,10 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 ### Sprint 8
 02/12/2026 - 09/12/2026
 
-> Contenido por determinar.
+- Se ha mejorado la GUI.
+- Avanzado en el hito 3.
+- Cambios en el plan de calidad.
+- Actualizado `decisions.md`.
 
 ### Sprint 9
 10/12/2026 -16/12/2026
