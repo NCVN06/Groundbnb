@@ -81,4 +81,32 @@ class PropertyRegistrationTests {
         // Assert
         assertThat(propertyRepository.count()).isEqualTo(propertyCountBeforeRequest);
     }
+
+    @Test
+void shouldRejectIncompletePropertyWhenTitleIsBlank() throws Exception {
+    // Arrange
+    long propertyCountBeforeRequest = propertyRepository.count();
+
+    // Act + Assert web
+    mockMvc.perform(post("/properties")
+            .param("title", " ")
+            .param("description", "Casa junto al parque")
+            .param("streetType", "Calle")
+            .param("streetName", "Mayor")
+            .param("number", "10")
+            .param("postalCode", "45001")
+            .param("city", "Toledo")
+            .param("province", "Toledo")
+            .param("pricePerNight", "85.50")
+            .param("amenities", "Wi-Fi, cocina")
+            .param("type", "HOME")
+            .param("instantBooking", "true"))
+        .andExpect(status().isOk())
+        .andExpect(view().name("property-form"))
+        .andExpect(model().attributeHasFieldErrors("propertyForm", "title"));
+
+    // Assert persistence
+    assertThat(propertyRepository.count())
+        .isEqualTo(propertyCountBeforeRequest);
+}
 }
