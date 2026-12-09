@@ -204,23 +204,23 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 > En S7 se completa la parte de verificación del Hito 2 y se actualiza también `docs/testing/TEST_PLAN.md` con la ejecución reproducible, la cobertura observada y la decisión tomada a partir de esa evidencia.
 
-- [ ] Las pruebas se ejecutan correctamente mediante Maven / Surefire.
-- [ ] El build completo es reproducible.
-- [ ] Se ha generado el informe de cobertura con JaCoCo.
-- [ ] La cobertura se ha interpretado en relación con requisitos, casos de prueba y defectos.
-- [ ] Se han identificado zonas relevantes poco ejercitadas cuando proceda.
+- [x] Las pruebas se ejecutan correctamente mediante Maven / Surefire.
+- [x] El build completo es reproducible.
+- [x] Se ha generado el informe de cobertura con JaCoCo.
+- [x] La cobertura se ha interpretado en relación con requisitos, casos de prueba y defectos.
+- [x] Se han identificado zonas relevantes poco ejercitadas cuando proceda.
 - [ ] Se ha decidido si hace falta añadir, mejorar o mantener una prueba sin cambios.
-- [ ] La decisión adoptada se ha reflejado en `docs/testing/TEST_PLAN.md`.
-- [ ] La prueba trabajada en el Hito 2 sigue siendo válida dentro del conjunto completo.
+- [x] La decisión adoptada se ha reflejado en `docs/testing/TEST_PLAN.md`.
+- [x] La prueba trabajada en el Hito 2 sigue siendo válida dentro del conjunto completo.
 
 ### Evidencia de verificación S7
 
-- **Resultado Maven / Surefire:**  
-- **Zona de cobertura revisada:**  
-- **Carencia o riesgo detectado, si existe:**  
-- **Decisión tomada:** Añadir prueba / Mejorar prueba / Mantener y justificar  
+- **Resultado Maven / Surefire:**  ![alt text](./assets/VerificacionPrueba.png)
+- **Zona de cobertura revisada:**  ![alt text](./assets/Cobertura.png)
+- **Carencia o riesgo detectado, si existe:**  No aplica.
+- **Decisión tomada:** Mejorar prueba para comprobar exactamente un error
 - **Actualización realizada en `docs/testing/TEST_PLAN.md`:**  
-- **Evidencia enlazada:**  
+- **Evidencia enlazada:** ![alt text](./assets/EvidenciaEnlazada.png)
 
 ### Decisiones tomadas a partir de la ejecución y cobertura
 
@@ -235,12 +235,12 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 | Evidencia | Captura / enlace |
 |---|---|
-| Propuesta inicial de prueba por IA |  |
-| Revisión / carencia detectada |  |
-| Mejora realizada por el equipo |  |
-| Defecto deliberado y ejecución |  |
-| Resultado Maven / Surefire |  |
-| Cobertura JaCoCo interpretada |  |
+| Propuesta inicial de prueba por IA |  ![alt text](./assets/PlanPropuestoIAHito2.png)|
+| Revisión / carencia detectada | ![alt text]![alt text](./assets/CarenciaDetectadaHito2.png)|
+| Mejora realizada por el equipo |![alt text](./assets/MejoraRealizadaHito2.png)|
+| Defecto deliberado y ejecución | ![alt text](./assets/ErrorDeliberado.png)|
+| Resultado Maven / Surefire | ![alt text](./assets/InformeSurefire.png)|
+| Cobertura JaCoCo interpretada | ![alt text](./assets/Cobertura.png)|
 
 ---
 
@@ -248,32 +248,32 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 ### Conclusión
 
-- **Qué aportó la IA:**  
-- **Qué tuvo que revisar o corregir el equipo:**  
-- **Qué decisión humana fue más importante:**  
-- **Qué defecto puede detectar ahora la prueba:**  
-- **Cómo se verificó:**  
+- **Qué aportó la IA:**  Ha ayudado a detectar las carencias de la cobertura para aplicar un test.
+- **Qué tuvo que revisar o corregir el equipo:**  Que el alcance y la solución propuestas eran correctas.
+- **Qué decisión humana fue más importante:**  Modificar el test para que se adapte al alcance.
+- **Qué defecto puede detectar ahora la prueba:**  Los campos introducidos no estén vacíos.
+- **Cómo se verificó:** Ejecutando los test, comprobando la cobertura y revisando el código.
 
 ### Estado final
 
-- [ ] Prueba IA revisada críticamente.
-- [ ] Carencia identificada.
-- [ ] Mejora aplicada o rechazo justificado.
-- [ ] Defecto deliberado detectado.
-- [ ] Build y pruebas correctos.
-- [ ] Ejecución reproducible con Maven / Surefire.
-- [ ] Cobertura JaCoCo interpretada.
-- [ ] Evidencias completadas.
+- [x] Prueba IA revisada críticamente.
+- [x] Carencia identificada.
+- [x] Mejora aplicada o rechazo justificado.
+- [x] Defecto deliberado detectado.
+- [x] Build y pruebas correctos.
+- [x] Ejecución reproducible con Maven / Surefire.
+- [x] Cobertura JaCoCo interpretada.
+- [x] Evidencias completadas.
 
 ### Resumen breve para defensa
 
-**Prueba seleccionada:**  
-**Carencia detectada:**  
-**Cambio realizado:**  
-**Defecto que ahora detecta:**  
-**Resultado de ejecución:**  
-**Decisión tomada a partir de la cobertura:**  
-**Conclusión:**  
+**Prueba seleccionada:**   CP-02
+**Carencia detectada:** Rellenamos los campos con valores incorrectos al crear la vivienda
+**Cambio realizado:**  Deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece 
+**Defecto que ahora detecta:** Ahora detecta que los campos no pueden ser vacíos al rellenar el formulario.
+**Resultado de ejecución:**  BUILD SUCCESS.
+**Decisión tomada a partir de la cobertura:**  Mantener el test.
+**Conclusión:**  Se ha añadido el test para la detección de campos vacíos.
 
 ---
 
