@@ -93,11 +93,18 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 - Actualizado `decisions.md`.
 
 ### Sprint 9
-10/12/2026 -16/12/2026
+10/12/2026 - 16/12/2026
 
-> Fechas provisionales.
+- Avances en el hito 3.
+- Resolución de issue de SonarQube: "Constructor has 8 parameters, which is greater than 7 authorized."
 
 > Contenido por determinar.
+
+### Sprint 10
+17/12/2026 - 22/12/2026
+
+> Contenido por determianr.
+
 
 ## Funcionalidad candidata para el hito 1
 
