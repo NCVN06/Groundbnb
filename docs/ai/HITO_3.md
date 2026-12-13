@@ -12,17 +12,17 @@
 
 ## 1. Identificación
 
-- **Equipo / empresa:Groundbnb**  
-- **Integrantes: Ángel Leonardo Curiel Cañizalez, Pablo Dalda Sánchez, Pedro Jesús de los Reyes Cabañas, Nuria Sanhonorato Ruiz y Nicolás Carlos Vladila Nastasoiu.**  
-- **Repositorio: https://github.com/NCVN06/Groundbnb**  
-- **Rama de trabajo: 05-Calidad-con-SonarQube. Caso CP-02 del plan de pruebas**  
-- **Commit / versión de partida: 0633429**  
-- **Problema de calidad / deuda / issue seleccionada: Constructor has 8 parameters, which is greater than 7 authorized.**  
-- **Regla Sonar, métrica o referencia asociada, si procede: java:S107**  
-- **Quality Profile activo: Perfil_AlquilaYa**  
-- **Quality Gate aplicado: PlayTime-Code-Gate**  
-- **Responsable principal del Hito 3: Pablo Dalda Sánchez**  
-- **Participantes y contribución de cada uno: Ángel Leonardo Curiel Cañizalez: Gestión de Mantenibilidad en SonarQube, Pablo Dalda Sánchez: creación token para SonarQube, AGENTS.md, documentación HITO_3.md, Pedro Jesús de los Reyes Cabañas: Documentación TEST_PLAN.md, QUALITY_PLAN.md, Nuria Sanhonorato Ruiz : Terminar HITO_2.md, Documentación, Nicolás Carlos Vladila Nastasoiu: Supervisión y documentación**  
+- **Equipo / empresa:** Groundbnb  
+- **Integrantes:** Ángel Leonardo Curiel Cañizalez, Pablo Dalda Sánchez, Pedro Jesús de los Reyes Cabañas, Nuria Sanhonorato Ruiz y Nicolás Carlos Vladila Nastasoiu.
+- **Repositorio:** https://github.com/NCVN06/Groundbnb
+- **Rama de trabajo:** 05-Calidad-con-SonarQube. 
+- **Commit / versión de partida:** 0633429
+- **Problema de calidad / deuda / issue seleccionada:** Constructor has 8 parameters, which is greater than 7 authorized.  
+- **Regla Sonar, métrica o referencia asociada, si procede:** java:S107  
+- **Quality Profile activo:** Perfil_AlquilaYa
+- **Quality Gate aplicado:** PlayTime-Code-Gate  
+- **Responsable principal del Hito 3:** Pablo Dalda Sánchez
+- **Participantes y contribución de cada uno:** **Pablo Dalda Sánchez:** creación token para SonarQube, AGENTS.md y documentación; **Pedro Jesús de los Reyes Cabañas:** Documentación TEST_PLAN.md y QUALITY_PLAN.md; **Nicolás Carlos Vladila Nastasoiu:** Supervisión, implementación de cambios y documentación.
 
 ---
 
@@ -32,23 +32,23 @@
 
 ### Evidencia de partida
 
-- **Referencia en `docs/quality/QUALITY_PLAN.md`:Sección de Línea base SonarQube e Incidencias priorizadas**  
+- **Referencia en `docs/quality/QUALITY_PLAN.md`:** Sección de Línea base SonarQube e Incidencias priorizadas. 
 - **Línea base Sonar utilizada: Análisis inicial del proyecto Groundbnb**  
-- **Fecha del análisis: 02/12/2026**  
-- **Rama / commit analizado: 05-Calidad-con-SonarQube**  
-- **Quality Profile activo: Perfil_AlquilaYa**  
+- **Fecha del análisis:** 02/12/2026  
+- **Rama / commit analizado:** 05-Calidad-con-SonarQube
+- **Quality Profile activo:** Perfil_AlquilaYa 
 - **Reglas relevantes del Quality Profile relacionadas con el problema seleccionado:**  
-- **Quality Gate aplicado: PlayTime-Code-Gate**  
-- **Estado del Quality Gate: PASS**   
+- **Quality Gate aplicado:** PlayTime-Code-Gate
+- **Estado del Quality Gate:** PASS
 - **Condición(es) del Quality Gate relevantes para el análisis, si procede:**  
-- **Métrica, issue o deuda relevante: java:S107**  
-- **Archivo / componente afectado: Property.java, PropertyService.java, PropertyForm.java**  
+- **Métrica, issue o deuda relevante:** java:S107
+- **Archivo / componente afectado:** `Property.java`, `PropertyService.java`, `PropertyForm.java`, `PropertyRegistrationTests.java`  
 
 ### Motivo de selección
 
 - **Qué problema se observa:** Un método de la capa de servicio (`PropertyService.java`) recibe 8 parámetros individuales sueltos, superando el umbral de 7 parámetros establecido por la regla `java:S107` de SonarQube (mientras que la misma regla en el constructor de `Property.java` se ha justificado y aceptado como deuda al tratarse de una entidad de dominio sin lógica). 
 - **Por qué es relevante para el producto:** Mejora la mantenibilidad, legibilidad y facilidad de evolución del código en la capa de negocio, evitando errores al invocar el método con múltiples parámetros del mismo tipo o al añadir nuevos atributos de propiedad en el futuro. 
-- **Por qué se prioriza ahora:** Porque afecta directamente a la lógica de servicio principal de gestión de propiedades y permite aplicar una refactorización preventiva/perfectiva limpia antes de ampliar funcionalidades en siguientes hitos.  
+- **Por qué se prioriza ahora:** Porque afecta directamente a la lógica de servicio principal de gestión de propiedades y permite aplicar una refactorización preventiva/perfectiva limpia antes de ampliar funcionalidades.  
 - **Qué impacto puede tener si no se trata:** Aumenta la carga cognitiva al mantener el servicio, dificulta las pruebas unitarias y eleva el riesgo de intercambiar argumentos por error cuando se modifique la firma del método.
 - **Por qué su alcance es adecuado para el Hito 3:** Es un problema acotado a un método concreto de `PropertyService.java` y sus llamadas directas, no requiere añadir funcionalidad nueva, permite contrastar alternativas y su efecto es verificable con los tests existentes y un nuevo análisis de SonarQube.  
 
@@ -56,12 +56,12 @@
 
 > El equipo debe identificar y comprender la configuración de calidad que se está aplicando al proyecto. No es obligatorio modificar el Quality Profile ni el Quality Gate, pero sí saber interpretar su función y justificar cualquier cambio realizado.
 
-- **Quality Profile activo: Perfil_AlquilaYa**  
-- **Lenguaje(s) al que se aplica: Java**  
-- **Reglas relevantes activas para el problema seleccionado: java:S107**  
-- **¿Se ha revisado alguna regla concreta del perfil?: Sí **  
+- **Quality Profile activo:** Perfil_AlquilaYa 
+- **Lenguaje(s) al que se aplica:** Java
+- **Reglas relevantes activas para el problema seleccionado:** java:S107 
+- **¿Se ha revisado alguna regla concreta del perfil?:** Sí.
 - **Regla(s) revisada(s) y motivo:** Se ha revisado `java:S107` para distinguir entre su aparición en el constructor de la entidad `Property.java` (donde solo asigna campos del dominio y se decide aceptar la deuda) y su aparición en `PropertyService.java` (donde sí conviene encapsular los parámetros de entrada en un objeto de datos para mejorar la mantenibilidad).  
-- **Quality Gate aplicado: PlayTime-Code-Gate**  
+- **Quality Gate aplicado:** PlayTime-Code-Gate
 - **Condición(es) principales del Quality Gate:** Umbrales mínimos de cobertura, duplicación de código y ausencia de incidencias bloqueantes/críticas sobre el código analizado.
 - **Estado del Quality Gate en la línea base:** PASS  
 - **¿Qué condición ha fallado, si procede?:** Ninguna, está en PASS  
@@ -233,7 +233,7 @@ Sigue exactamente estos pasos:
 
 - [ ] Preventivo.
 - [ ] Perfectivo.
-- [ ] Refactorización orientada a calidad interna.
+- [X] Refactorización orientada a calidad interna.
 - [ ] Resolución de deuda técnica documentada.
 - [ ] Otro:  
 
@@ -241,28 +241,28 @@ Sigue exactamente estos pasos:
 
 | Archivo / componente | Cambio realizado | Motivo |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| `src/main/java/es/uclm/rental_platform/service/CreatePropertyCommand.java` | Añadido comando inmutable con builder para agrupar los ocho datos de alta, sin constructor de ocho parámetros. | Evitar `java:S107` en el nuevo objeto de entrada y desacoplar el servicio del formulario web. |
+| `src/main/java/es/uclm/rental_platform/service/PropertyService.java` | `createProperty` recibe `CreatePropertyCommand` y construye `Property` con los mismos valores antes de persistirla. | Sustituir los ocho argumentos sueltos manteniendo la construcción y persistencia existentes. |
+| `src/main/java/es/uclm/rental_platform/web/PropertyController.java` | Mapea los campos validados de `PropertyForm` al comando mediante su builder y lo pasa al servicio. | Mantener el flujo web y evitar una dependencia del servicio respecto a `web`. |
+| `src/test/java/es/uclm/rental_platform/PropertyRegistrationTests.java` | La prueba de alta válida comprueba los ocho atributos persistidos. | Proteger el mapeo completo de los datos del formulario a la entidad. |
 
 ### Revisión del diff
 
-- [ ] El cambio corresponde al problema seleccionado.
-- [ ] No se ha ampliado innecesariamente el alcance.
-- [ ] No se ha añadido funcionalidad no solicitada.
-- [ ] El comportamiento observable esperado se mantiene.
-- [ ] El equipo comprende el cambio realizado.
-- [ ] No se han eliminado tests para facilitar el cambio.
-- [ ] No se han debilitado aserciones o requisitos.
-- [ ] No se han ocultado o suprimido issues solo para mejorar métricas.
-- [ ] No aparecen archivos generados, temporales o ajenos.
+- [X] El cambio corresponde al problema seleccionado.
+- [X] No se ha ampliado innecesariamente el alcance.
+- [X] No se ha añadido funcionalidad no solicitada.
+- [X] La revisión del código confirma que se conservan la creación de `Property` y su persistencia; la regresión aún debe verificarse ejecutando las pruebas.
+- [X] El equipo comprende el cambio realizado.
+- [X] No se han eliminado tests para facilitar el cambio.
+- [X] No se han debilitado aserciones o requisitos; se añadieron comprobaciones de los campos persistidos.
+- [X] No se han ocultado o suprimido issues solo para mejorar métricas.
+- [X] No se añadieron archivos generados, temporales ni ajenos al alcance de esta intervención.
 
 ### Problemas o ajustes durante la implementación
 
 | Problema detectado | Decisión / corrección |
 |---|---|
-|  |  |
-|  |  |
+| No se detectaron problemas | - |
 
 ---
 
@@ -270,20 +270,20 @@ Sigue exactamente estos pasos:
 
 ### Riesgo de regresión identificado
 
-- **Qué podría romperse con la intervención:**  
-- **Qué comportamiento debe protegerse:**  
+- **Qué podría romperse con la intervención:** Un mapeo incorrecto u omitido entre `PropertyForm`, `CreatePropertyCommand` y `Property` podría persistir datos equivocados; también podría cambiar la dirección compuesta, la redirección tras el alta o el rechazo de formularios inválidos.
+- **Qué comportamiento debe protegerse:** El alta válida debe persistir íntegramente los ocho atributos y redirigir a `/properties/new?created=true`; las entradas inválidas deben permanecer en el formulario y no crear una propiedad.
 
 ### Pruebas existentes reutilizadas
 
--  
--  
+- `PropertyRegistrationTests.shouldCreatePropertyWhenDataIsValid`: prueba de integración web que comprueba la redirección y la persistencia de los ocho atributos.
+- `PropertyRegistrationTests.shouldRejectPropertyWhenDataIsInvalid` y `shouldRejectIncompletePropertyWhenTitleIsBlank`: comprueban que los datos inválidos no crean una propiedad.
+- `PropertyAddressTests.validDetailedAddressIsFormattedAndPersisted` y `optionalAddressComponentsCanBeOmitted`: protegen el formato de la dirección que el controlador entrega al servicio.
 
 ### Pruebas añadidas o modificadas
 
 | Prueba | Qué protege | Motivo |
 |---|---|---|
-|  |  |  |
-|  |  |  |
+| `PropertyRegistrationTests.shouldCreatePropertyWhenDataIsValid` (modificada) | Comprueba título, descripción, dirección, ciudad, precio, comodidades, tipo y reserva inmediata persistidos. | Detectar errores u omisiones al mapear los campos al comando y a la entidad. |
 
 ### Ejecución reproducible
 
@@ -292,18 +292,24 @@ Sigue exactamente estos pasos:
 .\mvnw.cmd clean verify
 ```
 
-- **Resultado de tests:**  
-- **Resultado del build:**  
-- **Número de tests, si procede:**  
-- **Fallos / errores:**  
-- **Observaciones:**  
+- **Resultado de tests:** BUILD SUCCESS. 15 ejecutados, 0 fallos, 0 errores y 0 omitidos.
+
+![alt text](./assets/ResultadoTests_H3.png)
+
+- **Resultado del build:** BUILD SUCCESS.
+
+![alt text](./assets/ResultadoBuild_H3.png)
+
+- **Número de tests, si procede:** 15.
+- **Fallos / errores:** 0 fallos y 0 errores.
+- **Observaciones:** 
 
 ### Evidencia de no regresión
 
-- **Caso funcional relevante comprobado:**  
-- **Resultado esperado:**  
-- **Resultado obtenido:**  
-- **Qué demuestra:**  
+- **Caso funcional relevante comprobado:** Alta web válida con los ocho atributos y persistencia completa (CP-01, `PropertyRegistrationTests.shouldCreatePropertyWhenDataIsValid`).
+- **Resultado esperado:** Redirección a `/properties/new?created=true` y persistencia de todos los valores enviados.
+- **Resultado obtenido:** BUILD SUCCESS. la clase `PropertyRegistrationTests` ejecutó sus 3 tests sin fallos y el test de alta válida comprobó los ocho campos.
+- **Qué demuestra:** El flujo de registro conservó la redirección y persistió los ocho atributos esperados. los 15 tests de la suite no detectaron regresiones.
 
 ---
 
@@ -319,33 +325,33 @@ Sigue exactamente estos pasos:
 
 | Indicador | Antes | Después | Interpretación |
 |---|---:|---:|---|
-| Issue / regla seleccionada |  |  |  |
-| Maintainability / deuda |  |  |  |
-| Cobertura |  |  |  |
-| Duplicación |  |  |  |
-| Quality Profile |  |  |  |
-| Quality Gate |  |  |  |
-| Condición(es) relevantes del Quality Gate |  |  |  |
-| Otro indicador relevante |  |  |  |
+| Issue / regla seleccionada | Constructor has 8 parameters, which is greater than 7 authorized. | - | - |
+| Maintainability / deuda | 6 | 3 | Se han reducido al implementar los cambios. |
+| Cobertura | 95.5% | 96.4% | Solucionar la issue ha aumentado el factor de cobertura. |
+| Duplicación | 0.0% | 0.0% | No ha cambiado nada. |
+| Quality Profile | Perfil_AlquilaYa | Perfil_AlquilaYa | Perfil por defecto |
+| Quality Gate | PlayTime-Code-Gate | PlayTime-Code-Gate | Gate por defecto |
+| Condición(es) relevantes del Quality Gate | - | - | - |
+| Otro indicador relevante | - | - | - |
 
 ### Consistencia de la comparación
 
-- **¿Se ha utilizado el mismo Quality Profile antes y después?:** Sí / No  
-- **¿Se ha utilizado el mismo Quality Gate antes y después?:** Sí / No  
+- **¿Se ha utilizado el mismo Quality Profile antes y después?:** Sí.
+- **¿Se ha utilizado el mismo Quality Gate antes y después?:** Sí.  
 - **Si alguno ha cambiado, justificar el motivo y explicar cómo afecta a la comparación:**  
 
 ### Resultado sobre el problema seleccionado
 
-- [ ] Resuelto.
+- [X] Resuelto.
 - [ ] Mejorado parcialmente.
 - [ ] Se mantiene, pero la decisión queda justificada.
 - [ ] Ha aparecido un efecto no esperado que requiere revisión.
 
 **Interpretación del cambio:**  
 
-**¿La mejora de la métrica corresponde realmente a una mejora del código?:** Sí / No / Parcial  
+**¿La mejora de la métrica corresponde realmente a una mejora del código?:** Sí.
 
-**Justificación:**  
+**Justificación:** Disminuyó el número de issues y la cobertura aumentó en un 1.4% según las metricas de sonar.
 
 > La comparación debe hacerse sobre el mismo proyecto y un contexto equivalente. Si cambia la rama, el commit, el alcance analizado o cualquier condición relevante, debe explicarse.
 
@@ -364,7 +370,7 @@ Sigue exactamente estos pasos:
 
 ### Deuda pendiente
 
-- **Qué queda pendiente después del Hito 3:**  
+- **Qué queda pendiente después del Hito 3:** Implementación del resto de funcionalidades especificadas en los requisitos.
 - **Qué se acepta conscientemente:**  
 - **Motivo:**  
 - **Prioridad futura:**  
@@ -441,19 +447,19 @@ Sigue exactamente estos pasos:
 
 ### Estado final
 
-- [ ] Problema real de calidad seleccionado y justificado.
-- [ ] Diagnóstico humano realizado antes de usar IA.
-- [ ] Análisis agéntico documentado.
-- [ ] Comparación humano–agente realizada.
-- [ ] Plan aprobado explícitamente.
-- [ ] Cambio / refactorización revisado.
-- [ ] Pruebas de regresión ejecutadas.
-- [ ] Build completo correcto.
-- [ ] Sonar ejecutado antes y después.
+- [X] Problema real de calidad seleccionado y justificado.
+- [X] Diagnóstico humano realizado antes de usar IA.
+- [X] Análisis agéntico documentado.
+- [X] Comparación humano–agente realizada.
+- [X] Plan aprobado explícitamente.
+- [X] Cambio / refactorización revisado.
+- [X] Pruebas de regresión ejecutadas.
+- [X] Build completo correcto.
+- [X] Sonar ejecutado antes y después.
 - [ ] Quality Profile identificado y reglas relevantes comprendidas.
 - [ ] Quality Gate identificado e interpretado correctamente.
 - [ ] Cualquier cambio de Quality Profile / Quality Gate está justificado.
-- [ ] Resultado interpretado, no solo capturado.
+- [X] Resultado interpretado, no solo capturado.
 - [ ] `QUALITY_PLAN.md` actualizado.
 - [ ] Evidencias completadas.
 - [ ] PR revisable / integrada según corresponda.
