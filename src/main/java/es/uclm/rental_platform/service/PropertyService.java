@@ -1,13 +1,11 @@
 package es.uclm.rental_platform.service;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.uclm.rental_platform.domain.Property;
-import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.repository.PropertyRepository;
 
 /**
@@ -31,25 +29,16 @@ public class PropertyService {
     /**
      * Crea una propiedad con los datos proporcionados y la almacena.
      *
-     * @param title título visible de la propiedad
-     * @param description descripción de la propiedad
-     * @param address dirección de la propiedad
-     * @param city ciudad donde se encuentra la propiedad
-     * @param pricePerNight precio por noche
-     * @param amenities descripción de las comodidades de la propiedad
-     * @param type tipo de propiedad
-     * @param instantBooking indica si los huéspedes pueden reservar la propiedad
-     *        de forma inmediata
+     * @param command datos necesarios para crear la propiedad
      * @return la propiedad guardada, incluidos los valores generados durante la
      *         persistencia
      * @throws org.springframework.dao.DataAccessException si el repositorio no
      *         puede persistir la propiedad
      */
     @Transactional
-    public Property createProperty(String title, String description, String address, String city,
-            BigDecimal pricePerNight, String amenities, PropertyType type, boolean instantBooking) {
-        Property property = new Property(title, description, address, city, pricePerNight, amenities, type,
-                instantBooking);
+    public Property createProperty(CreatePropertyCommand command) {
+        Property property = new Property(command.title(), command.description(), command.address(), command.city(),
+                command.pricePerNight(), command.amenities(), command.type(), command.instantBooking());
         return propertyRepository.save(property);
     }
 

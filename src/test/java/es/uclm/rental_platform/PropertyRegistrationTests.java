@@ -14,6 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
+import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.repository.PropertyRepository;
 
 @SpringBootTest
@@ -59,8 +60,12 @@ class PropertyRegistrationTests {
                 .singleElement()
                 .satisfies(property -> {
                     assertThat(property.getTitle()).isEqualTo(title);
+                    assertThat(property.getDescription()).isEqualTo("Casa junto al parque");
                     assertThat(property.getAddress()).isEqualTo(address);
                     assertThat(property.getCity()).isEqualTo("Toledo");
+                    assertThat(property.getPricePerNight()).isEqualByComparingTo("85.50");
+                    assertThat(property.getAmenities()).isEqualTo("Wi-Fi, cocina");
+                    assertThat(property.getType()).isEqualTo(PropertyType.HOME);
                     assertThat(property.isInstantBooking()).isTrue();
                 });
     }
