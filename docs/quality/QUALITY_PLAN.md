@@ -7,10 +7,10 @@ Esta versión inicial se prepara antes de la entrega intermedia con carácter fo
 ## 1. Identificación
 
 - **Equipo / empresa: Groundbnb**  
-- **Fecha:** 3/12/2026
-- **Versión del documento:** 0.5
-- **Responsable de mantener el plan:** Nuria 
-- **Sprint actual del equipo:** Sprint 8 
+- **Fecha:** 13/12/2026
+- **Versión del documento:** 1.0
+- **Responsable de mantener el plan:** Pablo Dalda Sanchez / Nuria Sanhonorato Ruiz 
+- **Sprint actual del equipo:** Sprint 9
 
 ---
 
@@ -123,11 +123,10 @@ Criterios actuales:
 
 | Aspecto pendiente | Tipo | Acción prevista | Responsable | Estado |
 | --- | --- | --- | --- | --- |
-| Persistencia | Funcional | Implementar script que simule persistencia | Nicolás | Hecho |
-| Constructor de PropertyForm.java tiene 8 parametros | Integracion | Quitar el parametro 'city' del constructor | Pedro | Pendiente |
-| Metodo de PropertyForm.java tiene 8 parametros | Integracion | Quitar el parametro 'city' del constructor | Pedro | Pendiente |
-| Patron de PropertyForm.java con caracteres especiales | Integración | Quitar el caracter especial | Pedro | Hecho |
-
+| Persistencia | Funcional | Implementar persistencia real en base de datos | Nicolás | Hecho |
+| Método `createProperty` de `PropertyService.java` con 8 parámetros (`java:S107`) | Mantenibilidad (Hito 3) | Encapsular parámetros en `CreatePropertyCommand` usando patrón *Builder* (rama `05-Calidad-con-SonarQube`) | Pablo / Nicolás | **Hecho** |
+| Patron de `PropertyForm.java` con caracteres especiales | Integración | Quitar el carácter especial | Pedro | Hecho |
+| Casos límite sin anotación `@Test` en `PropertyPricePerNightTest.java` | Verificación / Pruebas | Añadir `@Test` a los métodos de prueba pendientes detectados en la revisión del Hito 3 | Pedro / Nicolás | Pendiente |
 
 
 > El equipo debe adaptar esta tabla a los problemas, limitaciones o dependencias reales de su proyecto. No es necesario conservar ejemplos que no apliquen.
@@ -140,9 +139,10 @@ Registrar únicamente deuda que el equipo conoce y ha decidido posponer de forma
 
 | Deuda técnica | Motivo por el que se pospone | Prioridad | Acción futura |
 | --- | --- | --- | --- |
-| Mostrar propiedades cuando la cadena de búsqueda esté vacia | No es un error que impida el funcionamiento de la aplicación | 1 | Buscar donde reside el error y solucionarlo |
-| SonarQube sugiere tener 20 opciones en vez de 51 para las provincias | Se pospone porque el formulario debe contemplar todas las opciones | 0 | No modificar nada |
-| Usar '\d' en vez de '[0-9]' en PropertyForm.java | Usar '\d' para indicar un digito | 0 | No cambiar nada |
+| Constructor de la entidad `Property.java` con 8 parámetros (`java:S107`) | Es una entidad de dominio JPA sin lógica de negocio donde el constructor solo asigna atributos; refactorizarlo añadiría complejidad innecesaria (evaluado en Hito 3). | 0 | No modificar (deuda aceptada) |
+| Mostrar propiedades cuando la cadena de búsqueda esté vacía | No es un error que impida el funcionamiento principal de registro/listado | 1 | Revisar filtro de búsqueda en próxima iteración |
+| SonarQube sugiere tener 20 opciones en vez de 51 para las provincias | Se pospone porque el formulario debe contemplar todas las provincias españolas | 0 | No modificar nada |
+| Usar `\d` en vez de `[0-9]` en `PropertyForm.java` | Expresión regular equivalente y legible para el equipo | 0 | No cambiar nada |
 
 
 Ejemplos posibles:
@@ -226,7 +226,7 @@ Este documento debe actualizarse cuando:
 
 ### Próxima revisión prevista
 
-- **Fecha / sesión:** 09/12/2026
+- **Fecha / sesión:** 16/12/2026
 - **Responsable:** Pedro
 ---
 
