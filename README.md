@@ -71,14 +71,40 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 
 - Solucionar errores de pruebas al integrarlas con otras.
 - Actualizar backlog.
-- Avanzar HITO_2.md.
-- Avanzar TEST_PLAN.md.
+- Avances en el hito 2.
+- Avances en `TEST_PLAN.md`.
 - Impelementar Jacoco.
 
 ### Sprint 7
-19/11/2026 - 01/12/2026
+19/11/2026 - 02/12/2026
 
-Por determinar.
+- `TEST_PLAN.md` al día.
+- Preparaciones para el hito 3.
+- Mejorar jerarquía del proyecto; Creadas carpetas 'assets' para guardar los recursos referenciados en la documentación.
+- Añadidas Dependencias de SonaQube.
+- Añadida skill de análisis de calidad.
+
+### Sprint 8
+02/12/2026 - 09/12/2026
+
+- Se ha mejorado la GUI.
+- Avanzado en el hito 3.
+- Cambios en el plan de calidad.
+- Actualizado `decisions.md`.
+
+### Sprint 9
+10/12/2026 - 16/12/2026
+
+- Avances en el hito 3.
+- Resolución de issue de SonarQube: "Constructor has 8 parameters, which is greater than 7 authorized."
+
+> Contenido por determinar.
+
+### Sprint 10
+17/12/2026 - 22/12/2026
+
+> Contenido por determianr.
+
 
 ## Funcionalidad candidata para el hito 1
 
@@ -95,4 +121,6 @@ La documentación viva del proyecto se mantiene en:
 - `docs/decisions/`: decisiones relevantes y plan de gestion.
 - `docs/ai/`: información sobre el uso de la IA e Hitos.
 - `docs/testing/`: información sobre los tests.
+- `docs/quality/`: plan de calidad.
 
+> Las carpetas `assets/` encontradas dentro de algunas de las anteriores contienen imagenes o recursos que se referencian en la documentación.

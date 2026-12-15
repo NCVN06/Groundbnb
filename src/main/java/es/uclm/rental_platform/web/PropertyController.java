@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import es.uclm.rental_platform.service.CreatePropertyCommand;
 import es.uclm.rental_platform.service.PropertyService;
 import jakarta.validation.Valid;
 
@@ -64,15 +65,17 @@ public class PropertyController {
             return "property-form";
         }
 
-        propertyService.createProperty(
-                propertyForm.getTitle(),
-                propertyForm.getDescription(),
-                propertyForm.getAddress(),
-                propertyForm.getCity(),
-                propertyForm.getPricePerNight(),
-                propertyForm.getAmenities(),
-                propertyForm.getType(),
-                propertyForm.getInstantBooking());
+        CreatePropertyCommand command = CreatePropertyCommand.builder()
+                .title(propertyForm.getTitle())
+                .description(propertyForm.getDescription())
+                .address(propertyForm.getAddress())
+                .city(propertyForm.getCity())
+                .pricePerNight(propertyForm.getPricePerNight())
+                .amenities(propertyForm.getAmenities())
+                .type(propertyForm.getType())
+                .instantBooking(propertyForm.getInstantBooking())
+                .build();
+        propertyService.createProperty(command);
 
         redirectAttributes.addAttribute("created", true);
         return "redirect:/properties/new";

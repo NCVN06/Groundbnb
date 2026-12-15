@@ -10,15 +10,13 @@
 
 ## 1. Identificación
 
-- **Equipo / empresa:Groundbnb** 
-- **Integrantes: Ángel Leonardo Curiel Cañizalez, Pablo Dalda Sánchez, Pedro Jesús de los Reyes Cabañas, Nuria Sanhonorato Ruiz y Nicolás Carlos Vladila Nastasoiu.** 
-- **Repositorio: https://github.com/NCVN06/Groundbnb**  
-- **Issue / requisito relacionado: Issue #13 — Alta de propiedades. Caso CP-02 del plan de pruebas**  
-- **Criterio o comportamiento protegido: Un formulario de alta incompleto debe rechazarse mostrando errores de validación y sin persistir una nueva propiedad.**  
-- **Responsable principal del Hito 2:Nuria Sanhonorato**  
-- **Participantes y contribución de cada uno: (PENDIENTE) Ángel Leonardo Curiel Cañizalez: tests, Pablo Dalda Sánchez: creación del test PropertyAddressTests.java, Pedro Jesús de los Reyes Cabañas: Documentación, Nuria Sanhonorato Ruiz : Documentación , Nicolás Carlos Vladila Nastasoiu: Documentación**  
-
----
+- **Equipo / empresa:** Groundbnb 
+- **Integrantes:** Ángel Leonardo Curiel Cañizalez, Pablo Dalda Sánchez, Pedro Jesús de los Reyes Cabañas, Nuria Sanhonorato Ruiz y Nicolás Carlos Vladila Nastasoiu. 
+- **Repositorio:** https://github.com/NCVN06/Groundbnb
+- **Issue / requisito relacionado:** Issue #13 — Alta de propiedades. Caso CP-02 del plan de pruebas Issue #43 — Verificación automatizada.
+- **Criterio o comportamiento protegido:** Un formulario de alta incompleto debe rechazarse mostrando errores de validación y sin persistir una nueva propiedad.  
+- **Responsable principal del Hito 2:** Nuria Sanhonorato  
+- **Participantes y contribución de cada uno:** Ángel Leonardo Curiel Cañizalez: tests, Pablo Dalda Sánchez: creación del test PropertyAddressTests.java, Pedro Jesús de los Reyes Cabañas: Documentación, Nuria Sanhonorato Ruiz : Documentación , Nicolás Carlos Vladila Nastasoiu: Documentación  
 
 ## 2. Diseño humano previo
 
@@ -31,16 +29,20 @@
 - **Qué defecto debería detectar una buena prueba:** Que el sistema acepte un registro incompleto, omita validaciones obligatorias o persista una propiedad pese a haber rechazado el formulario. 
 - **Qué aserción o resultado observable debería comprobar:** Respuesta HTTP 200 y vista `property-form`; errores asociados a `propertyForm` en los campos obligatorios; mismo número de propiedades en el repositorio antes y después de la petición.
 
+### Prueba existente de partida
+
+Ángel Leonardo Curiel Cañizalez implementó inicialmente `shouldRejectPropertyWhenDataIsInvalid()` en `PropertyRegistrationTests.java`. Según su descripción, la prueba envía un formulario vacío, comprueba los errores de los campos obligatorios y verifica que no se persiste ninguna propiedad. Está organizada en Arrange–Act–Assert y utiliza JUnit.
+
 ### Contexto proporcionado al agente
 
-- [ ] Repositorio abierto.
-- [ ] `AGENTS.md` y skill de revisión de pruebas aplicable.
-- [ ] Issue / criterio de aceptación.
-- [ ] `docs/testing/TEST_PLAN.md`.
-- [ ] Código de producción relevante.
-- [ ] Pruebas existentes relacionadas.
+- [x] Repositorio abierto.
+- [x] `AGENTS.md` y skill de revisión de pruebas aplicable.
+- [x] Issue / criterio de aceptación.
+- [x] `docs/testing/TEST_PLAN.md`.
+- [x] Código de producción relevante.
+- [x] Pruebas existentes relacionadas.
 
-**Herramienta / agente:**  
+**Herramienta / agente:** OpenAI Codex integrado en Visual Studio Code. 
 
 **Prompt principal:**
 
@@ -116,8 +118,9 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 **Alcance de esta evidencia:** resultado comunicado por el agente en la conversación; 
 
-**PENDIENTE** adjuntar captura o informe Surefire de la ejecución. Este fallo por desactualización **no es** la demostración de defecto deliberado verde → rojo → verde.
+**Captura o informe Surefire de la ejecución:**
 
+![alt text](./assets/InformeSurefire.png)
 
 ### Valoración inicial del equipo
 
@@ -132,29 +135,34 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 ### Carencia detectada
 
--  
+- La propuesta de IA comprueba que existe un error en `title`, pero no garantiza que sea el único error del formulario. Otros campos inválidos podrían impedir el alta y ocultar problemas de validación o datos de prueba incorrectos.
 
 ### Cambio realizado
 
--  
+-  Se propone conservar CP-02 original y añadir el método sugerido por Codex, incorporando una aserción adicional:
+
+```java
+.andExpect(model().attributeHasFieldErrors("propertyForm", "title"))
+
+```
 
 ### Motivo del cambio
 
--  
+-  Aislar el título como única causa de rechazo y evitar que otros errores enmascaren el comportamiento que se pretende comprobar.
 
 ### Defecto que ahora puede detectar
 
--  
+-  Una validación que rechace indebidamente otro campo válido, además del título. El escenario completo también permite detectar la pérdida de la validación del título o una persistencia indebida.
 
 ### Decisión sobre la propuesta
 
 - [ ] Aceptada sin cambios.
-- [ ] Modificada.
+- [x] Modificada.
 - [ ] Rechazada y sustituida por otra propuesta.
 
 **Justificación:**
 
--  
+-  Se propone modificar la prueba para comprobar exactamente un error
 
 ---
 
@@ -169,23 +177,26 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 - **Resultado:**  
 
+![alt text](./assets/VerificacionPrueba.png)
+
 ### Defecto deliberado
 
-- **Defecto introducido:**  
-- **Resultado esperado con el defecto:**  
-- **¿La prueba falló?:** Sí / No  
-- **Qué demuestra ese fallo:**  
-- **Corrección realizada:**  
-- **Resultado tras corregir:**  
+- **Defecto introducido:** Retirar temporalmente la anotación `@NotBlank` del atributo `title` en `PropertyForm.java`.
+- **Prueba seleccionada:** `PropertyRegistrationTests.shouldRejectIncompletePropertyWhenTitleIsBlank`.
+- **Resultado esperado con el defecto:** La petición con `title = " "` dejaría de generar un error de validación en ese campo; el controlador aceptaría el formulario y la prueba fallaría al esperar HTTP 200 y un error de `title`.
+- **¿La prueba falló?:** Si.
+- **Qué demuestra ese fallo:** Falla porque el formulario se acepta en lugar de rechazarse, la prueba detecta la ausencia de la validación del título.
+- **Corrección realizada:** Volver a añadir `@NotBlank` a `title`.
+- **Resultado tras corregir:** BUILD SUCCESS
 
 ### Evidencia mínima obligatoria
 
-- **Prueba propuesta por IA:**  
-- **Carencia detectada:**  
-- **Cambio realizado:**  
-- **Motivo:**  
-- **Defecto que ahora puede detectar:**  
-- **Resultado de ejecución:**  
+- **Prueba propuesta por IA:** Forzar el atributo `instantBooking` a false en la clase `PropertyController.java` para validar el test `shouldCreatePropertyWhenDataIsValid()`.  
+- **Carencia detectada:** Mostrar que el conjunto detecta un defecto de mapeo.
+- **Cambio realizado:** Retirar temporalmente la anotación `@NotBlank` del atributo `title` en `PropertyForm.java`.
+- **Motivo:** No está alineado con la prueba introducida en el hito 2.
+- **Defecto que ahora puede detectar:** Detecta que se ha perdido la validación obligatoria del título.
+- **Resultado de ejecución:** BUILD SUCCESS
 
 ---
 
@@ -193,23 +204,23 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 > En S7 se completa la parte de verificación del Hito 2 y se actualiza también `docs/testing/TEST_PLAN.md` con la ejecución reproducible, la cobertura observada y la decisión tomada a partir de esa evidencia.
 
-- [ ] Las pruebas se ejecutan correctamente mediante Maven / Surefire.
-- [ ] El build completo es reproducible.
-- [ ] Se ha generado el informe de cobertura con JaCoCo.
-- [ ] La cobertura se ha interpretado en relación con requisitos, casos de prueba y defectos.
-- [ ] Se han identificado zonas relevantes poco ejercitadas cuando proceda.
+- [x] Las pruebas se ejecutan correctamente mediante Maven / Surefire.
+- [x] El build completo es reproducible.
+- [x] Se ha generado el informe de cobertura con JaCoCo.
+- [x] La cobertura se ha interpretado en relación con requisitos, casos de prueba y defectos.
+- [x] Se han identificado zonas relevantes poco ejercitadas cuando proceda.
 - [ ] Se ha decidido si hace falta añadir, mejorar o mantener una prueba sin cambios.
-- [ ] La decisión adoptada se ha reflejado en `docs/testing/TEST_PLAN.md`.
-- [ ] La prueba trabajada en el Hito 2 sigue siendo válida dentro del conjunto completo.
+- [x] La decisión adoptada se ha reflejado en `docs/testing/TEST_PLAN.md`.
+- [x] La prueba trabajada en el Hito 2 sigue siendo válida dentro del conjunto completo.
 
 ### Evidencia de verificación S7
 
-- **Resultado Maven / Surefire:**  
-- **Zona de cobertura revisada:**  
-- **Carencia o riesgo detectado, si existe:**  
-- **Decisión tomada:** Añadir prueba / Mejorar prueba / Mantener y justificar  
+- **Resultado Maven / Surefire:**  ![alt text](./assets/VerificacionPrueba.png)
+- **Zona de cobertura revisada:**  ![alt text](./assets/Cobertura.png)
+- **Carencia o riesgo detectado, si existe:**  No aplica.
+- **Decisión tomada:** Mejorar prueba para comprobar exactamente un error
 - **Actualización realizada en `docs/testing/TEST_PLAN.md`:**  
-- **Evidencia enlazada:**  
+- **Evidencia enlazada:** ![alt text](./assets/EvidenciaEnlazada.png)
 
 ### Decisiones tomadas a partir de la ejecución y cobertura
 
@@ -224,12 +235,12 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 | Evidencia | Captura / enlace |
 |---|---|
-| Propuesta inicial de prueba por IA |  |
-| Revisión / carencia detectada |  |
-| Mejora realizada por el equipo |  |
-| Defecto deliberado y ejecución |  |
-| Resultado Maven / Surefire |  |
-| Cobertura JaCoCo interpretada |  |
+| Propuesta inicial de prueba por IA |  ![alt text](./assets/PlanPropuestoIAHito2.png)|
+| Revisión / carencia detectada | ![alt text]![alt text](./assets/CarenciaDetectadaHito2.png)|
+| Mejora realizada por el equipo |![alt text](./assets/MejoraRealizadaHito2.png)|
+| Defecto deliberado y ejecución | ![alt text](./assets/ErrorDeliberado.png)|
+| Resultado Maven / Surefire | ![alt text](./assets/InformeSurefire.png)|
+| Cobertura JaCoCo interpretada | ![alt text](./assets/Cobertura.png)|
 
 ---
 
@@ -237,32 +248,32 @@ Según el agente, `PropertyAddressTests.requiredAddressComponentsAreValidatedBef
 
 ### Conclusión
 
-- **Qué aportó la IA:**  
-- **Qué tuvo que revisar o corregir el equipo:**  
-- **Qué decisión humana fue más importante:**  
-- **Qué defecto puede detectar ahora la prueba:**  
-- **Cómo se verificó:**  
+- **Qué aportó la IA:**  Ha ayudado a detectar las carencias de la cobertura para aplicar un test.
+- **Qué tuvo que revisar o corregir el equipo:**  Que el alcance y la solución propuestas eran correctas.
+- **Qué decisión humana fue más importante:**  Modificar el test para que se adapte al alcance.
+- **Qué defecto puede detectar ahora la prueba:**  Los campos introducidos no estén vacíos.
+- **Cómo se verificó:** Ejecutando los test, comprobando la cobertura y revisando el código.
 
 ### Estado final
 
-- [ ] Prueba IA revisada críticamente.
-- [ ] Carencia identificada.
-- [ ] Mejora aplicada o rechazo justificado.
-- [ ] Defecto deliberado detectado.
-- [ ] Build y pruebas correctos.
-- [ ] Ejecución reproducible con Maven / Surefire.
-- [ ] Cobertura JaCoCo interpretada.
-- [ ] Evidencias completadas.
+- [x] Prueba IA revisada críticamente.
+- [x] Carencia identificada.
+- [x] Mejora aplicada o rechazo justificado.
+- [x] Defecto deliberado detectado.
+- [x] Build y pruebas correctos.
+- [x] Ejecución reproducible con Maven / Surefire.
+- [x] Cobertura JaCoCo interpretada.
+- [x] Evidencias completadas.
 
 ### Resumen breve para defensa
 
-**Prueba seleccionada:**  
-**Carencia detectada:**  
-**Cambio realizado:**  
-**Defecto que ahora detecta:**  
-**Resultado de ejecución:**  
-**Decisión tomada a partir de la cobertura:**  
-**Conclusión:**  
+**Prueba seleccionada:**   CP-02
+**Carencia detectada:** Rellenamos los campos con valores incorrectos al crear la vivienda
+**Cambio realizado:**  Deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece 
+**Defecto que ahora detecta:** Ahora detecta que los campos no pueden ser vacíos al rellenar el formulario.
+**Resultado de ejecución:**  BUILD SUCCESS.
+**Decisión tomada a partir de la cobertura:**  Mantener el test.
+**Conclusión:**  Se ha añadido el test para la detección de campos vacíos.
 
 ---
 
