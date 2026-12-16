@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import es.uclm.rental_platform.domain.Property;
+import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.PropertyService;
 
 /**
@@ -17,6 +18,7 @@ import es.uclm.rental_platform.service.PropertyService;
 public class HomeController {
 
     private final PropertyService propertyService;
+    private final Usuario usuario = new Usuario();
 
     public HomeController(PropertyService propertyService) {
         this.propertyService = propertyService;
@@ -38,7 +40,7 @@ public class HomeController {
 
         List<Property> properties = searchSubmitted && !hasQuery
                 ? List.of()
-                : propertyService.searchProperties(searchText);
+                : usuario.buscarPropiedades(propertyService, searchText);
         model.addAttribute("properties", properties);
         model.addAttribute("query", searchText);
         model.addAttribute("searchSubmitted", searchSubmitted);
