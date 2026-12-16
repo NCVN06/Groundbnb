@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.service.CreatePropertyCommand;
 import es.uclm.rental_platform.service.PropertyService;
 import jakarta.validation.Valid;
@@ -19,16 +20,16 @@ import jakarta.validation.Valid;
 @Controller
 public class PropertyController {
 
-    /** Servicio encargado de crear y persistir propiedades. */
-    private final PropertyService propertyService;
+    /** Propietario encargado de registrar propiedades. */
+    private final Propietario propietario;
 
     /**
-     * Crea el controlador con el servicio de propiedades indicado.
+     * Crea el controlador con el servicio utilizado por el propietario.
      *
      * @param propertyService servicio utilizado para registrar propiedades
      */
     public PropertyController(PropertyService propertyService) {
-        this.propertyService = propertyService;
+        this.propietario = new Propietario(propertyService);
     }
 
     /**
@@ -74,7 +75,7 @@ public class PropertyController {
                 .type(propertyForm.getType())
                 .instantBooking(propertyForm.getInstantBooking())
                 .build();
-        propertyService.createProperty(command);
+        propietario.crearPropiedad(command);
 
         redirectAttributes.addAttribute("created", true);
         return "redirect:/properties/new";
