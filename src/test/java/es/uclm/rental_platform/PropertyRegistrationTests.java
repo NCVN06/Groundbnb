@@ -36,7 +36,7 @@ class PropertyRegistrationTests {
     void shouldCreatePropertyWhenDataIsValid() throws Exception {
         // Arrange
         String title = "Casa rural";
-        String address = "Calle Mayor, s/n, C.P. 45001, Toledo";
+        String address = "Calle Mayor, s/n, C.P. 45001, Ajofrín, Toledo";
 
         // Act
         mockMvc.perform(post("/properties")
@@ -46,7 +46,7 @@ class PropertyRegistrationTests {
                 .param("streetName", "Mayor")
                 .param("number", "s/n")
                 .param("postalCode", "45001")
-                .param("city", "Toledo")
+                .param("city", "Ajofrín")
                 .param("province", "Toledo")
                 .param("pricePerNight", "85.50")
                 .param("amenities", "Wi-Fi, cocina")
@@ -62,7 +62,6 @@ class PropertyRegistrationTests {
                     assertThat(property.getTitle()).isEqualTo(title);
                     assertThat(property.getDescription()).isEqualTo("Casa junto al parque");
                     assertThat(property.getAddress()).isEqualTo(address);
-                    assertThat(property.getCity()).isEqualTo("Toledo");
                     assertThat(property.getPricePerNight()).isEqualByComparingTo("85.50");
                     assertThat(property.getAmenities()).isEqualTo("Wi-Fi, cocina");
                     assertThat(property.getType()).isEqualTo(PropertyType.HOME);

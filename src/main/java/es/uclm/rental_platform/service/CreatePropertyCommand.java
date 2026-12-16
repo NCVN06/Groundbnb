@@ -10,8 +10,7 @@ import es.uclm.rental_platform.domain.PropertyType;
  *
  * @param title título visible de la propiedad
  * @param description descripción de la propiedad
- * @param address dirección de la propiedad
- * @param city ciudad donde se encuentra la propiedad
+ * @param address dirección postal completa de la propiedad, incluida la ciudad
  * @param pricePerNight precio por noche
  * @param amenities descripción de las comodidades de la propiedad
  * @param type tipo de propiedad
@@ -21,7 +20,6 @@ public final class CreatePropertyCommand {
     private final String title;
     private final String description;
     private final String address;
-    private final String city;
     private final BigDecimal pricePerNight;
     private final String amenities;
     private final PropertyType type;
@@ -31,7 +29,6 @@ public final class CreatePropertyCommand {
         this.title = builder.title;
         this.description = builder.description;
         this.address = builder.address;
-        this.city = builder.city;
         this.pricePerNight = builder.pricePerNight;
         this.amenities = builder.amenities;
         this.type = Objects.requireNonNull(builder.type, "type must not be null");
@@ -48,10 +45,6 @@ public final class CreatePropertyCommand {
 
     public String address() {
         return address;
-    }
-
-    public String city() {
-        return city;
     }
 
     public BigDecimal pricePerNight() {
@@ -80,7 +73,6 @@ public final class CreatePropertyCommand {
         private String title;
         private String description;
         private String address;
-        private String city;
         private BigDecimal pricePerNight;
         private String amenities;
         private PropertyType type;
@@ -101,11 +93,6 @@ public final class CreatePropertyCommand {
 
         public Builder address(String address) {
             this.address = address;
-            return this;
-        }
-
-        public Builder city(String city) {
-            this.city = city;
             return this;
         }
 

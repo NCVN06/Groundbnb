@@ -93,8 +93,7 @@ class PropertyAddressTests {
         assertThat(propertyRepository.count()).isEqualTo(1);
         var property = propertyRepository.findAll().get(0);
         assertThat(property.getAddress())
-                .isEqualTo("Travesía Mayor, 10, portal 2, piso 3, puerta A, C.P. 45001, Toledo");
-        assertThat(property.getCity()).isEqualTo("Toledo");
+                .isEqualTo("Travesía Mayor, 10, portal 2, piso 3, puerta A, C.P. 45001, Toledo, Toledo");
     }
 
     @Test
@@ -137,7 +136,7 @@ class PropertyAddressTests {
                 .andExpect(status().is3xxRedirection());
 
         assertThat(propertyRepository.findAll().get(0).getAddress())
-                .isEqualTo("Calle Mayor, s/n, C.P. 45001, Toledo");
+                .isEqualTo("Calle Mayor, s/n, C.P. 45001, Toledo, Toledo");
     }
 
     @Test

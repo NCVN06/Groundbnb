@@ -123,9 +123,10 @@ Criterios actuales:
 
 | Aspecto pendiente | Tipo | Acción prevista | Responsable | Estado |
 | --- | --- | --- | --- | --- |
-| Persistencia | Funcional | Implementar persistencia real en base de datos | Nicolás | Hecho |
+| Persistencia | Funcional | Implementar persistencia real en base de datos | Nicolás | **Hecho** |
 | Método `createProperty` de `PropertyService.java` con 8 parámetros (`java:S107`) | Mantenibilidad (Hito 3) | Encapsular parámetros en `CreatePropertyCommand` usando patrón *Builder* (rama `05-Calidad-con-SonarQube`) | Pablo / Nicolás | **Hecho** |
-| Patron de `PropertyForm.java` con caracteres especiales | Integración | Quitar el carácter especial | Pedro | Hecho |
+| Constructor de la entidad `Property.java` con 8 parámetros (`java:S107`) | Mantenibilidad | Eliminar el atributo city de la entidad Property, dejar city como parte de address | Pedro | **Hecho** |
+| Patron de `PropertyForm.java` con caracteres especiales | Integración | Quitar el carácter especial | Pedro | **Hecho** |
 | Casos límite sin anotación `@Test` en `PropertyPricePerNightTest.java` | Verificación / Pruebas | Añadir `@Test` a los métodos de prueba pendientes detectados en la revisión del Hito 3 | Pedro / Nicolás | Pendiente |
 
 
@@ -139,9 +140,8 @@ Registrar únicamente deuda que el equipo conoce y ha decidido posponer de forma
 
 | Deuda técnica | Motivo por el que se pospone | Prioridad | Acción futura |
 | --- | --- | --- | --- |
-| Constructor de la entidad `Property.java` con 8 parámetros (`java:S107`) | Es una entidad de dominio JPA sin lógica de negocio donde el constructor solo asigna atributos; refactorizarlo añadiría complejidad innecesaria (evaluado en Hito 3). | 0 | No modificar (deuda aceptada) |
 | Mostrar propiedades cuando la cadena de búsqueda esté vacía | No es un error que impida el funcionamiento principal de registro/listado | 1 | Revisar filtro de búsqueda en próxima iteración |
-| SonarQube sugiere tener 20 opciones en vez de 51 para las provincias | Se pospone porque el formulario debe contemplar todas las provincias españolas | 0 | No modificar nada |
+| SonarQube sugiere tener 20 opciones en vez de 51 para las provincias | Se pospone porque el formulario debe contemplar todas las provincias españolas | 0 | No modificar nada (Deuda técnica) |
 | Usar `\d` en vez de `[0-9]` en `PropertyForm.java` | Expresión regular equivalente y legible para el equipo | 0 | No cambiar nada |
 
 

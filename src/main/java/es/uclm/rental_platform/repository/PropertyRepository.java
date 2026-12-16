@@ -27,7 +27,6 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             where lower(property.title) like lower(concat('%', :query, '%'))
                 or lower(property.description) like lower(concat('%', :query, '%'))
                 or lower(property.address) like lower(concat('%', :query, '%'))
-                or lower(property.city) like lower(concat('%', :query, '%'))
             """)
     List<Property> searchByText(@Param("query") String query);
 }

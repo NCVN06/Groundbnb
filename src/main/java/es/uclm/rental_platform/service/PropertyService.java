@@ -37,7 +37,7 @@ public class PropertyService {
      */
     @Transactional
     public Property createProperty(CreatePropertyCommand command) {
-        Property property = new Property(command.title(), command.description(), command.address(), command.city(),
+        Property property = new Property(command.title(), command.description(), command.address(),
                 command.pricePerNight(), command.amenities(), command.type(), command.instantBooking());
         return propertyRepository.save(property);
     }

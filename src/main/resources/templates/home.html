@@ -100,7 +100,7 @@
                         <h3 th:text="${property.title}">Título</h3>
                         <p class="property-location">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                            <span><strong th:text="${property.city}">Ciudad</strong> · <span th:text="${property.address}">Dirección</span></span>
+                            <span th:text="${property.address}">Dirección</span>
                         </p>
                         <p class="property-description" th:text="${property.description}">Descripción</p>
                         <ul class="chips" aria-label="Comodidades"

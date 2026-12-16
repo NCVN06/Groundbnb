@@ -87,7 +87,7 @@ class PropertySearchTests {
     }
 
     private Property property(String title, String description, String address, String city) {
-        return new Property(title, description, address, city, new BigDecimal("95.00"), "Wi-Fi",
+        return new Property(title, description, address + ", " + city, new BigDecimal("95.00"), "Wi-Fi",
                 PropertyType.HOME, false);
     }
 }

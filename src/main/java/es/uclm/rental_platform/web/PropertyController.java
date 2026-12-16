@@ -69,7 +69,6 @@ public class PropertyController {
                 .title(propertyForm.getTitle())
                 .description(propertyForm.getDescription())
                 .address(propertyForm.getAddress())
-                .city(propertyForm.getCity())
                 .pricePerNight(propertyForm.getPricePerNight())
                 .amenities(propertyForm.getAmenities())
                 .type(propertyForm.getType())
