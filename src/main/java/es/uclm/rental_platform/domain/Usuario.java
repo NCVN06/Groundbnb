@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  * Representa a un usuario y le permite iniciar búsquedas de propiedades.
@@ -24,10 +25,22 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Transient
+    private PropertyService propertyService;
+
     /**
      * Crea una instancia vacía de la entidad para JPA o para un usuario temporal.
      */
     public Usuario() {
+    }
+
+    /**
+     * Crea un usuario con acceso al servicio de propiedades.
+     *
+     * @param propertyService servicio utilizado para buscar propiedades
+     */
+    public Usuario(PropertyService propertyService) {
+        this.propertyService = propertyService;
     }
 
     /**
@@ -42,11 +55,13 @@ public class Usuario {
     /**
      * Busca propiedades delegando la consulta en el servicio de propiedades.
      *
-     * @param propertyService servicio que realiza la búsqueda
      * @param query texto que se buscará en las propiedades
      * @return propiedades que coinciden con la búsqueda
      */
-    public List<Property> buscarPropiedades(PropertyService propertyService, String query) {
+    public List<Property> buscarPropiedades(String query) {
+        if (propertyService == null) {
+            throw new IllegalStateException("El usuario no tiene configurado el servicio de propiedades.");
+        }
         return propertyService.searchProperties(query);
     }
 }

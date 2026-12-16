@@ -17,11 +17,10 @@ import es.uclm.rental_platform.service.PropertyService;
 @Controller
 public class HomeController {
 
-    private final PropertyService propertyService;
-    private final Usuario usuario = new Usuario();
+    private final Usuario usuario;
 
     public HomeController(PropertyService propertyService) {
-        this.propertyService = propertyService;
+        this.usuario = new Usuario(propertyService);
     }
 
     /**
@@ -40,7 +39,7 @@ public class HomeController {
 
         List<Property> properties = searchSubmitted && !hasQuery
                 ? List.of()
-                : usuario.buscarPropiedades(propertyService, searchText);
+                : usuario.buscarPropiedades(searchText);
         model.addAttribute("properties", properties);
         model.addAttribute("query", searchText);
         model.addAttribute("searchSubmitted", searchSubmitted);
