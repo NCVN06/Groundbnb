@@ -1,6 +1,7 @@
 package es.uclm.rental_platform.web;
 
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,6 +14,7 @@ import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.PropertySearchService;
+import es.uclm.rental_platform.service.WishlistService;
 
 /**
  * Gestiona las solicitudes de la página principal de la aplicación.
@@ -21,9 +23,11 @@ import es.uclm.rental_platform.service.PropertySearchService;
 public class HomeController {
 
     private final PropertySearchService propertySearchService;
+    private final WishlistService wishlistService;
 
-    public HomeController(PropertySearchService propertySearchService) {
+    public HomeController(PropertySearchService propertySearchService, WishlistService wishlistService) {
         this.propertySearchService = propertySearchService;
+        this.wishlistService = wishlistService;
     }
 
     /**
@@ -59,6 +63,10 @@ public class HomeController {
         model.addAttribute("hasQuery", hasQuery);
         model.addAttribute("canSearchProperties", canSearchProperties);
         model.addAttribute("canViewProperties", canSearchProperties);
+        model.addAttribute("favoritePropertyIds",
+                authenticatedUser instanceof Inquilino inquilino && inquilino.getId() != null
+                ? wishlistService.listPropertyIds(inquilino.getId())
+                : Set.of());
         return "home";
     }
 
