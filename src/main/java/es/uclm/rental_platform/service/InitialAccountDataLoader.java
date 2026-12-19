@@ -25,8 +25,8 @@ public class InitialAccountDataLoader implements ApplicationRunner {
     private final String initialTenantPassword;
 
     public InitialAccountDataLoader(AccountService accountService, UsuarioRepository usuarioRepository,
-            @Value("ruina") String initialPassword,
-            @Value("desgracia") String initialTenantPassword) {
+            @Value("${GROUNDBNB_INITIAL_USER_PASSWORD:ruina}") String initialPassword,
+            @Value("${GROUNDBNB_INITIAL_TENANT_PASSWORD:desgracia}") String initialTenantPassword) {
         this.accountService = accountService;
         this.usuarioRepository = usuarioRepository;
         this.initialPassword = initialPassword;
