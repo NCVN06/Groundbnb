@@ -14,9 +14,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import es.uclm.rental_platform.repository.UsuarioRepository;
+import es.uclm.rental_platform.service.AccountService;
+import es.uclm.rental_platform.service.AccountType;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -28,14 +33,21 @@ class PropertyAddressTests {
     @Autowired
     private PropertyRepository propertyRepository;
 
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private AccountService accountService;
+
     @BeforeEach
     void clearProperties() {
         propertyRepository.deleteAll();
+        usuarioRepository.deleteAll();
     }
 
     @Test
     void formShowsSeparateAddressFieldsAndStreetTypeDropdown() throws Exception {
-        mockMvc.perform(get("/properties/new"))
+        mockMvc.perform(get("/properties/new").session(ownerSession()))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Tipo de vía")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Calle o nombre de la vía")))
@@ -72,6 +84,7 @@ class PropertyAddressTests {
     @Test
     void validDetailedAddressIsFormattedAndPersisted() throws Exception {
         mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", "Casa rural")
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Travesía")
@@ -99,6 +112,7 @@ class PropertyAddressTests {
     @Test
     void requiredAddressComponentsAreValidatedBeforePersisting() throws Exception {
         mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", "Casa rural")
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
@@ -121,6 +135,7 @@ class PropertyAddressTests {
     @Test
     void optionalAddressComponentsCanBeOmitted() throws Exception {
         mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", "Casa rural")
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
@@ -142,6 +157,7 @@ class PropertyAddressTests {
     @Test
     void postalCodeMustContainExactlyFiveDigits() throws Exception {
         mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", "Casa rural")
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
@@ -159,5 +175,14 @@ class PropertyAddressTests {
                 .andExpect(model().attributeHasFieldErrors("propertyForm", "postalCode"));
 
         assertThat(propertyRepository.count()).isZero();
+    }
+
+    private MockHttpSession ownerSession() {
+        accountService.createAccount(AccountType.PROPIETARIO, "owner", "test-password",
+                "Nombre", "Apellidos", "Dirección");
+        Propietario propietario = (Propietario) accountService.login("owner", "test-password");
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", propietario);
+        return session;
     }
 }

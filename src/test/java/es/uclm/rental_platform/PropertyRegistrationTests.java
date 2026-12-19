@@ -1,6 +1,7 @@
 package es.uclm.rental_platform;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
@@ -12,10 +13,16 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
+import es.uclm.rental_platform.domain.Inquilino;
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import es.uclm.rental_platform.repository.UsuarioRepository;
+import es.uclm.rental_platform.service.AccountService;
+import es.uclm.rental_platform.service.AccountType;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -27,9 +34,16 @@ class PropertyRegistrationTests {
     @Autowired
     private PropertyRepository propertyRepository;
 
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private AccountService accountService;
+
     @BeforeEach
     void clearProperties() {
         propertyRepository.deleteAll();
+        usuarioRepository.deleteAll();
     }
 
     @Test
@@ -40,6 +54,7 @@ class PropertyRegistrationTests {
 
         // Act
         mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", title)
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
@@ -75,7 +90,7 @@ class PropertyRegistrationTests {
         long propertyCountBeforeRequest = propertyRepository.count();
 
         // Act
-        mockMvc.perform(post("/properties"))
+        mockMvc.perform(post("/properties").session(ownerSession()))
             .andExpect(status().isOk())
             .andExpect(view().name("property-form"))
             .andExpect(model().attributeHasFieldErrors(
@@ -93,6 +108,7 @@ void shouldRejectIncompletePropertyWhenTitleIsBlank() throws Exception {
 
     // Act + Assert web
     mockMvc.perform(post("/properties")
+            .session(ownerSession())
             .param("title", " ")
             .param("description", "Casa junto al parque")
             .param("streetType", "Calle")
@@ -113,4 +129,28 @@ void shouldRejectIncompletePropertyWhenTitleIsBlank() throws Exception {
     assertThat(propertyRepository.count())
         .isEqualTo(propertyCountBeforeRequest);
 }
+
+    @Test
+    void shouldDenyPropertyCreationToAnonymousAndInquilinoUsers() throws Exception {
+        mockMvc.perform(get("/properties/new"))
+                .andExpect(status().isUnauthorized());
+
+        accountService.createAccount(AccountType.INQUILINO, "tenant", "test-password",
+                "Nombre", "Apellidos", "Dirección");
+        Inquilino inquilino = (Inquilino) accountService.login("tenant", "test-password");
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", inquilino);
+
+        mockMvc.perform(get("/properties/new").session(session))
+                .andExpect(status().isForbidden());
+    }
+
+    private MockHttpSession ownerSession() {
+        accountService.createAccount(AccountType.PROPIETARIO, "owner", "test-password",
+                "Nombre", "Apellidos", "Dirección");
+        Propietario propietario = (Propietario) accountService.login("owner", "test-password");
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", propietario);
+        return session;
+    }
 }

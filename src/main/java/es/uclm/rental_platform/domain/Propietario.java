@@ -6,7 +6,6 @@ import java.util.List;
 
 import es.uclm.rental_platform.service.CreatePropertyCommand;
 import es.uclm.rental_platform.service.PropertyCreationService;
-import es.uclm.rental_platform.service.PropertySearchService;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Transient;
@@ -45,14 +44,6 @@ public class Propietario extends Usuario {
 
     public void setPropertyCreationService(PropertyCreationService propertyCreationService) {
         this.propertyCreationService = propertyCreationService;
-    }
-
-    /**
-     * Crea un propietario con servicios separados para búsqueda y creación.
-     */
-    public Propietario(PropertySearchService propertySearchService,
-            PropertyCreationService propertyCreationService) {
-        super(propertySearchService, propertyCreationService);
     }
 
     @Override

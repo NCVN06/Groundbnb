@@ -1,5 +1,6 @@
 package es.uclm.rental_platform.web;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -7,12 +8,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import es.uclm.rental_platform.domain.Propietario;
+import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.CreatePropertyCommand;
-import es.uclm.rental_platform.service.PropertyCreationService;
-import es.uclm.rental_platform.service.PropertySearchService;
 import jakarta.validation.Valid;
 
 /**
@@ -20,19 +22,6 @@ import jakarta.validation.Valid;
  */
 @Controller
 public class PropertyController {
-
-    /** Propietario encargado de registrar propiedades. */
-    private final Propietario propietario;
-
-    /**
-     * Crea el controlador con el servicio utilizado por el propietario.
-     *
-     * @param propertyService servicio utilizado para registrar propiedades
-     */
-    public PropertyController(PropertyCreationService propertyCreationService,
-            PropertySearchService propertySearchService) {
-        this.propietario = new Propietario(propertySearchService, propertyCreationService);
-    }
 
     /**
      * Muestra el formulario para registrar una propiedad.
@@ -42,7 +31,9 @@ public class PropertyController {
      * @return nombre lógico de la vista de registro de propiedades
      */
     @GetMapping("/properties/new")
-    public String newProperty(@RequestParam(defaultValue = "false") boolean created, Model model) {
+    public String newProperty(@RequestParam(defaultValue = "false") boolean created, Model model,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
+        requireOwner(authenticatedUser);
         model.addAttribute("propertyForm", new PropertyForm());
         model.addAttribute("created", created);
         return "property-form";
@@ -63,7 +54,9 @@ public class PropertyController {
      */
     @PostMapping("/properties")
     public String createProperty(@Valid @ModelAttribute("propertyForm") PropertyForm propertyForm,
-            BindingResult bindingResult, RedirectAttributes redirectAttributes) {
+            BindingResult bindingResult, RedirectAttributes redirectAttributes,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
+        Propietario propietario = requireOwner(authenticatedUser);
         if (bindingResult.hasErrors()) {
             return "property-form";
         }
@@ -81,5 +74,15 @@ public class PropertyController {
 
         redirectAttributes.addAttribute("created", true);
         return "redirect:/properties/new";
+    }
+
+    private Propietario requireOwner(Usuario usuario) {
+        if (usuario == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        if (!(usuario instanceof Propietario propietario)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        return propietario;
     }
 }

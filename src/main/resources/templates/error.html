@@ -22,7 +22,8 @@
     </th:block>
     <div class="error-actions">
         <a class="btn btn-primary btn-lg" th:href="@{/}">Volver al inicio</a>
-        <a class="btn btn-secondary btn-lg" th:href="@{/properties/new}">Publicar una propiedad</a>
+        <a th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Propietario)}"
+           class="btn btn-secondary btn-lg" th:href="@{/properties/new}">Publicar una propiedad</a>
     </div>
 </main>
 

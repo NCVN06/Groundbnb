@@ -23,7 +23,7 @@ public class InitialAccountDataLoader implements ApplicationRunner {
     private final String initialPassword;
 
     public InitialAccountDataLoader(AccountService accountService, UsuarioRepository usuarioRepository,
-            @Value("${groundbnb.initial-user.password:}") String initialPassword) {
+            @Value("ruina") String initialPassword) {
         this.accountService = accountService;
         this.usuarioRepository = usuarioRepository;
         this.initialPassword = initialPassword;

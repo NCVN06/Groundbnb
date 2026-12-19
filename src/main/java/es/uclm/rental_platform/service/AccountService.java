@@ -17,12 +17,14 @@ public class AccountService {
 
     private final UsuarioRepository usuarioRepository;
     private final PropertyCreationService propertyCreationService;
+    private final PropertySearchService propertySearchService;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public AccountService(UsuarioRepository usuarioRepository,
-            PropertyCreationService propertyCreationService) {
+            PropertyCreationService propertyCreationService, PropertySearchService propertySearchService) {
         this.usuarioRepository = usuarioRepository;
         this.propertyCreationService = propertyCreationService;
+        this.propertySearchService = propertySearchService;
     }
 
     @Transactional
@@ -69,8 +71,31 @@ public class AccountService {
 
         if (usuario instanceof Propietario propietario) {
             propietario.setPropertyCreationService(propertyCreationService);
+        } else {
+            usuario.setPropertySearchService(propertySearchService);
         }
         return usuario;
+    }
+
+    @Transactional
+    public Usuario updateProfile(Long userId, String nombre, String apellidos, String direccion) {
+        if (userId == null || nombre == null || nombre.isBlank()
+                || apellidos == null || apellidos.isBlank()
+                || direccion == null || direccion.isBlank()) {
+            throw new IllegalArgumentException("Los datos del perfil son obligatorios.");
+        }
+
+        Usuario usuario = usuarioRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("No se ha encontrado la cuenta."));
+        usuario.setNombre(nombre.trim());
+        usuario.setApellidos(apellidos.trim());
+        usuario.setDireccion(direccion.trim());
+        if (usuario instanceof Propietario propietario) {
+            propietario.setPropertyCreationService(propertyCreationService);
+        } else {
+            usuario.setPropertySearchService(propertySearchService);
+        }
+        return usuarioRepository.save(usuario);
     }
 
     private IllegalArgumentException invalidCredentials() {

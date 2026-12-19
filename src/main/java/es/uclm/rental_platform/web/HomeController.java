@@ -6,8 +6,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttribute;
 
+import es.uclm.rental_platform.domain.Inquilino;
 import es.uclm.rental_platform.domain.Property;
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.PropertySearchService;
 
@@ -17,10 +20,10 @@ import es.uclm.rental_platform.service.PropertySearchService;
 @Controller
 public class HomeController {
 
-    private final Usuario usuario;
+    private final PropertySearchService propertySearchService;
 
     public HomeController(PropertySearchService propertySearchService) {
-        this.usuario = new Usuario(propertySearchService);
+        this.propertySearchService = propertySearchService;
     }
 
     /**
@@ -32,18 +35,34 @@ public class HomeController {
      * @return nombre lógico de la vista de la página principal
      */
     @GetMapping("/")
-    public String home(@RequestParam(required = false) String query, Model model) {
+    public String home(@RequestParam(required = false) String query,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser,
+            Model model) {
         boolean searchSubmitted = query != null;
         String searchText = searchSubmitted ? query : "";
         boolean hasQuery = !searchText.isBlank();
+        boolean canSearchProperties = authenticatedUser == null || authenticatedUser instanceof Inquilino;
+        boolean canCreateProperties = authenticatedUser instanceof Propietario;
 
-        List<Property> properties = searchSubmitted && !hasQuery
+        List<Property> properties = !canSearchProperties || (searchSubmitted && !hasQuery)
                 ? List.of()
-                : usuario.buscarPropiedades(searchText);
+                : searchProperties(authenticatedUser, searchText);
         model.addAttribute("properties", properties);
         model.addAttribute("query", searchText);
         model.addAttribute("searchSubmitted", searchSubmitted);
         model.addAttribute("hasQuery", hasQuery);
+        model.addAttribute("canSearchProperties", canSearchProperties);
+        model.addAttribute("canCreateProperties", canCreateProperties);
         return "home";
+    }
+
+    private List<Property> searchProperties(Usuario usuario, String query) {
+        if (usuario == null) {
+            return propertySearchService.searchProperties(query);
+        }
+        if (usuario instanceof Inquilino inquilino) {
+            return inquilino.buscarPropiedades(query);
+        }
+        return List.of();
     }
 }

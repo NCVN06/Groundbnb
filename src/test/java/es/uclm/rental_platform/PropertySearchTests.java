@@ -15,12 +15,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
+import es.uclm.rental_platform.domain.Inquilino;
 import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import es.uclm.rental_platform.service.PropertySearchService;
 
 /**
  * Pruebas de integración para la consulta del catálogo de propiedades.
@@ -34,6 +37,9 @@ class PropertySearchTests {
 
     @Autowired
     private PropertyRepository propertyRepository;
+
+    @Autowired
+    private PropertySearchService propertySearchService;
 
     @BeforeEach
     void clearProperties() {
@@ -92,6 +98,34 @@ class PropertySearchTests {
     void ownerCannotSearchProperties() {
         assertThatThrownBy(() -> new Propietario().buscarPropiedades("casa"))
                 .isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void loggedInInquilinoCanSearchFromHomePage() throws Exception {
+        propertyRepository.save(property("Casa del lago", "Vistas al agua", "Calle Norte 1", "Cuenca"));
+        Inquilino inquilino = new Inquilino();
+        inquilino.setPropertySearchService(propertySearchService);
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", inquilino);
+
+        mockMvc.perform(get("/").session(session).param("query", "Cuenca"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Casa del lago")))
+                .andExpect(content().string(not(containsString("href=\"/properties/new\""))));
+    }
+
+    @Test
+    void loggedInPropietarioCannotAccessPropertySearch() throws Exception {
+        propertyRepository.save(property("Casa del lago", "Vistas al agua", "Calle Norte 1", "Cuenca"));
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", new Propietario());
+
+        mockMvc.perform(get("/").session(session).param("query", "Cuenca"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(
+                        "Tu tipo de cuenta no tiene acceso a la búsqueda de propiedades.")))
+                .andExpect(content().string(not(containsString("Casa del lago"))))
+                .andExpect(content().string(containsString("href=\"/properties/new\"")));
     }
 
     private Property property(String title, String description, String address, String city) {

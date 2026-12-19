@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi perfil')}">
+    <title>Mi perfil · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('profile')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+
+<main id="main" class="container">
+    <div class="page-head">
+        <h1>Mi perfil</h1>
+        <p>Consulta y actualiza tus datos personales.</p>
+    </div>
+
+    <form class="account-form" th:action="@{/profile}" th:object="${profileForm}" method="post">
+        <div th:if="${updated}" class="alert alert-success" role="status">
+            El perfil se ha actualizado correctamente.
+        </div>
+
+        <fieldset class="form-card">
+            <legend>Datos personales</legend>
+            <p class="form-card-intro">
+                Login: <strong th:text="${session.authenticatedUser.login}">usuario</strong>
+            </p>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}" autocomplete="given-name" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                </div>
+                <div class="field">
+                    <label for="apellidos">Apellidos</label>
+                    <input id="apellidos" type="text" th:field="*{apellidos}" autocomplete="family-name" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('apellidos')}"
+                          th:errors="*{apellidos}"></span>
+                </div>
+                <div class="field">
+                    <label for="direccion">Dirección</label>
+                    <input id="direccion" type="text" th:field="*{direccion}" autocomplete="street-address" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('direccion')}"
+                          th:errors="*{direccion}"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <a class="btn btn-secondary" th:href="@{/}">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
