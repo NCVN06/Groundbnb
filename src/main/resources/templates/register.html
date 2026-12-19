@@ -15,6 +15,8 @@
     </div>
 
     <form class="account-form" th:action="@{/register}" th:object="${registrationForm}" method="post">
+        <input th:if="${returnPropertyId != null}" type="hidden" name="returnPropertyId"
+               th:value="${returnPropertyId}">
         <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
             <p th:each="error : ${#fields.globalErrors()}" th:text="${error}">No se ha podido crear la cuenta.</p>
         </div>
@@ -66,7 +68,8 @@
         </fieldset>
 
         <div class="form-actions">
-            <a class="btn btn-secondary" th:href="@{/login}">Ya tengo una cuenta</a>
+            <a class="btn btn-secondary"
+               th:href="${returnPropertyId == null} ? @{/login} : @{/login(returnPropertyId=${returnPropertyId})}">Ya tengo una cuenta</a>
             <button type="submit" class="btn btn-primary">Registrarme</button>
         </div>
     </form>

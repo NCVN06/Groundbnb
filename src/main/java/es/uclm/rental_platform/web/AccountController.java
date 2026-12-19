@@ -8,6 +8,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import es.uclm.rental_platform.domain.Propietario;
@@ -33,14 +34,18 @@ public class AccountController {
     }
 
     @GetMapping("/login")
-    public String loginForm(Model model) {
+    public String loginForm(@RequestParam(required = false) Long returnPropertyId, Model model) {
         model.addAttribute("loginForm", new LoginForm());
+        model.addAttribute("returnPropertyId", returnPropertyId);
         return "login";
     }
 
     @PostMapping("/login")
     public String login(@Valid @ModelAttribute("loginForm") LoginForm loginForm,
-            BindingResult bindingResult, HttpServletRequest request) {
+            BindingResult bindingResult,
+            @RequestParam(required = false) Long returnPropertyId,
+            HttpServletRequest request, Model model) {
+        model.addAttribute("returnPropertyId", returnPropertyId);
         if (bindingResult.hasErrors()) {
             return "login";
         }
@@ -53,6 +58,9 @@ public class AccountController {
             if (usuario instanceof Propietario) {
                 return "redirect:/properties/mine";
             }
+            if (returnPropertyId != null) {
+                return "redirect:/?focus=" + returnPropertyId + "#property-" + returnPropertyId;
+            }
             return "redirect:/";
         } catch (IllegalArgumentException exception) {
             bindingResult.reject("invalid.credentials", exception.getMessage());
@@ -61,15 +69,19 @@ public class AccountController {
     }
 
     @GetMapping("/register")
-    public String registrationForm(Model model) {
+    public String registrationForm(@RequestParam(required = false) Long returnPropertyId, Model model) {
         model.addAttribute("registrationForm", new RegistrationForm());
+        model.addAttribute("returnPropertyId", returnPropertyId);
         addAccountTypes(model);
         return "register";
     }
 
     @PostMapping("/register")
     public String register(@Valid @ModelAttribute("registrationForm") RegistrationForm form,
-            BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
+            BindingResult bindingResult,
+            @RequestParam(required = false) Long returnPropertyId,
+            Model model, RedirectAttributes redirectAttributes) {
+        model.addAttribute("returnPropertyId", returnPropertyId);
         if (bindingResult.hasErrors()) {
             addAccountTypes(model);
             return "register";
@@ -85,6 +97,9 @@ public class AccountController {
         }
 
         redirectAttributes.addAttribute("registered", true);
+        if (returnPropertyId != null) {
+            redirectAttributes.addAttribute("returnPropertyId", returnPropertyId);
+        }
         return "redirect:/login";
     }
 

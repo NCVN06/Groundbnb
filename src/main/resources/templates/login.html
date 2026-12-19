@@ -15,6 +15,8 @@
     </div>
 
     <form class="account-form" th:action="@{/login}" th:object="${loginForm}" method="post">
+        <input th:if="${returnPropertyId != null}" type="hidden" name="returnPropertyId"
+               th:value="${returnPropertyId}">
         <div th:if="${param.registered}" class="alert alert-success" role="status">
             Tu cuenta está creada. Ya puedes iniciar sesión.
         </div>
@@ -40,7 +42,8 @@
         </fieldset>
 
         <div class="form-actions">
-            <a class="btn btn-secondary" th:href="@{/register}">Crear cuenta</a>
+            <a class="btn btn-secondary"
+               th:href="${returnPropertyId == null} ? @{/register} : @{/register(returnPropertyId=${returnPropertyId})}">Crear cuenta</a>
             <button type="submit" class="btn btn-primary">Iniciar sesión</button>
         </div>
     </form>
