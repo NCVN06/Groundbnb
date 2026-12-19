@@ -61,7 +61,7 @@ public class Propietario extends Usuario {
         if (propertyCreationService == null) {
             throw new IllegalStateException("El propietario no tiene configurado el servicio de propiedades.");
         }
-        Property propiedad = propertyCreationService.createProperty(command);
+        Property propiedad = propertyCreationService.createProperty(command, this);
         propiedades.add(propiedad.getId());
         return propiedad;
     }

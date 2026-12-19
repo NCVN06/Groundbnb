@@ -11,45 +11,38 @@
 <main id="main" class="container">
     <div class="page-head">
         <h1>Mi perfil</h1>
-        <p>Consulta y actualiza tus datos personales.</p>
+        <p>Consulta tus datos personales.</p>
     </div>
 
-    <form class="account-form" th:action="@{/profile}" th:object="${profileForm}" method="post">
+    <section class="account-form">
         <div th:if="${updated}" class="alert alert-success" role="status">
             El perfil se ha actualizado correctamente.
         </div>
-
-        <fieldset class="form-card">
-            <legend>Datos personales</legend>
+        <div class="form-card">
+            <h2>Datos personales</h2>
             <p class="form-card-intro">
                 Login: <strong th:text="${session.authenticatedUser.login}">usuario</strong>
             </p>
             <div class="field-grid">
                 <div class="field">
-                    <label for="nombre">Nombre</label>
-                    <input id="nombre" type="text" th:field="*{nombre}" autocomplete="given-name" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                    <span>Nombre</span>
+                    <strong th:text="${session.authenticatedUser.nombre}">Nombre</strong>
                 </div>
                 <div class="field">
-                    <label for="apellidos">Apellidos</label>
-                    <input id="apellidos" type="text" th:field="*{apellidos}" autocomplete="family-name" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('apellidos')}"
-                          th:errors="*{apellidos}"></span>
+                    <span>Apellidos</span>
+                    <strong th:text="${session.authenticatedUser.apellidos}">Apellidos</strong>
                 </div>
                 <div class="field">
-                    <label for="direccion">Dirección</label>
-                    <input id="direccion" type="text" th:field="*{direccion}" autocomplete="street-address" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('direccion')}"
-                          th:errors="*{direccion}"></span>
+                    <span>Dirección</span>
+                    <strong th:text="${session.authenticatedUser.direccion}">Dirección</strong>
                 </div>
             </div>
-        </fieldset>
-
+        </div>
         <div class="form-actions">
             <a class="btn btn-secondary" th:href="@{/}">Cancelar</a>
-            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a class="btn btn-primary" th:href="@{/profile/edit}">Editar perfil</a>
         </div>
-    </form>
+    </section>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

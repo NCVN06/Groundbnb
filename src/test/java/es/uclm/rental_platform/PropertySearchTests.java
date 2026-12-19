@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
@@ -23,6 +24,8 @@ import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import es.uclm.rental_platform.service.AccountService;
+import es.uclm.rental_platform.service.AccountType;
 import es.uclm.rental_platform.service.PropertySearchService;
 
 /**
@@ -40,6 +43,9 @@ class PropertySearchTests {
 
     @Autowired
     private PropertySearchService propertySearchService;
+
+    @Autowired
+    private AccountService accountService;
 
     @BeforeEach
     void clearProperties() {
@@ -115,17 +121,16 @@ class PropertySearchTests {
     }
 
     @Test
-    void loggedInPropietarioCannotAccessPropertySearch() throws Exception {
-        propertyRepository.save(property("Casa del lago", "Vistas al agua", "Calle Norte 1", "Cuenca"));
+    void loggedInPropietarioCannotAccessExplore() throws Exception {
+        String login = "owner-" + java.util.UUID.randomUUID();
+        Propietario propietario = (Propietario) accountService.createAccount(AccountType.PROPIETARIO, login,
+                "test-password", "Nombre", "Apellidos", "Dirección");
         MockHttpSession session = new MockHttpSession();
-        session.setAttribute("authenticatedUser", new Propietario());
+        session.setAttribute("authenticatedUser", propietario);
 
         mockMvc.perform(get("/").session(session).param("query", "Cuenca"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString(
-                        "Tu tipo de cuenta no tiene acceso a la búsqueda de propiedades.")))
-                .andExpect(content().string(not(containsString("Casa del lago"))))
-                .andExpect(content().string(containsString("href=\"/properties/new\"")));
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/properties/mine"));
     }
 
     private Property property(String title, String description, String address, String city) {

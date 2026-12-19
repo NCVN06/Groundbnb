@@ -38,21 +38,27 @@ public class HomeController {
     public String home(@RequestParam(required = false) String query,
             @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser,
             Model model) {
+        if (authenticatedUser instanceof Propietario) {
+            return "redirect:/properties/mine";
+        }
+
         boolean searchSubmitted = query != null;
         String searchText = searchSubmitted ? query : "";
         boolean hasQuery = !searchText.isBlank();
         boolean canSearchProperties = authenticatedUser == null || authenticatedUser instanceof Inquilino;
-        boolean canCreateProperties = authenticatedUser instanceof Propietario;
 
-        List<Property> properties = !canSearchProperties || (searchSubmitted && !hasQuery)
-                ? List.of()
-                : searchProperties(authenticatedUser, searchText);
+        List<Property> properties;
+        if (!canSearchProperties || (searchSubmitted && !hasQuery)) {
+            properties = List.of();
+        } else {
+            properties = searchProperties(authenticatedUser, searchText);
+        }
         model.addAttribute("properties", properties);
         model.addAttribute("query", searchText);
         model.addAttribute("searchSubmitted", searchSubmitted);
         model.addAttribute("hasQuery", hasQuery);
         model.addAttribute("canSearchProperties", canSearchProperties);
-        model.addAttribute("canCreateProperties", canCreateProperties);
+        model.addAttribute("canViewProperties", canSearchProperties);
         return "home";
     }
 

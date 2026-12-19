@@ -6,9 +6,12 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /**
@@ -53,6 +56,10 @@ public class Property {
     @Column(nullable = false)
     private boolean instantBooking;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    private Propietario owner;
+
     /**
      * Crea una instancia vacía de la entidad para su uso por JPA.
      */
@@ -73,6 +80,11 @@ public class Property {
      */
     public Property(String title, String description, String address, BigDecimal pricePerNight,
             String amenities, PropertyType type, boolean instantBooking) {
+        this(title, description, address, pricePerNight, amenities, type, instantBooking, null);
+    }
+
+    public Property(String title, String description, String address, BigDecimal pricePerNight,
+            String amenities, PropertyType type, boolean instantBooking, Propietario owner) {
         this.title = title;
         this.description = description;
         this.address = address;
@@ -80,6 +92,7 @@ public class Property {
         this.amenities = amenities;
         this.type = type;
         this.instantBooking = instantBooking;
+        this.owner = owner;
     }
 
     /**
@@ -153,5 +166,9 @@ public class Property {
      */
     public boolean isInstantBooking() {
         return instantBooking;
+    }
+
+    public Propietario getOwner() {
+        return owner;
     }
 }

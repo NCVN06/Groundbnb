@@ -79,6 +79,18 @@ class AccountControllerTests {
     }
 
     @Test
+    void ownerLoginOpensOwnedPropertiesPage() throws Exception {
+        accountService.createAccount(AccountType.PROPIETARIO, "existing-owner", "test-password",
+                "Nombre", "Apellidos", "Dirección");
+
+        mockMvc.perform(post("/login")
+                .param("login", "existing-owner")
+                .param("password", "test-password"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/properties/mine"));
+    }
+
+    @Test
     void invalidLoginReturnsLoginForm() throws Exception {
         mockMvc.perform(post("/login")
                 .param("login", "missing")

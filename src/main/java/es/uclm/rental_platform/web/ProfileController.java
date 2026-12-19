@@ -35,12 +35,23 @@ public class ProfileController {
             return "redirect:/login";
         }
 
-        model.addAttribute("profileForm", ProfileForm.from(authenticatedUser));
         model.addAttribute("updated", updated);
         return "profile";
     }
 
-    @PostMapping("/profile")
+    @GetMapping("/profile/edit")
+    public String editProfile(
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser,
+            Model model) {
+        if (authenticatedUser == null) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("profileForm", ProfileForm.from(authenticatedUser));
+        return "profile-edit";
+    }
+
+    @PostMapping("/profile/edit")
     public String updateProfile(@Valid @ModelAttribute("profileForm") ProfileForm profileForm,
             BindingResult bindingResult,
             @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser,
@@ -49,8 +60,7 @@ public class ProfileController {
             return "redirect:/login";
         }
         if (bindingResult.hasErrors()) {
-            model.addAttribute("updated", false);
-            return "profile";
+            return "profile-edit";
         }
 
         Usuario updatedUser = accountService.updateProfile(authenticatedUser.getId(),

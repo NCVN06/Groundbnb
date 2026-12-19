@@ -1,5 +1,7 @@
 package es.uclm.rental_platform.web;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,15 +15,32 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import es.uclm.rental_platform.domain.Propietario;
+import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.CreatePropertyCommand;
+import es.uclm.rental_platform.service.PropertyListingService;
 import jakarta.validation.Valid;
 
 /**
- * Gestiona las solicitudes web para mostrar y enviar registros de propiedades.
+ * Gestiona el listado de propiedades del propietario y el registro de propiedades.
  */
 @Controller
 public class PropertyController {
+
+    private final PropertyListingService propertyListingService;
+
+    public PropertyController(PropertyListingService propertyListingService) {
+        this.propertyListingService = propertyListingService;
+    }
+
+    @GetMapping("/properties/mine")
+    public String ownerProperties(Model model,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
+        Propietario propietario = requireOwner(authenticatedUser);
+        List<Property> properties = propertyListingService.listPropertiesOwnedBy(propietario);
+        model.addAttribute("properties", properties);
+        return "owner-properties";
+    }
 
     /**
      * Muestra el formulario para registrar una propiedad.

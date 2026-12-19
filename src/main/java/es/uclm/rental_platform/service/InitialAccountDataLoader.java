@@ -16,30 +16,41 @@ import es.uclm.rental_platform.repository.UsuarioRepository;
 public class InitialAccountDataLoader implements ApplicationRunner {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(InitialAccountDataLoader.class);
-    private static final String INITIAL_LOGIN = "ricardoPerez01";
+    private static final String INITIAL_LOGIN = "AlfredoMorales01";
+    private static final String INITIAL_TENANT_LOGIN = "MiguelBenitez01";
 
     private final AccountService accountService;
     private final UsuarioRepository usuarioRepository;
     private final String initialPassword;
+    private final String initialTenantPassword;
 
     public InitialAccountDataLoader(AccountService accountService, UsuarioRepository usuarioRepository,
-            @Value("ruina") String initialPassword) {
+            @Value("ruina") String initialPassword,
+            @Value("desgracia") String initialTenantPassword) {
         this.accountService = accountService;
         this.usuarioRepository = usuarioRepository;
         this.initialPassword = initialPassword;
+        this.initialTenantPassword = initialTenantPassword;
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        if (usuarioRepository.existsByLogin(INITIAL_LOGIN)) {
+        createAccountIfConfigured(INITIAL_LOGIN, AccountType.PROPIETARIO, initialPassword,
+                "Alfredo", "Morales", "Valdeverdeja", "GROUNDBNB_INITIAL_USER_PASSWORD");
+        createAccountIfConfigured(INITIAL_TENANT_LOGIN, AccountType.INQUILINO, initialTenantPassword,
+                "Miguel", "Benitez", "Torrijos", "GROUNDBNB_INITIAL_TENANT_PASSWORD");
+    }
+
+    private void createAccountIfConfigured(String login, AccountType accountType, String password,
+            String nombre, String apellidos, String direccion, String passwordEnvironmentVariable) {
+        if (usuarioRepository.existsByLogin(login)) {
             return;
         }
-        if (initialPassword == null || initialPassword.isBlank()) {
-            LOGGER.warn("No se precargó la cuenta inicial: configura GROUNDBNB_INITIAL_USER_PASSWORD.");
+        if (password == null || password.isBlank()) {
+            LOGGER.warn("No se precargó la cuenta {}: configura {}.", login, passwordEnvironmentVariable);
             return;
         }
 
-        accountService.createAccount(AccountType.USUARIO, INITIAL_LOGIN, initialPassword,
-                "Ricardo", "Sabroson", "Mis nalgas");
+        accountService.createAccount(accountType, login, password, nombre, apellidos, direccion);
     }
 }

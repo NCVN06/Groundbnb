@@ -53,9 +53,17 @@ class ProfileControllerTests {
         mockMvc.perform(get("/profile").session(session))
                 .andExpect(status().isOk())
                 .andExpect(view().name("profile"))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Nombre actual")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Nombre actual")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Editar perfil")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("<input"))));
 
-        mockMvc.perform(post("/profile")
+        mockMvc.perform(get("/profile/edit").session(session))
+                .andExpect(status().isOk())
+                .andExpect(view().name("profile-edit"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("<input")));
+
+        mockMvc.perform(post("/profile/edit")
                 .session(session)
                 .param("nombre", "Nuevo nombre")
                 .param("apellidos", "Nuevos apellidos")
@@ -74,13 +82,13 @@ class ProfileControllerTests {
         MockHttpSession session = authenticatedSession();
         long userId = usuarioRepository.findByLogin("profile-user").orElseThrow().getId();
 
-        mockMvc.perform(post("/profile")
+        mockMvc.perform(post("/profile/edit")
                 .session(session)
                 .param("nombre", "")
                 .param("apellidos", "Apellidos")
                 .param("direccion", "Dirección"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("profile"));
+                .andExpect(view().name("profile-edit"));
 
         assertThat(usuarioRepository.findById(userId).orElseThrow().getNombre())
                 .isEqualTo("Nombre actual");

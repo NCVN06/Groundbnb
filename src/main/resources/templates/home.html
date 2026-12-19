@@ -13,7 +13,9 @@
     <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-content">
             <h1 id="hero-title">Encuentra tu alojamiento ideal</h1>
-            <p class="hero-lead">Viviendas completas y habitaciones en toda España, publicadas por sus propietarios.</p>
+            <p class="hero-lead">
+                Viviendas completas y habitaciones en toda España, publicadas por sus propietarios.
+            </p>
             <form th:if="${canSearchProperties}" th:action="@{/}" method="get" role="search">
                 <label for="query" class="visually-hidden">Buscar alojamientos</label>
                 <div class="search-bar">
@@ -24,14 +26,14 @@
                 </div>
             </form>
             <p th:if="${canSearchProperties}" class="search-hint">Prueba con «Madrid», «terraza» o «Calle Mayor».</p>
-            <p th:unless="${canSearchProperties}" class="alert alert-danger" role="alert">
+            <p th:if="${!canSearchProperties}" class="alert alert-danger" role="alert">
                 Tu tipo de cuenta no tiene acceso a la búsqueda de propiedades.
             </p>
         </div>
     </section>
 
     <!-- Catálogo -->
-    <section th:if="${canSearchProperties}" class="section container" aria-labelledby="catalog-title">
+    <section th:if="${canViewProperties}" class="section container" aria-labelledby="catalog-title">
         <div class="section-head">
             <div>
                 <h2 id="catalog-title">Alojamientos disponibles</h2>
@@ -69,8 +71,6 @@
             <span class="hint">Revisa la ortografía o prueba con términos más generales.</span>
             <div class="empty-actions">
                 <a class="btn btn-primary" th:href="@{/}">Ver todos</a>
-                <a th:if="${canCreateProperties}" class="btn btn-secondary"
-                   th:href="@{/properties/new}">Publicar propiedad</a>
             </div>
         </div>
 
@@ -81,8 +81,7 @@
             </span>
             <p role="status">Todavía no hay alojamientos publicados.</p>
             <div class="empty-actions">
-                <a th:if="${canCreateProperties}" class="btn btn-primary"
-                   th:href="@{/properties/new}">Publica la primera</a>
+                <a class="btn btn-primary" th:href="@{/}">Volver a explorar</a>
             </div>
         </div>
 
@@ -124,13 +123,6 @@
 
     </section>
 
-    <aside th:if="${canCreateProperties}" class="cta-band container" aria-labelledby="cta-title">
-        <div>
-            <h2 id="cta-title">¿Tienes una vivienda?</h2>
-            <p>Publícala en minutos y empieza a recibir huéspedes.</p>
-        </div>
-        <a class="btn btn-gold btn-lg" th:href="@{/properties/new}">Publicar una propiedad</a>
-    </aside>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

@@ -1,6 +1,9 @@
 package es.uclm.rental_platform;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
@@ -85,6 +88,36 @@ class PropertyRegistrationTests {
     }
 
     @Test
+    void ownerPropertiesPageShowsOnlyPropertiesCreatedByThatOwner() throws Exception {
+        MockHttpSession firstOwner = ownerSession("owner-one");
+        MockHttpSession secondOwner = ownerSession("owner-two");
+        createProperty(firstOwner, "Casa de propietario uno");
+        createProperty(secondOwner, "Casa de propietario dos");
+
+        mockMvc.perform(get("/properties/mine").session(firstOwner))
+                .andExpect(status().isOk())
+                .andExpect(view().name("owner-properties"))
+                .andExpect(content().string(containsString("Casa de propietario uno")))
+                .andExpect(content().string(not(containsString("Casa de propietario dos"))))
+                .andExpect(content().string(not(containsString("Explorar alojamientos"))));
+    }
+
+    @Test
+    void ownerPropertiesPageRejectsUsersWithoutOwnerRole() throws Exception {
+        mockMvc.perform(get("/properties/mine"))
+                .andExpect(status().isUnauthorized());
+
+        accountService.createAccount(AccountType.INQUILINO, "tenant", "test-password",
+                "Nombre", "Apellidos", "Dirección");
+        Inquilino inquilino = (Inquilino) accountService.login("tenant", "test-password");
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", inquilino);
+
+        mockMvc.perform(get("/properties/mine").session(session))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void shouldRejectPropertyWhenDataIsInvalid() throws Exception {
         // Arrange
         long propertyCountBeforeRequest = propertyRepository.count();
@@ -146,11 +179,33 @@ void shouldRejectIncompletePropertyWhenTitleIsBlank() throws Exception {
     }
 
     private MockHttpSession ownerSession() {
-        accountService.createAccount(AccountType.PROPIETARIO, "owner", "test-password",
+        return ownerSession("owner");
+    }
+
+    private MockHttpSession ownerSession(String login) {
+        accountService.createAccount(AccountType.PROPIETARIO, login, "test-password",
                 "Nombre", "Apellidos", "Dirección");
-        Propietario propietario = (Propietario) accountService.login("owner", "test-password");
+        Propietario propietario = (Propietario) accountService.login(login, "test-password");
         MockHttpSession session = new MockHttpSession();
         session.setAttribute("authenticatedUser", propietario);
         return session;
+    }
+
+    private void createProperty(MockHttpSession session, String title) throws Exception {
+        mockMvc.perform(post("/properties")
+                .session(session)
+                .param("title", title)
+                .param("description", "Alojamiento cómodo")
+                .param("streetType", "Calle")
+                .param("streetName", "Mayor")
+                .param("number", "1")
+                .param("postalCode", "45001")
+                .param("city", "Toledo")
+                .param("province", "Toledo")
+                .param("pricePerNight", "85.50")
+                .param("amenities", "Wi-Fi")
+                .param("type", "HOME")
+                .param("instantBooking", "true"))
+                .andExpect(status().is3xxRedirection());
     }
 }

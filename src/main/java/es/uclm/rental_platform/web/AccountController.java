@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.AccountService;
 import es.uclm.rental_platform.service.AccountType;
@@ -49,6 +50,9 @@ public class AccountController {
             HttpSession session = request.getSession(true);
             request.changeSessionId();
             session.setAttribute(AUTHENTICATED_USER, usuario);
+            if (usuario instanceof Propietario) {
+                return "redirect:/properties/mine";
+            }
             return "redirect:/";
         } catch (IllegalArgumentException exception) {
             bindingResult.reject("invalid.credentials", exception.getMessage());
