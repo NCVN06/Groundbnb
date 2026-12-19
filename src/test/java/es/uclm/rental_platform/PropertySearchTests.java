@@ -1,10 +1,12 @@
 package es.uclm.rental_platform;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
@@ -14,11 +16,17 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
+import es.uclm.rental_platform.domain.Inquilino;
 import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.PropertyType;
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import es.uclm.rental_platform.service.AccountService;
+import es.uclm.rental_platform.service.AccountType;
+import es.uclm.rental_platform.service.PropertySearchService;
 
 /**
  * Pruebas de integración para la consulta del catálogo de propiedades.
@@ -32,6 +40,12 @@ class PropertySearchTests {
 
     @Autowired
     private PropertyRepository propertyRepository;
+
+    @Autowired
+    private PropertySearchService propertySearchService;
+
+    @Autowired
+    private AccountService accountService;
 
     @BeforeEach
     void clearProperties() {
@@ -86,8 +100,41 @@ class PropertySearchTests {
                         "No se ha encontrado ninguna propiedad que coincida con la búsqueda.")));
     }
 
+    @Test
+    void ownerCannotSearchProperties() {
+        assertThatThrownBy(() -> new Propietario().buscarPropiedades("casa"))
+                .isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void loggedInInquilinoCanSearchFromHomePage() throws Exception {
+        propertyRepository.save(property("Casa del lago", "Vistas al agua", "Calle Norte 1", "Cuenca"));
+        Inquilino inquilino = new Inquilino();
+        inquilino.setPropertySearchService(propertySearchService);
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", inquilino);
+
+        mockMvc.perform(get("/").session(session).param("query", "Cuenca"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Casa del lago")))
+                .andExpect(content().string(not(containsString("href=\"/properties/new\""))));
+    }
+
+    @Test
+    void loggedInPropietarioCannotAccessExplore() throws Exception {
+        String login = "owner-" + java.util.UUID.randomUUID();
+        Propietario propietario = (Propietario) accountService.createAccount(AccountType.PROPIETARIO, login,
+                "test-password", "Nombre", "Apellidos", "Dirección");
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", propietario);
+
+        mockMvc.perform(get("/").session(session).param("query", "Cuenca"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/properties/mine"));
+    }
+
     private Property property(String title, String description, String address, String city) {
-        return new Property(title, description, address, city, new BigDecimal("95.00"), "Wi-Fi",
+        return new Property(title, description, address + ", " + city, new BigDecimal("95.00"), "Wi-Fi",
                 PropertyType.HOME, false);
     }
 }

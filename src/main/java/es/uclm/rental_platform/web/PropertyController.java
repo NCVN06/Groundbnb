@@ -1,5 +1,8 @@
 package es.uclm.rental_platform.web;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -7,28 +10,36 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttribute;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import es.uclm.rental_platform.domain.Propietario;
+import es.uclm.rental_platform.domain.Property;
+import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.CreatePropertyCommand;
-import es.uclm.rental_platform.service.PropertyService;
+import es.uclm.rental_platform.service.PropertyListingService;
 import jakarta.validation.Valid;
 
 /**
- * Gestiona las solicitudes web para mostrar y enviar registros de propiedades.
+ * Gestiona el listado de propiedades del propietario y el registro de propiedades.
  */
 @Controller
 public class PropertyController {
 
-    /** Servicio encargado de crear y persistir propiedades. */
-    private final PropertyService propertyService;
+    private final PropertyListingService propertyListingService;
 
-    /**
-     * Crea el controlador con el servicio de propiedades indicado.
-     *
-     * @param propertyService servicio utilizado para registrar propiedades
-     */
-    public PropertyController(PropertyService propertyService) {
-        this.propertyService = propertyService;
+    public PropertyController(PropertyListingService propertyListingService) {
+        this.propertyListingService = propertyListingService;
+    }
+
+    @GetMapping("/properties/mine")
+    public String ownerProperties(Model model,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
+        Propietario propietario = requireOwner(authenticatedUser);
+        List<Property> properties = propertyListingService.listPropertiesOwnedBy(propietario);
+        model.addAttribute("properties", properties);
+        return "owner-properties";
     }
 
     /**
@@ -39,7 +50,9 @@ public class PropertyController {
      * @return nombre lógico de la vista de registro de propiedades
      */
     @GetMapping("/properties/new")
-    public String newProperty(@RequestParam(defaultValue = "false") boolean created, Model model) {
+    public String newProperty(@RequestParam(defaultValue = "false") boolean created, Model model,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
+        requireOwner(authenticatedUser);
         model.addAttribute("propertyForm", new PropertyForm());
         model.addAttribute("created", created);
         return "property-form";
@@ -60,7 +73,9 @@ public class PropertyController {
      */
     @PostMapping("/properties")
     public String createProperty(@Valid @ModelAttribute("propertyForm") PropertyForm propertyForm,
-            BindingResult bindingResult, RedirectAttributes redirectAttributes) {
+            BindingResult bindingResult, RedirectAttributes redirectAttributes,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
+        Propietario propietario = requireOwner(authenticatedUser);
         if (bindingResult.hasErrors()) {
             return "property-form";
         }
@@ -69,15 +84,24 @@ public class PropertyController {
                 .title(propertyForm.getTitle())
                 .description(propertyForm.getDescription())
                 .address(propertyForm.getAddress())
-                .city(propertyForm.getCity())
                 .pricePerNight(propertyForm.getPricePerNight())
                 .amenities(propertyForm.getAmenities())
                 .type(propertyForm.getType())
                 .instantBooking(propertyForm.getInstantBooking())
                 .build();
-        propertyService.createProperty(command);
+        propietario.crearPropiedad(command);
 
         redirectAttributes.addAttribute("created", true);
         return "redirect:/properties/new";
+    }
+
+    private Propietario requireOwner(Usuario usuario) {
+        if (usuario == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        if (!(usuario instanceof Propietario propietario)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        return propietario;
     }
 }

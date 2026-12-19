@@ -225,10 +225,9 @@ public class PropertyForm {
     }
 
     /**
-     * Devuelve los componentes de la dirección en el formato que se almacena
-     * actualmente en la propiedad.
+     * Devuelve la dirección postal completa, incluida la ciudad.
      *
-     * @return dirección postal sin la ciudad, almacenada por separado
+     * @return dirección postal completa
      */
     public String getAddress() {
         StringJoiner address = new StringJoiner(", ");
@@ -238,6 +237,7 @@ public class PropertyForm {
         addOptionalAddressPart(address, "piso", floor);
         addOptionalAddressPart(address, "puerta", door);
         address.add("C.P. " + postalCode.trim());
+        address.add(city.trim());
         address.add(province.trim());
         return address.toString();
     }

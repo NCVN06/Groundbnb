@@ -14,9 +14,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import es.uclm.rental_platform.repository.UsuarioRepository;
+import es.uclm.rental_platform.service.AccountService;
+import es.uclm.rental_platform.service.AccountType;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -28,9 +33,16 @@ class PropertyPricePerNightTest{
     @Autowired
     private PropertyRepository propertyRepository;
 
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private AccountService accountService;
+
     @BeforeEach
     void clearProperties() {
         propertyRepository.deleteAll();
+        usuarioRepository.deleteAll();
     }
 
     @Test
@@ -38,6 +50,7 @@ class PropertyPricePerNightTest{
 
         String precio = "50.00";
     mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", "Casa rural")
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
@@ -111,6 +124,15 @@ class PropertyPricePerNightTest{
         // Assert
         assertThat(propertyRepository.count()).isZero();
 
+    }
+
+    private MockHttpSession ownerSession() {
+        accountService.createAccount(AccountType.PROPIETARIO, "owner", "test-password",
+                "Nombre", "Apellidos", "Dirección");
+        Propietario propietario = (Propietario) accountService.login("owner", "test-password");
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("authenticatedUser", propietario);
+        return session;
     }
 
 }

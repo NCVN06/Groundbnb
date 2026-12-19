@@ -15,6 +15,8 @@ import es.uclm.rental_platform.domain.Property;
  */
 public interface PropertyRepository extends JpaRepository<Property, Long> {
 
+    List<Property> findByOwner_Id(Long ownerId);
+
     /**
      * Busca propiedades cuyo título, descripción, dirección o ciudad contenga el
      * texto indicado, sin distinguir entre mayúsculas y minúsculas.
@@ -27,7 +29,6 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             where lower(property.title) like lower(concat('%', :query, '%'))
                 or lower(property.description) like lower(concat('%', :query, '%'))
                 or lower(property.address) like lower(concat('%', :query, '%'))
-                or lower(property.city) like lower(concat('%', :query, '%'))
             """)
     List<Property> searchByText(@Param("query") String query);
 }

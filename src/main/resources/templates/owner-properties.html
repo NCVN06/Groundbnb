@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis propiedades')}">
+    <title>Mis propiedades · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('my-properties')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+
+<main id="main" class="section container">
+    <div class="section-head">
+        <div>
+            <h1>Mis propiedades</h1>
+            <p>Consulta los inmuebles que has publicado.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/properties/new}">Publicar propiedad</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(properties)}" class="empty-state">
+        <p role="status">Todavía no has publicado ninguna propiedad.</p>
+        <a class="btn btn-primary" th:href="@{/properties/new}">Publicar la primera</a>
+    </div>
+
+    <ul class="property-grid" th:unless="${#lists.isEmpty(properties)}">
+        <li th:each="property : ${properties}">
+            <article class="property-card">
+                <div class="property-media" th:classappend="${property.type?.name() == 'ROOM'} ? 'is-room'">
+                    <div class="property-badges">
+                        <span class="badge"
+                              th:text="${property.type?.name() == 'ROOM'} ? 'Habitación' : 'Vivienda completa'">
+                            Vivienda completa
+                        </span>
+                        <span class="badge badge-gold" th:if="${property.instantBooking}">
+                            Reserva inmediata
+                        </span>
+                    </div>
+                </div>
+                <div class="property-body">
+                    <h2 th:text="${property.title}">Título</h2>
+                    <p class="property-location" th:text="${property.address}">Dirección</p>
+                    <p class="property-description" th:text="${property.description}">Descripción</p>
+                    <p class="property-price">
+                        <strong th:text="${#numbers.formatDecimal(property.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' €'">
+                            95,00 €
+                        </strong>
+                        <span>/ noche</span>
+                    </p>
+                </div>
+            </article>
+        </li>
+    </ul>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
