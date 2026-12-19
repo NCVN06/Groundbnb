@@ -1,0 +1,89 @@
+package es.uclm.rental_platform;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.MockMvc;
+
+import es.uclm.rental_platform.domain.Usuario;
+import es.uclm.rental_platform.repository.UsuarioRepository;
+import es.uclm.rental_platform.service.AccountService;
+import es.uclm.rental_platform.service.AccountType;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class AccountControllerTests {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private AccountService accountService;
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @BeforeEach
+    void clearAccounts() {
+        usuarioRepository.deleteAll();
+    }
+
+    @Test
+    void showsLoginAndRegistrationForms() throws Exception {
+        mockMvc.perform(get("/login"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("login"));
+        mockMvc.perform(get("/register"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("register"));
+    }
+
+    @Test
+    void registersAccountAndRedirectsToLogin() throws Exception {
+        mockMvc.perform(post("/register")
+                .param("accountType", "INQUILINO")
+                .param("login", "new-user")
+                .param("password", "test-password")
+                .param("nombre", "Nombre")
+                .param("apellidos", "Apellidos")
+                .param("direccion", "Dirección"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login?registered=true"));
+
+        assertThat(usuarioRepository.findByLogin("new-user")).isPresent();
+    }
+
+    @Test
+    void loginStoresAuthenticatedUserInSession() throws Exception {
+        accountService.createAccount(AccountType.USUARIO, "existing-user", "test-password",
+                "Nombre", "Apellidos", "Dirección");
+
+        var result = mockMvc.perform(post("/login")
+                .param("login", "existing-user")
+                .param("password", "test-password"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/"))
+                .andReturn();
+
+        assertThat(result.getRequest().getSession(false).getAttribute("authenticatedUser"))
+                .isInstanceOf(Usuario.class);
+    }
+
+    @Test
+    void invalidLoginReturnsLoginForm() throws Exception {
+        mockMvc.perform(post("/login")
+                .param("login", "missing")
+                .param("password", "wrong"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("login"));
+    }
+}

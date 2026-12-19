@@ -1,7 +1,5 @@
 package es.uclm.rental_platform.service;
 
-import java.util.List;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,18 +10,15 @@ import es.uclm.rental_platform.repository.PropertyRepository;
  * Proporciona operaciones de negocio para registrar propiedades de alquiler.
  */
 @Service
-public class PropertyService {
-
-    /** Repositorio utilizado para persistir las entidades de propiedad. */
-    private final PropertyRepository propertyRepository;
+public class PropertyCreationService extends AbstractPropertyService {
 
     /**
      * Crea el servicio con su dependencia de persistencia.
      *
      * @param propertyRepository repositorio utilizado para almacenar propiedades
      */
-    public PropertyService(PropertyRepository propertyRepository) {
-        this.propertyRepository = propertyRepository;
+    public PropertyCreationService(PropertyRepository propertyRepository) {
+        super(propertyRepository);
     }
 
     /**
@@ -42,21 +37,4 @@ public class PropertyService {
         return propertyRepository.save(property);
     }
 
-    /**
-     * Busca propiedades por texto en sus datos descriptivos y de ubicación.
-     *
-     * @param query texto libre que se buscará en título, descripción, dirección y
-     *        ciudad; si está vacío o contiene solo espacios, devuelve todas las
-     *        propiedades
-     * @return propiedades que coinciden con la consulta, o todas si está vacía
-     */
-    @Transactional(readOnly = true)
-    public List<Property> searchProperties(String query) {
-        if (query == null || query.isBlank()) {
-            return propertyRepository.findAll();
-        }
-
-        String searchTerm = query.trim();
-        return propertyRepository.searchByText(searchTerm);
-    }
 }

@@ -32,6 +32,11 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 Publicar<span class="btn-text-optional">&nbsp;propiedad</span>
             </a>
+            <a class="nav-link" th:if="${session.authenticatedUser == null}" th:href="@{/login}">Iniciar sesión</a>
+            <a class="nav-link" th:if="${session.authenticatedUser == null}" th:href="@{/register}">Registrarse</a>
+            <form th:if="${session.authenticatedUser != null}" th:action="@{/logout}" method="post">
+                <button class="btn btn-secondary" type="submit">Cerrar sesión</button>
+            </form>
         </nav>
     </div>
 </header>

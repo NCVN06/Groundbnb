@@ -475,6 +475,7 @@ img, svg { display: block; max-width: 100%; }
 .breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .75rem; padding: 0; font-size: .92rem; color: var(--gb-muted); }
 .breadcrumbs li + li::before { content: "›"; margin-right: .35rem; }
 .page-head p { color: var(--gb-muted); max-width: 640px; }
+.account-form { max-width: 720px; margin: 0 auto 3rem; }
 
 .form-layout { display: grid; gap: 1.5rem; align-items: start; }
 @media (min-width: 980px) { .form-layout { grid-template-columns: 240px 1fr; } }
@@ -567,6 +568,7 @@ img, svg { display: block; max-width: 100%; }
 .hint { color: var(--gb-muted); font-size: .85rem; }
 
 .field input[type="text"],
+.field input[type="password"],
 .field input[type="number"],
 .field select,
 .field textarea {

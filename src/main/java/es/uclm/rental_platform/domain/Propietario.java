@@ -5,7 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 import es.uclm.rental_platform.service.CreatePropertyCommand;
-import es.uclm.rental_platform.service.PropertyService;
+import es.uclm.rental_platform.service.PropertyCreationService;
+import es.uclm.rental_platform.service.PropertySearchService;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Transient;
@@ -20,19 +21,43 @@ public class Propietario extends Usuario {
     @Transient
     private final List<Long> propiedades = new ArrayList<>();
 
-    @Transient
-    private PropertyService propertyService;
-
     public Propietario() {
     }
 
     /**
      * Crea un propietario con acceso a la operación de registro de propiedades.
      *
-     * @param propertyService servicio que registra las propiedades
+     * @param propertyCreationService servicio que registra las propiedades
      */
-    public Propietario(PropertyService propertyService) {
-        this.propertyService = propertyService;
+    public Propietario(PropertyCreationService propertyCreationService) {
+        super(propertyCreationService);
+    }
+
+    public Propietario(PropertyCreationService propertyCreationService, String login, String pass,
+            String nombre, String apellidos, String direccion) {
+        super(propertyCreationService);
+        setLogin(login);
+        setPass(pass);
+        setNombre(nombre);
+        setApellidos(apellidos);
+        setDireccion(direccion);
+    }
+
+    public void setPropertyCreationService(PropertyCreationService propertyCreationService) {
+        this.propertyCreationService = propertyCreationService;
+    }
+
+    /**
+     * Crea un propietario con servicios separados para búsqueda y creación.
+     */
+    public Propietario(PropertySearchService propertySearchService,
+            PropertyCreationService propertyCreationService) {
+        super(propertySearchService, propertyCreationService);
+    }
+
+    @Override
+    public List<Property> buscarPropiedades(String query) {
+        throw new UnsupportedOperationException("Un propietario no puede buscar propiedades.");
     }
 
     /**
@@ -42,10 +67,10 @@ public class Propietario extends Usuario {
      * @return la propiedad guardada
      */
     public Property crearPropiedad(CreatePropertyCommand command) {
-        if (propertyService == null) {
+        if (propertyCreationService == null) {
             throw new IllegalStateException("El propietario no tiene configurado el servicio de propiedades.");
         }
-        Property propiedad = propertyService.createProperty(command);
+        Property propiedad = propertyCreationService.createProperty(command);
         propiedades.add(propiedad.getId());
         return propiedad;
     }

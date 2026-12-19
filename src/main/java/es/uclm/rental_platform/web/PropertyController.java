@@ -11,7 +11,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.service.CreatePropertyCommand;
-import es.uclm.rental_platform.service.PropertyService;
+import es.uclm.rental_platform.service.PropertyCreationService;
+import es.uclm.rental_platform.service.PropertySearchService;
 import jakarta.validation.Valid;
 
 /**
@@ -28,8 +29,9 @@ public class PropertyController {
      *
      * @param propertyService servicio utilizado para registrar propiedades
      */
-    public PropertyController(PropertyService propertyService) {
-        this.propietario = new Propietario(propertyService);
+    public PropertyController(PropertyCreationService propertyCreationService,
+            PropertySearchService propertySearchService) {
+        this.propietario = new Propietario(propertySearchService, propertyCreationService);
     }
 
     /**

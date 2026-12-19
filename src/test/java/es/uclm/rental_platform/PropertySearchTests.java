@@ -1,6 +1,7 @@
 package es.uclm.rental_platform;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -18,6 +19,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.PropertyType;
+import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
 
 /**
@@ -84,6 +86,12 @@ class PropertySearchTests {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString(
                         "No se ha encontrado ninguna propiedad que coincida con la búsqueda.")));
+    }
+
+    @Test
+    void ownerCannotSearchProperties() {
+        assertThatThrownBy(() -> new Propietario().buscarPropiedades("casa"))
+                .isInstanceOf(UnsupportedOperationException.class);
     }
 
     private Property property(String title, String description, String address, String city) {

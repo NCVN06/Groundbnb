@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.Usuario;
-import es.uclm.rental_platform.service.PropertyService;
+import es.uclm.rental_platform.service.PropertySearchService;
 
 /**
  * Gestiona las solicitudes de la página principal de la aplicación.
@@ -19,8 +19,8 @@ public class HomeController {
 
     private final Usuario usuario;
 
-    public HomeController(PropertyService propertyService) {
-        this.usuario = new Usuario(propertyService);
+    public HomeController(PropertySearchService propertySearchService) {
+        this.usuario = new Usuario(propertySearchService);
     }
 
     /**
