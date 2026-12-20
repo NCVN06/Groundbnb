@@ -98,24 +98,18 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 - Avances en el hito 3.
 - Resolución de issue de SonarQube: "Constructor has 8 parameters, which is greater than 7 authorized."
 
-> Contenido por determinar.
-
 ### Sprint 10
 17/12/2026 - 22/12/2026
 
 - Resolver deuda técnica y refactorización de código.
-- Terminar de implementar las issues restantes.
+- Arreglados los errores de los Quality Gate y Quality Profile. Más detalles en `docs/ai/decisions/decisions.md`.
+- Implementación de entidades de usuario.
+- Agregada la funcionalidad de lista de deseos. 
+- Agregada la funcionalidad de búsqueda con filtros avanzados.
 - Actualizar la documentación y el Plan de Calidad de las issues restantes, ejecutar las pruebas de regresión y analizar en SonarQube.
 - Revisar las PR, integrar los cambios aprobados, verificar que el proyecto compila y funciona desde limpio, cerrar las issues y el proyecto.
 
 > Contenido por determianr.
-
-
-## Funcionalidad candidata para el hito 1
-
-**Dar de alta propiedades**
-
-Seleccionamos esta funcionalidad para tener una primera interfaz usable y una funcionalidad básica.
 
 ## Documentación del proyecto
 
