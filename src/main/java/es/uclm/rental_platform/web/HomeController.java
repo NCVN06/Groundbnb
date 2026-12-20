@@ -47,7 +47,12 @@ public class HomeController {
         }
 
         boolean searchSubmitted = query != null;
-        String searchText = searchSubmitted ? query : "";
+        String searchText;
+        if (searchSubmitted) {
+            searchText = query;
+        } else {
+            searchText = "";
+        }
         boolean hasQuery = !searchText.isBlank();
         boolean canSearchProperties = authenticatedUser == null || authenticatedUser instanceof Inquilino;
 
@@ -63,10 +68,13 @@ public class HomeController {
         model.addAttribute("hasQuery", hasQuery);
         model.addAttribute("canSearchProperties", canSearchProperties);
         model.addAttribute("canViewProperties", canSearchProperties);
-        model.addAttribute("favoritePropertyIds",
-                authenticatedUser instanceof Inquilino inquilino && inquilino.getId() != null
-                ? wishlistService.listPropertyIds(inquilino.getId())
-                : Set.of());
+        Set<Long> favoritePropertyIds;
+        if (authenticatedUser instanceof Inquilino inquilino && inquilino.getId() != null) {
+            favoritePropertyIds = wishlistService.listPropertyIds(inquilino.getId());
+        } else {
+            favoritePropertyIds = Set.of();
+        }
+        model.addAttribute("favoritePropertyIds", favoritePropertyIds);
         return "home";
     }
 
