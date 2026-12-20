@@ -1,6 +1,7 @@
 package es.uclm.rental_platform.web;
 
 import java.util.List;
+import java.math.BigDecimal;
 import java.util.Set;
 
 import org.springframework.stereotype.Controller;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.SessionAttribute;
 import es.uclm.rental_platform.domain.Inquilino;
 import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.Propietario;
+import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.PropertySearchService;
 import es.uclm.rental_platform.service.WishlistService;
@@ -40,31 +42,43 @@ public class HomeController {
      */
     @GetMapping("/")
     public String home(@RequestParam(required = false) String query,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) PropertyType type,
+            @RequestParam(required = false) String amenities,
             @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser,
             Model model) {
         if (authenticatedUser instanceof Propietario) {
             return "redirect:/properties/mine";
         }
 
-        boolean searchSubmitted = query != null;
-        String searchText;
-        if (searchSubmitted) {
-            searchText = query;
-        } else {
-            searchText = "";
-        }
+        boolean searchSubmitted = query != null || minPrice != null || maxPrice != null || type != null
+                || (amenities != null && !amenities.isBlank());
+        boolean hasAdvancedFilters = minPrice != null || maxPrice != null || type != null
+                || (amenities != null && !amenities.isBlank());
+        boolean invalidPriceRange = (minPrice != null && minPrice.signum() < 0)
+                || (maxPrice != null && maxPrice.signum() < 0)
+                || (minPrice != null && maxPrice != null && maxPrice.compareTo(minPrice) < 0);
+        String searchText = query == null ? "" : query;
         boolean hasQuery = !searchText.isBlank();
         boolean canSearchProperties = authenticatedUser == null || authenticatedUser instanceof Inquilino;
 
         List<Property> properties;
-        if (!canSearchProperties || (searchSubmitted && !hasQuery)) {
+        if (!canSearchProperties || invalidPriceRange || (searchSubmitted && !hasQuery && !hasAdvancedFilters)) {
             properties = List.of();
         } else {
-            properties = searchProperties(authenticatedUser, searchText);
+            properties = searchProperties(authenticatedUser, searchText, minPrice, maxPrice, type, amenities);
         }
         model.addAttribute("properties", properties);
         model.addAttribute("query", searchText);
+        model.addAttribute("minPrice", minPrice);
+        model.addAttribute("maxPrice", maxPrice);
+        model.addAttribute("type", type);
+        model.addAttribute("amenities", amenities);
+        model.addAttribute("invalidPriceRange", invalidPriceRange);
+        model.addAttribute("propertyTypes", PropertyType.values());
         model.addAttribute("searchSubmitted", searchSubmitted);
+        model.addAttribute("hasAdvancedFilters", hasAdvancedFilters);
         model.addAttribute("hasQuery", hasQuery);
         model.addAttribute("canSearchProperties", canSearchProperties);
         model.addAttribute("canViewProperties", canSearchProperties);
@@ -78,12 +92,13 @@ public class HomeController {
         return "home";
     }
 
-    private List<Property> searchProperties(Usuario usuario, String query) {
+    private List<Property> searchProperties(Usuario usuario, String query, BigDecimal minPrice, BigDecimal maxPrice,
+            PropertyType type, String amenities) {
         if (usuario == null) {
-            return propertySearchService.searchProperties(query);
+            return propertySearchService.searchProperties(query, minPrice, maxPrice, type, amenities);
         }
         if (usuario instanceof Inquilino inquilino) {
-            return inquilino.buscarPropiedades(query);
+            return propertySearchService.searchProperties(query, minPrice, maxPrice, type, amenities);
         }
         return List.of();
     }

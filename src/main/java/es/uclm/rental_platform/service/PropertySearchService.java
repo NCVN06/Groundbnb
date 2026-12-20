@@ -1,11 +1,13 @@
 package es.uclm.rental_platform.service;
 
 import java.util.List;
+import java.math.BigDecimal;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.uclm.rental_platform.domain.Property;
+import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.repository.PropertyRepository;
 
 /**
@@ -32,5 +34,21 @@ public class PropertySearchService extends AbstractPropertyService {
 
         String searchTerm = query.trim();
         return propertyRepository.searchByText(searchTerm);
+    }
+
+    /** Busca propiedades aplicando solo los filtros que se hayan especificado. */
+    @Transactional(readOnly = true)
+    public List<Property> searchProperties(String query, BigDecimal minPrice, BigDecimal maxPrice,
+            PropertyType type, String amenities) {
+        String normalizedQuery = normalize(query);
+        String normalizedAmenities = normalize(amenities);
+        if (minPrice == null && maxPrice == null && type == null && normalizedAmenities == null) {
+            return searchProperties(normalizedQuery);
+        }
+        return propertyRepository.searchWithFilters(normalizedQuery, minPrice, maxPrice, type, normalizedAmenities);
+    }
+
+    private String normalize(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 }
