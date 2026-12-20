@@ -66,6 +66,9 @@ class PropertySearchTests {
 
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("action=\"/\"")))
+                .andExpect(content().string(containsString("data-search-form")))
+                .andExpect(content().string(containsString("id=\"results\"")))
                 .andExpect(content().string(containsString("Casa del lago")))
                 .andExpect(content().string(containsString("Piso céntrico")));
     }
@@ -104,7 +107,56 @@ class PropertySearchTests {
         mockMvc.perform(get("/").param("query", "inexistente"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString(
-                        "No se ha encontrado ninguna propiedad que coincida con la búsqueda.")));
+                        "No se han encontrado alojamientos que coincidan con los criterios seleccionados.")));
+    }
+
+    @Test
+    void advancedFiltersCanBeCombined() throws Exception {
+        propertyRepository.save(new Property("Casa del lago", "Vistas al agua", "Calle Norte 1, Cuenca",
+                new BigDecimal("95.00"), "Wi-Fi, terraza", PropertyType.HOME, false));
+        propertyRepository.save(new Property("Habitación céntrica", "Cerca del centro", "Calle Sur 2, Cuenca",
+                new BigDecimal("45.00"), "Wi-Fi", PropertyType.ROOM, false));
+        propertyRepository.save(new Property("Casa de Toledo", "Terraza amplia", "Calle Mayor 3, Toledo",
+                new BigDecimal("120.00"), "Wi-Fi, terraza", PropertyType.HOME, false));
+
+        mockMvc.perform(get("/").param("query", "Cuenca").param("minPrice", "80")
+                .param("maxPrice", "100").param("type", "HOME").param("amenities", "terraza"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Casa del lago")))
+                .andExpect(content().string(not(containsString("Habitación céntrica"))))
+                .andExpect(content().string(not(containsString("Casa de Toledo"))));
+    }
+
+    @Test
+    void advancedFiltersWithoutTextQueryAreApplied() throws Exception {
+        propertyRepository.save(new Property("Casa del lago", "Vistas al agua", "Calle Norte 1, Cuenca",
+                new BigDecimal("95.00"), "Wi-Fi", PropertyType.HOME, false));
+        propertyRepository.save(new Property("Habitación céntrica", "Cerca del centro", "Calle Sur 2, Cuenca",
+                new BigDecimal("45.00"), "Wi-Fi", PropertyType.ROOM, false));
+
+        mockMvc.perform(get("/").param("minPrice", "80"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Casa del lago")))
+                .andExpect(content().string(not(containsString("No has introducido una búsqueda."))))
+                .andExpect(content().string(containsString("Limpiar filtros")))
+                .andExpect(content().string(not(containsString("Habitación céntrica"))));
+    }
+
+    @Test
+    void maximumPriceBelowMinimumShowsValidationError() throws Exception {
+        propertyRepository.save(property("Casa del lago", "Vistas al agua", "Calle Norte 1", "Cuenca"));
+
+        mockMvc.perform(get("/").param("minPrice", "100").param("maxPrice", "50"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Los precios deben ser iguales o superiores a 0")))
+                .andExpect(content().string(not(containsString("Casa del lago"))));
+    }
+
+    @Test
+    void negativePriceShowsValidationError() throws Exception {
+        mockMvc.perform(get("/").param("minPrice", "-1"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Los precios deben ser iguales o superiores a 0")));
     }
 
     @Test
