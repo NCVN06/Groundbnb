@@ -277,6 +277,14 @@ img, svg { display: block; max-width: 100%; }
 .search-bar input:focus { outline: none; box-shadow: none; }
 .search-bar input::placeholder { color: #8A8F90; }
 .search-hint { margin-top: .75rem; font-size: .9rem; color: rgba(255, 255, 255, .9); }
+.advanced-filters { margin-top: 1rem; padding: 1rem; color: var(--gb-ink); background: var(--gb-surface); border-radius: var(--radius); box-shadow: var(--shadow-lg); text-align: left; }
+.advanced-filters summary { cursor: pointer; font-weight: 700; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .85rem; margin-top: 1rem; }
+.filter-grid .field { display: grid; gap: .35rem; }
+.filter-grid input, .filter-grid select { width: 100%; }
+.advanced-filters .filter-error { margin: 1rem 0; color: var(--gb-danger, #9f2424); }
+.filter-clear { display: inline-flex; align-items: center; gap: .35rem; margin-top: .75rem; }
+.filter-clear svg { width: 1rem; height: 1rem; }
 
 @media (max-width: 560px) {
     .search-bar { border-radius: var(--radius); flex-wrap: wrap; }
