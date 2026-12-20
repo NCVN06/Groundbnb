@@ -16,8 +16,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.domain.Property;
+import es.uclm.rental_platform.domain.PropertyDetails;
 import es.uclm.rental_platform.domain.Usuario;
-import es.uclm.rental_platform.service.CreatePropertyCommand;
 import es.uclm.rental_platform.service.PropertyListingService;
 import jakarta.validation.Valid;
 
@@ -80,7 +80,7 @@ public class PropertyController {
             return "property-form";
         }
 
-        CreatePropertyCommand command = CreatePropertyCommand.builder()
+        PropertyDetails details = PropertyDetails.builder()
                 .title(propertyForm.getTitle())
                 .description(propertyForm.getDescription())
                 .address(propertyForm.getAddress())
@@ -89,7 +89,7 @@ public class PropertyController {
                 .type(propertyForm.getType())
                 .instantBooking(propertyForm.getInstantBooking())
                 .build();
-        propietario.crearPropiedad(command);
+        propietario.crearPropiedad(details);
 
         redirectAttributes.addAttribute("created", true);
         return "redirect:/properties/new";

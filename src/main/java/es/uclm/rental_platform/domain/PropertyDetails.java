@@ -1,12 +1,10 @@
-package es.uclm.rental_platform.service;
+package es.uclm.rental_platform.domain;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
-import es.uclm.rental_platform.domain.PropertyType;
-
 /**
- * Datos de entrada para registrar una propiedad desde la capa de servicio.
+ * Datos inmutables de una propiedad, agrupados para su creación.
  *
  * @param title título visible de la propiedad
  * @param description descripción de la propiedad
@@ -16,7 +14,7 @@ import es.uclm.rental_platform.domain.PropertyType;
  * @param type tipo de propiedad
  * @param instantBooking indica si se permite la reserva inmediata
  */
-public final class CreatePropertyCommand {
+public final class PropertyDetails {
     private final String title;
     private final String description;
     private final String address;
@@ -25,7 +23,7 @@ public final class CreatePropertyCommand {
     private final PropertyType type;
     private final boolean instantBooking;
 
-    private CreatePropertyCommand(Builder builder) {
+    private PropertyDetails(Builder builder) {
         this.title = builder.title;
         this.description = builder.description;
         this.address = builder.address;
@@ -116,8 +114,8 @@ public final class CreatePropertyCommand {
             return this;
         }
 
-        public CreatePropertyCommand build() {
-            return new CreatePropertyCommand(this);
+        public PropertyDetails build() {
+            return new PropertyDetails(this);
         }
     }
 }
