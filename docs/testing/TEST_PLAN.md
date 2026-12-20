@@ -27,10 +27,10 @@
 
 **Equipo / empresa:**  Groundbnb \
 **Repositorio:** github.com/NCVN06/Groundbnb \
-**Versión del documento:** 0.7  \
+**Versión del documento:** 0.8  \
 **Responsable de mantener el plan:** Pedro Jesús \
 **Sprint / iteración actual:** 10  \
-**Última actualización:** 19/12/2026
+**Última actualización:** 20/12/2026
 
 
 ---
@@ -95,6 +95,7 @@ Funcionalidades modificadas o susceptibles de regresión.
 | FP-02 | Buscar propiedades | 11 | Comprobar la recuperación de información con mediante la funcionalidad de búsqueda | Cubierto  |
 | FP-03 | Inicializar programa con datos cargados | 35 | Comprobar que la web muestre las propiedades | Cubierto  |
 | FP-04 | Gestionar la lista de deseos | 21 | Proteger el guardado y retirada de favoritos, su autorización y la integridad de sus relaciones | Cubierto |
+| FP-05 | Aplicar filtros avanzados a la búsqueda de propiedades | 19 | Proteger la combinación de criterios, la validación del rango de precios y los resultados sin consulta textual | Cubierto |
 
 
 
@@ -135,6 +136,10 @@ Funcionalidades modificadas o susceptibles de regresión.
 | CP-14 | FP-04 | No puede repetirse una combinación usuario-propiedad | Inválido | Se intenta persistir dos veces la misma combinación | La base de datos rechaza el duplicado y conserva una sola relación | Alta |
 | CP-15 | FP-04 | El login devuelve al usuario al inmueble seleccionado | Regresión | Un visitante inicia sesión desde el modal | Regresa a la tarjeta original sin guardar automáticamente | Alta |
 | CP-16 | FP-04 | Cada inquilino consulta exclusivamente sus favoritos | Válido | Dos inquilinos guardan propiedades distintas | Cada lista contiene únicamente las propiedades de su dueño | Alta |
+| CP-17 | FP-05 | Se pueden combinar texto, rango de precio, tipo y comodidades | Válido | Se envían varios filtros que identifican una propiedad | Solo se muestran propiedades que cumplen todos los criterios | Alta |
+| CP-18 | FP-05 | Los filtros avanzados se pueden aplicar sin texto y se ofrece limpiarlos | Válido | Se aplica un filtro de precio sin indicar ciudad o nombre | Se muestran las coincidencias, no aparece el aviso de búsqueda vacía y se muestra el enlace para limpiar filtros | Alta |
+| CP-19 | FP-05 | El precio máximo no puede ser menor que el mínimo | Inválido | Se envía un mínimo de 100 y un máximo de 50 | Se muestra un error de validación y no se listan propiedades | Alta |
+| CP-20 | FP-05 | El precio mínimo no puede ser negativo | Inválido | Se envía un precio mínimo de -1 | Se muestra un error de validación | Alta |
 
 
 
@@ -210,6 +215,10 @@ Funcionalidades modificadas o susceptibles de regresión.
 | CP-14 | `WishlistServiceTests.duplicateUserPropertyCombinationCannotBePersisted` | Integración | Comprueba la restricción única real de la base de datos | Implementada |
 | CP-15 | `AccountControllerTests.loginReturnsTenantToSelectedProperty`, `registrationPreservesSelectedPropertyForLogin` | Web | Conserva la propiedad de retorno durante autenticación y registro | Implementada |
 | CP-16 | `WishlistServiceTests.wishlistsAreIsolatedBetweenTenants`, `WishlistControllerTests.wishlistPageShowsOnlyAuthenticatedTenantFavorites` | Integración / Web | Aísla las listas de deseos por inquilino | Implementada |
+| CP-17 | `PropertySearchTests.advancedFiltersCanBeCombined` | Integración / Web | Combina consulta textual, precio mínimo y máximo, tipo y comodidad | Implementada |
+| CP-18 | `PropertySearchTests.advancedFiltersWithoutTextQueryAreApplied` | Integración / Web | Aplica filtros sin consulta textual, omite el aviso de búsqueda vacía y muestra el enlace para limpiar | Implementada |
+| CP-19 | `PropertySearchTests.maximumPriceBelowMinimumShowsValidationError` | Integración / Web | Rechaza un rango de precio imposible y no muestra propiedades | Implementada |
+| CP-20 | `PropertySearchTests.negativePriceShowsValidationError` | Integración / Web | Rechaza un precio mínimo negativo | Implementada |
 
 
 
@@ -473,7 +482,8 @@ Pruebas añadidas o modificadas como consecuencia del análisis de calidad:
 
 | Pendiente / mejora | Motivo | Prioridad | Responsable | Estado |
 |---|---|---|---|---|
-|  |  |  |  | Pendiente |
+| Verificar en navegador el desplazamiento condicional al catálogo | MockMvc comprueba el destino `#results` y la configuración del formulario, pero no ejecuta `home-search.js` ni verifica el comportamiento del navegador con filtros válidos o inválidos | Media |  | Pendiente |
+| Añadir una prueba para el precio máximo negativo | La prueba automatizada cubre el precio mínimo negativo, aunque el controlador también valida el máximo | Media |  | Pendiente |
 |  |  |  |  | Pendiente |
 
 
@@ -505,8 +515,8 @@ cambie la estrategia de pruebas del equipo.
 
 
 
-**Principales comportamientos protegidos:**  Creación y búsqueda de propiedades, carga inicial y gestión autorizada de listas de deseos \
-**Pruebas automatizadas relevantes:**  CP-01, CP-03 y CP-09 a CP-16 \
-**Carencias actuales:**  Sin carencias relevantes observadas \
-**Próxima prioridad de pruebas:**  Mantener la cobertura de regresión al incorporar la baja de propiedades \
+**Principales comportamientos protegidos:**  Creación y búsqueda normal y avanzada de propiedades, carga inicial y gestión autorizada de listas de deseos \
+**Pruebas automatizadas relevantes:**  CP-01, CP-03, CP-17 a CP-20 y CP-09 a CP-16 \
+**Carencias actuales:**  El desplazamiento condicional no tiene cobertura automatizada y el precio máximo negativo no tiene un caso específico \
+**Próxima prioridad de pruebas:**  Verificar el desplazamiento en navegador y añadir una prueba para el precio máximo negativo \
 **Estado general:**  En progreso
