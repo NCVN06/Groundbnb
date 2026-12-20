@@ -1,6 +1,6 @@
 package es.uclm.rental_platform.service;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,13 +18,15 @@ public class AccountService {
     private final UsuarioRepository usuarioRepository;
     private final PropertyCreationService propertyCreationService;
     private final PropertySearchService propertySearchService;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final PasswordEncoder passwordEncoder;
 
     public AccountService(UsuarioRepository usuarioRepository,
-            PropertyCreationService propertyCreationService, PropertySearchService propertySearchService) {
+            PropertyCreationService propertyCreationService, PropertySearchService propertySearchService,
+            PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
         this.propertyCreationService = propertyCreationService;
         this.propertySearchService = propertySearchService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Transactional

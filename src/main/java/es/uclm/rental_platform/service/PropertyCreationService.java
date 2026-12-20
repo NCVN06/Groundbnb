@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.uclm.rental_platform.domain.Property;
+import es.uclm.rental_platform.domain.PropertyDetails;
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
 
@@ -33,12 +34,11 @@ public class PropertyCreationService extends AbstractPropertyService {
      *         puede persistir la propiedad
      */
     @Transactional
-    public Property createProperty(CreatePropertyCommand command, Propietario owner) {
+    public Property createProperty(PropertyDetails details, Propietario owner) {
         if (owner == null || owner.getId() == null) {
             throw new IllegalArgumentException("La propiedad debe tener un propietario registrado.");
         }
-        Property property = new Property(command.title(), command.description(), command.address(),
-                command.pricePerNight(), command.amenities(), command.type(), command.instantBooking(), owner);
+        Property property = new Property(details, owner);
         return propertyRepository.save(property);
     }
 

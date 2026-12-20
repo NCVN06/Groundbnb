@@ -414,6 +414,84 @@ img, svg { display: block; max-width: 100%; }
 .property-price strong { font-size: 1.45rem; color: var(--gb-green-dark); letter-spacing: -.01em; }
 .property-price span { color: var(--gb-muted); font-size: .92rem; }
 
+/* ---------- Lista de deseos ---------- */
+.property-badges { right: 4.2rem; }
+.wishlist-button {
+    position: absolute;
+    z-index: 2;
+    top: .7rem;
+    right: .7rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(31, 42, 34, .18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .96);
+    color: var(--gb-ink);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+.wishlist-button:hover { color: var(--gb-danger); transform: scale(1.04); }
+.wishlist-button:focus-visible { outline: none; box-shadow: var(--ring); }
+.wishlist-button svg {
+    width: 23px;
+    height: 23px;
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+.wishlist-button.is-favorite { color: var(--gb-danger); }
+.wishlist-button.is-favorite svg { fill: currentColor; }
+
+.wishlist-dialog {
+    width: min(460px, calc(100% - 2rem));
+    padding: 2rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    color: var(--gb-ink);
+    background: var(--gb-surface);
+    box-shadow: 0 24px 70px rgba(20, 30, 25, .3);
+    text-align: center;
+}
+.wishlist-dialog::backdrop { background: rgba(20, 30, 25, .58); }
+.wishlist-dialog h2 { margin: .65rem 0 .4rem; }
+.wishlist-dialog p { margin: 0; color: var(--gb-muted); }
+.dialog-heart {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--gb-danger-soft);
+    color: var(--gb-danger);
+    font-size: 2rem;
+}
+.dialog-close {
+    position: absolute;
+    top: .65rem;
+    right: .75rem;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gb-muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+.dialog-close:hover { background: var(--gb-green-soft); color: var(--gb-ink); }
+.dialog-close:focus-visible { outline: none; box-shadow: var(--ring); }
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
 /* ---------- Estados vacíos y alertas ---------- */
 .empty-state {
     display: grid;

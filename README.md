@@ -103,6 +103,11 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 ### Sprint 10
 17/12/2026 - 22/12/2026
 
+- Resolver deuda técnica y refactorización de código.
+- Terminar de implementar las issues restantes.
+- Actualizar la documentación y el Plan de Calidad de las issues restantes, ejecutar las pruebas de regresión y analizar en SonarQube.
+- Revisar las PR, integrar los cambios aprobados, verificar que el proyecto compila y funciona desde limpio, cerrar las issues y el proyecto.
+
 > Contenido por determianr.
 
 

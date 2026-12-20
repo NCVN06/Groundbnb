@@ -56,8 +56,9 @@ class PropertyRegistrationTests {
         String address = "Calle Mayor, s/n, C.P. 45001, Ajofrín, Toledo";
 
         // Act
+        MockHttpSession session = ownerSession();
         mockMvc.perform(post("/properties")
-                .session(ownerSession())
+                .session(session)
                 .param("title", title)
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
@@ -85,6 +86,10 @@ class PropertyRegistrationTests {
                     assertThat(property.getType()).isEqualTo(PropertyType.HOME);
                     assertThat(property.isInstantBooking()).isTrue();
                 });
+        Propietario owner = (Propietario) session.getAttribute("authenticatedUser");
+        assertThat(propertyRepository.findByOwner_Id(owner.getId()))
+                .extracting(property -> property.getTitle())
+                .containsExactly(title);
     }
 
     @Test

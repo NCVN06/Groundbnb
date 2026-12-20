@@ -27,10 +27,10 @@
 
 **Equipo / empresa:**  Groundbnb \
 **Repositorio:** github.com/NCVN06/Groundbnb \
-**Versión del documento:** 0.6  \
+**Versión del documento:** 0.7  \
 **Responsable de mantener el plan:** Pedro Jesús \
-**Sprint / iteración actual:** 8  \
-**Última actualización:** 09/12/2026 
+**Sprint / iteración actual:** 10  \
+**Última actualización:** 19/12/2026
 
 
 ---
@@ -94,6 +94,7 @@ Funcionalidades modificadas o susceptibles de regresión.
 | FP-01 | Alta de prioridades propiedades  | 13 | Comprobar la funcionalidad básica de creación de propiedades | Cubierto |
 | FP-02 | Buscar propiedades | 11 | Comprobar la recuperación de información con mediante la funcionalidad de búsqueda | Cubierto  |
 | FP-03 | Inicializar programa con datos cargados | 35 | Comprobar que la web muestre las propiedades | Cubierto  |
+| FP-04 | Gestionar la lista de deseos | 21 | Proteger el guardado y retirada de favoritos, su autorización y la integridad de sus relaciones | Cubierto |
 
 
 
@@ -126,6 +127,14 @@ Funcionalidades modificadas o susceptibles de regresión.
  | Invalido | Introducimos un valor invalido en el campo de precio por noche | No se crea la propiedad | Alta |
 | CP-08 | FP-01 | Las propiedades pueden tener de manera opcional una dirección extendida 
  | Valido | Introducimos los datos en los campos opcionales de dirección | Se crea la propiedad | Media |
+| CP-09 | FP-04 | Guardar sin login abre las opciones de acceso y registro | Inválido | Un visitante pulsa el favorito de una propiedad | Se muestra el modal y no se persiste ningún favorito | Alta |
+| CP-10 | FP-04 | Un inquilino autenticado puede guardar una propiedad | Válido | El inquilino pulsa el botón de favorito | Se crea la relación y el icono queda marcado | Alta |
+| CP-11 | FP-04 | Pulsar de nuevo elimina el favorito | Válido | El inquilino pulsa el botón de una propiedad ya guardada | Se elimina solo la relación; la propiedad y la cuenta permanecen | Alta |
+| CP-12 | FP-04 | Solo los inquilinos autenticados pueden gestionar favoritos | Inválido | Un visitante o propietario solicita las rutas de lista de deseos | El servidor responde con 401 o 403 y no modifica datos | Alta |
+| CP-13 | FP-04 | No se muestran referencias a propiedades eliminadas | Regresión | Se elimina una propiedad guardada | Su relación desaparece y la lista no devuelve el inmueble | Alta |
+| CP-14 | FP-04 | No puede repetirse una combinación usuario-propiedad | Inválido | Se intenta persistir dos veces la misma combinación | La base de datos rechaza el duplicado y conserva una sola relación | Alta |
+| CP-15 | FP-04 | El login devuelve al usuario al inmueble seleccionado | Regresión | Un visitante inicia sesión desde el modal | Regresa a la tarjeta original sin guardar automáticamente | Alta |
+| CP-16 | FP-04 | Cada inquilino consulta exclusivamente sus favoritos | Válido | Dos inquilinos guardan propiedades distintas | Cada lista contiene únicamente las propiedades de su dueño | Alta |
 
 
 
@@ -193,6 +202,14 @@ Funcionalidades modificadas o susceptibles de regresión.
 | CP-06 | `PropertyPricePerNight.shouldAcceptPricePerNightWhenDataIsLimitValue` | Unitaria | Registra una propiedad con un valor límite | Implementada |
 | CP-07 | `PropertyPricePerNight.shouldRejectPricePerNightWhenDataIsInvalid` | Unitaria | Introduce un valor invalido en precio por noche |
 | CP-08 | `PropertyAddresTest.shouldReturnPropertyWhenExists` | Integración | Registra una propiedad con una dirección extendida | Implementada |
+| CP-09 | `WishlistControllerTests.anonymousCatalogShowsLoginRegistrationModal`, `anonymousUserCannotToggleOrOpenWishlist` | Web / integración | Muestra el modal y bloquea modificaciones anónimas en el servidor | Implementada |
+| CP-10 | `WishlistServiceTests.tenantCanAddPropertyToWishlist`, `WishlistControllerTests.tenantCanAddFavoriteAndIconChangesState` | Integración / Web | Persiste el favorito y representa el icono marcado | Implementada |
+| CP-11 | `WishlistServiceTests.togglingFavoriteAgainRemovesOnlyWishlistItem`, `WishlistControllerTests.tenantCanRemoveFavoriteFromCatalog` | Integración / Web | Elimina únicamente la relación de favorito | Implementada |
+| CP-12 | `WishlistServiceTests.ownerCannotUseWishlistService`, `WishlistControllerTests.ownerCannotToggleOrOpenWishlist` | Integración / Web | Aplica la autorización tanto en servicio como en controlador | Implementada |
+| CP-13 | `WishlistServiceTests.deletingPropertyRemovesItsWishlistItems` | Integración | Elimina las relaciones al dar de baja la propiedad | Implementada |
+| CP-14 | `WishlistServiceTests.duplicateUserPropertyCombinationCannotBePersisted` | Integración | Comprueba la restricción única real de la base de datos | Implementada |
+| CP-15 | `AccountControllerTests.loginReturnsTenantToSelectedProperty`, `registrationPreservesSelectedPropertyForLogin` | Web | Conserva la propiedad de retorno durante autenticación y registro | Implementada |
+| CP-16 | `WishlistServiceTests.wishlistsAreIsolatedBetweenTenants`, `WishlistControllerTests.wishlistPageShowsOnlyAuthenticatedTenantFavorites` | Integración / Web | Aísla las listas de deseos por inquilino | Implementada |
 
 
 
@@ -488,8 +505,8 @@ cambie la estrategia de pruebas del equipo.
 
 
 
-**Principales comportamientos protegidos:**  Creacion de propiedades y recuperación de información en la pagina web \
-**Pruebas automatizadas relevantes:**  CP-01 y CP-03 \
+**Principales comportamientos protegidos:**  Creación y búsqueda de propiedades, carga inicial y gestión autorizada de listas de deseos \
+**Pruebas automatizadas relevantes:**  CP-01, CP-03 y CP-09 a CP-16 \
 **Carencias actuales:**  Sin carencias relevantes observadas \
-**Próxima prioridad de pruebas:**  Baja \
+**Próxima prioridad de pruebas:**  Mantener la cobertura de regresión al incorporar la baja de propiedades \
 **Estado general:**  En progreso

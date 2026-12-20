@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import es.uclm.rental_platform.service.CreatePropertyCommand;
 import es.uclm.rental_platform.service.PropertyCreationService;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
@@ -57,11 +56,11 @@ public class Propietario extends Usuario {
      * @param command datos necesarios para crear la propiedad
      * @return la propiedad guardada
      */
-    public Property crearPropiedad(CreatePropertyCommand command) {
+    public Property crearPropiedad(PropertyDetails details) {
         if (propertyCreationService == null) {
             throw new IllegalStateException("El propietario no tiene configurado el servicio de propiedades.");
         }
-        Property propiedad = propertyCreationService.createProperty(command, this);
+        Property propiedad = propertyCreationService.createProperty(details, this);
         propiedades.add(propiedad.getId());
         return propiedad;
     }

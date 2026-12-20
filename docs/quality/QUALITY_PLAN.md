@@ -128,6 +128,11 @@ Criterios actuales:
 | Constructor de la entidad `Property.java` con 8 parámetros (`java:S107`) | Mantenibilidad | Eliminar el atributo city de la entidad Property, dejar city como parte de address | Pedro | **Hecho** |
 | Patron de `PropertyForm.java` con caracteres especiales | Integración | Quitar el carácter especial | Pedro | **Hecho** |
 | Casos límite sin anotación `@Test` en `PropertyPricePerNightTest.java` | Verificación / Pruebas | Añadir `@Test` a los métodos de prueba pendientes detectados en la revisión del Hito 3 | Pedro / Nicolás | Pendiente |
+| AccountService crea directamente el codificador BCrypt; SonarQube recomienda inyectar la dependencia `java:S3749` | Mantenibilidad | Configurar e inyectar un PasswordEncoder basado en BCrypt; mantener pruebas de creación y autenticación y verificar cobertura y SonarQube | Pablo | **Hecho** |
+| Constructor de `Property.java` supera el límite de 7 parámetros (`java:S107`): incluía los datos de la propiedad y el propietario | Mantenibilidad | Agrupar los datos de la propiedad en `PropertyDetails`, actualizar el constructor y comprobar la persistencia de los datos y la asociación del propietario | Pablo | **Hecho**|
+| Uso de ternario al asignar `searchText` en `HomeController` (`java:S1774`) | Mantenibilidad | Sustituirlo por `if/else` conservando el comportamiento y verificarlo con `PropertySearchTests` y SonarQube | Pablo | **Hecho** |
+| Expresiones ternarias en `HomeController` al asignar `searchText` y `favoritePropertyIds` (`java:S1774`) | Mantenibilidad | Sustituirlas por estructuras `if/else`, preservando el comportamiento, y verificar con `PropertySearchTests` y `WishlistControllerTests`; confirmar la resolución en SonarQube | Pablo | **Hecho**|
+| Uso de `UUID.randomUUID()` en `PropertySearchTests` (`java:S2119`) | Mantenibilidad | Sustituir el valor aleatorio por el login fijo `owner-home-redirect` y limpiar esa cuenta antes del test; verificar con `PropertySearchTests` y confirmar la resolución tras un nuevo análisis de SonarQube | Pablo | **Hecho** |
 
 
 > El equipo debe adaptar esta tabla a los problemas, limitaciones o dependencias reales de su proyecto. No es necesario conservar ejemplos que no apliquen.
@@ -234,3 +239,19 @@ Este documento debe actualizarse cuando:
 
 > En 3–5 líneas, indicar cuáles son ahora mismo los principales objetivos de calidad del equipo, qué problema o limitación considera más importante y cuál es la acción prioritaria antes de la entrega intermedia.
     Como objetivos principales de calidad, antes de la entrega intermedia, el proyecto debe ofrecer un registro de propiedades correcto y comprensible, validar los datos obligatorios, guardar la información de forma consistente y mantener la separación entre presentación, servicio y persistencia. También que los requisitos esten alineados con las evidencias de verificación.
+
+### 11 Evolución de cobertura y métricas de calidad — Después del Hito 3
+
+### 11 Evolución de cobertura y métricas de calidad — Después del Hito 3
+
+### 11 Evolución de cobertura y métricas de calidad — Después del Hito 3
+
+Se conservan las mediciones por herramienta y alcance; la cobertura SonarQube de código nuevo no se compara directamente con la cobertura global de JaCoCo.
+
+| Fecha | Rama | Herramienta y alcance | Cobertura | Líneas de referencia | Otras métricas | Evidencia |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — código nuevo, análisis 1 | 81,0 % | 408 nuevas | Duplicación: 2,8 %; Quality Gate: Passed; 12 incidencias nuevas | ![Cobertura tras la primera issue](../ai/assets/coverage_mejorada_primera_issue.png) |
+| 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — código nuevo, análisis 2 | 84,0 % | 512 nuevas | Duplicación: 3,0 %; 13 incidencias abiertas de mantenibilidad | ![Cobertura tras la segunda issue](../ai/assets/coverage_mejorada_segunda_issue.png) |
+| 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — análisis 3 | 84,0 % | 514 nuevas | Duplicación: 3,0 %; 12 incidencias abiertas de mantenibilidad | ![Cobertura tras la tercera issue](../ai/assets/coverage_mejorada_tercera_issue.png) |
+| 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — código nuevo, análisis 4 | 84,0 % | 514 nuevas |  Duplicación: 3,0 %, 11 incidencias abiertas de mantenibilidad | ![Cobertura tras la cuarta issue](../ai/assets/coverage_mejorada_cuarta_issue.png) |
+| 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — captura del análisis 5 | 84,0 % | 514 nuevas | Duplicación: 3,0 %, 10 incidencias abiertas de mantenibilidad | ![Cobertura tras la quinta revisión](../ai/assets/coverage_mejorada_quinta_vez.png) |

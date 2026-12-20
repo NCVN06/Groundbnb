@@ -24,6 +24,7 @@ import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.PropertyType;
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import es.uclm.rental_platform.repository.UsuarioRepository;
 import es.uclm.rental_platform.service.AccountService;
 import es.uclm.rental_platform.service.AccountType;
 import es.uclm.rental_platform.service.PropertySearchService;
@@ -35,11 +36,16 @@ import es.uclm.rental_platform.service.PropertySearchService;
 @AutoConfigureMockMvc
 class PropertySearchTests {
 
+    private static final String OWNER_LOGIN = "owner-home-redirect";
+
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
     private PropertyRepository propertyRepository;
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
     @Autowired
     private PropertySearchService propertySearchService;
@@ -50,6 +56,7 @@ class PropertySearchTests {
     @BeforeEach
     void clearProperties() {
         propertyRepository.deleteAll();
+        usuarioRepository.findByLogin(OWNER_LOGIN).ifPresent(usuarioRepository::delete);
     }
 
     @Test
@@ -122,8 +129,7 @@ class PropertySearchTests {
 
     @Test
     void loggedInPropietarioCannotAccessExplore() throws Exception {
-        String login = "owner-" + java.util.UUID.randomUUID();
-        Propietario propietario = (Propietario) accountService.createAccount(AccountType.PROPIETARIO, login,
+        Propietario propietario = (Propietario) accountService.createAccount(AccountType.PROPIETARIO, OWNER_LOGIN,
                 "test-password", "Nombre", "Apellidos", "Dirección");
         MockHttpSession session = new MockHttpSession();
         session.setAttribute("authenticatedUser", propietario);

@@ -88,36 +88,7 @@
         <!-- Listado de propiedades -->
         <ul class="property-grid" th:unless="${#lists.isEmpty(properties)}">
             <li th:each="property : ${properties}">
-                <article class="property-card">
-                    <div class="property-media" th:classappend="${property.type?.name() == 'ROOM'} ? 'is-room'">
-                        <div class="property-badges">
-                            <span class="badge" th:text="${property.type?.name() == 'ROOM'} ? 'Habitación' : 'Vivienda completa'">Vivienda completa</span>
-                            <span class="badge badge-gold" th:if="${property.instantBooking}">
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-                                Reserva inmediata
-                            </span>
-                        </div>
-                        <svg th:if="${property.type?.name() == 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>
-                        <svg th:unless="${property.type?.name() == 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
-                    </div>
-                    <div class="property-body">
-                        <h3 th:text="${property.title}">Título</h3>
-                        <p class="property-location">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                            <span th:text="${property.address}">Dirección</span>
-                        </p>
-                        <p class="property-description" th:text="${property.description}">Descripción</p>
-                        <ul class="chips" aria-label="Comodidades"
-                            th:if="${!#strings.isEmpty(property.amenities)}">
-                            <li class="chip" th:each="amenity : ${#strings.arraySplit(property.amenities, ',')}"
-                                th:text="${#strings.trim(amenity)}">Wi-Fi</li>
-                        </ul>
-                        <p class="property-price">
-                            <strong th:text="${#numbers.formatDecimal(property.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' €'">95,00 €</strong>
-                            <span>/ noche</span>
-                        </p>
-                    </div>
-                </article>
+                <article th:replace="~{fragments/property-card :: card(${property}, ${favoritePropertyIds}, 'home')}"></article>
             </li>
         </ul>
 
@@ -125,6 +96,20 @@
 
 </main>
 
+<dialog id="wishlistLoginDialog" class="wishlist-dialog"
+        th:data-login-url="@{/login}" th:data-register-url="@{/register}"
+        aria-labelledby="wishlist-dialog-title">
+    <button type="button" class="dialog-close" data-dialog-close aria-label="Cerrar">&times;</button>
+    <span class="dialog-heart" aria-hidden="true">&#9825;</span>
+    <h2 id="wishlist-dialog-title">Guarda este alojamiento</h2>
+    <p>Inicia sesi&oacute;n o crea una cuenta de inquilino para a&ntilde;adirlo a tu lista de deseos.</p>
+    <div class="dialog-actions">
+        <a class="btn btn-secondary" data-register-link th:href="@{/register}">Registrarse</a>
+        <a class="btn btn-primary" data-login-link th:href="@{/login}">Iniciar sesi&oacute;n</a>
+    </div>
+</dialog>
+
 <footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/wishlist.js}" defer></script>
 </body>
 </html>

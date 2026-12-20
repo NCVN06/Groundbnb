@@ -80,11 +80,6 @@ public class Property {
      */
     public Property(String title, String description, String address, BigDecimal pricePerNight,
             String amenities, PropertyType type, boolean instantBooking) {
-        this(title, description, address, pricePerNight, amenities, type, instantBooking, null);
-    }
-
-    public Property(String title, String description, String address, BigDecimal pricePerNight,
-            String amenities, PropertyType type, boolean instantBooking, Propietario owner) {
         this.title = title;
         this.description = description;
         this.address = address;
@@ -92,6 +87,11 @@ public class Property {
         this.amenities = amenities;
         this.type = type;
         this.instantBooking = instantBooking;
+    }
+
+    public Property(PropertyDetails details, Propietario owner) {
+        this(details.title(), details.description(), details.address(), details.pricePerNight(),
+                details.amenities(), details.type(), details.instantBooking());
         this.owner = owner;
     }
 
