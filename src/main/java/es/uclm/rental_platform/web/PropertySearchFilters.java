@@ -21,7 +21,10 @@ public record PropertySearchFilters(String query, BigDecimal minPrice, BigDecima
 
     /** @return el texto buscado, o una cadena vacía si no se ha enviado */
     public String searchText() {
-        return query == null ? "" : query;
+        if (query == null) {
+            return "";
+        }
+        return query;
     }
 
     /** @return {@code true} si hay texto de búsqueda no vacío */
