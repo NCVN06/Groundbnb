@@ -48,6 +48,8 @@
             <span>/ noche</span>
         </p>
     </div>
+    <a class="property-card-link" th:href="@{/properties/{id}(id=${property.id})}"
+       th:aria-label="'Ver detalles de ' + ${property.title}"></a>
 </article>
 </body>
 </html>

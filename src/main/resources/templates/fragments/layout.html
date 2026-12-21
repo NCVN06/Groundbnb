@@ -34,6 +34,11 @@
                th:href="@{/wishlist}" th:aria-current="${active == 'wishlist'} ? 'page' : null">
                 Lista de deseos
             </a>
+            <a class="nav-link"
+               th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Inquilino)}"
+               th:href="@{/reservations}" th:aria-current="${active == 'reservations'} ? 'page' : null">
+                Mis reservas
+            </a>
             <a class="btn btn-primary"
                th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Propietario)}"
                th:href="@{/properties/new}" th:aria-current="${active == 'publish'} ? 'page' : null">
@@ -44,6 +49,11 @@
                th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Propietario)}"
                th:href="@{/properties/mine}" th:aria-current="${active == 'my-properties'} ? 'page' : null">
                 Mis propiedades
+            </a>
+            <a class="nav-link"
+               th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Propietario)}"
+               th:href="@{/reservations/manage}" th:aria-current="${active == 'reservations'} ? 'page' : null">
+                Reservas
             </a>
             <a class="nav-link" th:if="${session.authenticatedUser == null}" th:href="@{/login}">Iniciar sesión</a>
             <a class="nav-link" th:if="${session.authenticatedUser == null}" th:href="@{/register}">Registrarse</a>
@@ -72,6 +82,8 @@
                th:href="@{/properties/new}">Publicar propiedad</a>
             <a th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Propietario)}"
                th:href="@{/properties/mine}">Mis propiedades</a>
+            <a th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Propietario)}"
+               th:href="@{/reservations/manage}">Gestionar reservas</a>
         </nav>
         <small>Ingeniería del Software II · UCLM · 2026-2027</small>
     </div>

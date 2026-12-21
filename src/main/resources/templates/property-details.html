@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle del alojamiento')}"><title>Detalle</title></head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('home')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+<main id="main" class="section container">
+    <p><a th:href="@{/}">&larr; Volver a alojamientos</a></p>
+    <article class="property-detail">
+        <h1 th:text="${property.title}">Alojamiento</h1>
+        <p class="property-location" th:text="${property.address}">Direcci&oacute;n</p>
+        <p th:text="${property.description}">Descripci&oacute;n</p>
+        <p><strong>Comodidades:</strong> <span th:text="${property.amenities}">Wi-Fi</span></p>
+        <p><strong>Tipo:</strong> <span th:text="${property.type}">HOME</span></p>
+        <p><strong>Modalidad:</strong>
+            <span th:text="${property.instantBooking} ? 'Reserva inmediata' : 'Pendiente de confirmaci&oacute;n del propietario'">Modalidad</span>
+        </p>
+        <p class="property-price"><strong th:text="${#numbers.formatDecimal(property.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' &euro;'">95,00 &euro;</strong><span> / noche</span></p>
+    </article>
+    <section class="panel" aria-labelledby="booking-title"
+             th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Inquilino)}">
+        <h2 id="booking-title">Reservar este alojamiento</h2>
+        <p th:if="${param.reserved}" class="alert alert-success" role="status">Pago registrado y reserva realizada.</p>
+        <p th:if="${reservationError}" class="alert alert-danger" role="alert" th:text="${reservationError}"></p>
+        <form id="reservationForm" th:attr="data-unavailable-url=@{/properties/{id}/reservations/unavailable(id=${property.id})}"
+              th:action="@{/properties/{id}/reservations(id=${property.id})}" method="post">
+            <input id="checkIn" name="checkIn" type="hidden">
+            <input id="checkOut" name="checkOut" type="hidden">
+            <div class="date-selection">
+                <div class="field">
+                    <span>Entrada</span>
+                    <button class="date-picker-trigger" id="checkInPicker" type="button">Seleccionar fecha</button>
+                </div>
+                <div class="field">
+                    <span>Salida</span>
+                    <button class="date-picker-trigger" id="checkOutPicker" type="button">Seleccionar fecha</button>
+                </div>
+            </div>
+            <div class="availability-picker" aria-label="Calendario de disponibilidad">
+                <div class="availability-picker-header">
+                    <button id="previousMonth" type="button" class="btn btn-secondary" aria-label="Mes anterior">&larr;</button>
+                    <h3 id="calendarMonth" aria-live="polite"></h3>
+                    <button id="nextMonth" type="button" class="btn btn-secondary" aria-label="Mes siguiente">&rarr;</button>
+                </div>
+                <div class="calendar-weekdays" aria-hidden="true">
+                    <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+                <div id="availabilityCalendar" class="availability-calendar" role="group" aria-label="D&iacute;as del mes"></div>
+                <p id="availabilityLoading" role="status">Cargando disponibilidad...</p>
+            </div>
+            <p id="dateError" class="alert alert-danger" role="alert" hidden></p>
+            <div class="field">
+                <label for="paymentMethod">M&eacute;todo de pago</label>
+                <select id="paymentMethod" name="paymentMethod" required>
+                    <option value="">Selecciona un m&eacute;todo</option>
+                    <option value="CARD">Tarjeta</option>
+                    <option value="PAYPAL">PayPal</option>
+                    <option value="BANK_TRANSFER">Transferencia</option>
+                </select>
+            </div>
+            <button id="reservationSubmit" class="btn btn-primary" type="submit" disabled>Pagar y reservar</button>
+        </form>
+    </section>
+    <p th:if="${session.authenticatedUser == null}"><a th:href="@{/login}">Inicia sesi&oacute;n como inquilino</a> para reservar.</p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/reservation-form.js}" defer></script>
+</body>
+</html>
