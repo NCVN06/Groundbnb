@@ -236,7 +236,7 @@ img, svg { display: block; max-width: 100%; }
     position: relative;
     isolation: isolate;
     padding: clamp(3rem, 8vw, 6rem) 0 clamp(4.5rem, 10vw, 7rem);
-    background: url("../img/fondoinicio.webp") center / cover no-repeat, var(--gb-green-dark);
+    background: url("../img/inicio.jpeg") center / cover no-repeat, var(--gb-green-dark);
     overflow: hidden;
 }
 /* Capa oscura para que el texto blanco se lea sobre la foto. */
