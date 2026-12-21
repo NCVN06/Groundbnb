@@ -1,4 +1,4 @@
- package es.uclm.rental_platform;
+package es.uclm.rental_platform.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

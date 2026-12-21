@@ -1,4 +1,4 @@
-package es.uclm.rental_platform;
+package es.uclm.rental_platform.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
