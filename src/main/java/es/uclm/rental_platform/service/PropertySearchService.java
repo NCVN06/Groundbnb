@@ -28,12 +28,7 @@ public class PropertySearchService extends AbstractPropertyService {
      */
     @Transactional(readOnly = true)
     public List<Property> searchProperties(String query) {
-        if (query == null || query.isBlank()) {
-            return propertyRepository.findAll();
-        }
-
-        String searchTerm = query.trim();
-        return propertyRepository.searchByText(searchTerm);
+        return searchByNormalizedQuery(normalize(query));
     }
 
     /** Busca propiedades aplicando solo los filtros que se hayan especificado. */
@@ -43,12 +38,23 @@ public class PropertySearchService extends AbstractPropertyService {
         String normalizedQuery = normalize(query);
         String normalizedAmenities = normalize(amenities);
         if (minPrice == null && maxPrice == null && type == null && normalizedAmenities == null) {
-            return searchProperties(normalizedQuery);
+            return searchByNormalizedQuery(normalizedQuery);
         }
         return propertyRepository.searchWithFilters(normalizedQuery, minPrice, maxPrice, type, normalizedAmenities);
     }
 
+    private List<Property> searchByNormalizedQuery(String query) {
+        if (query == null) {
+            return propertyRepository.findAll();
+        }
+        return propertyRepository.searchByText(query);
+    }
+
     private String normalize(String value) {
-        return value == null || value.isBlank() ? null : value.trim();
+        if (value == null || value.isBlank()) {
+            return null;
+        } else {
+            return value.trim();
+        }
     }
 }
