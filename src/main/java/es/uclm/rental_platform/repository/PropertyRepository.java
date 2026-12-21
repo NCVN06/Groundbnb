@@ -4,11 +4,13 @@ import java.util.List;
 import java.math.BigDecimal;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.PropertyType;
+import jakarta.persistence.LockModeType;
 
 /**
  * Proporciona operaciones de persistencia para las entidades {@link Property}.
@@ -16,6 +18,11 @@ import es.uclm.rental_platform.domain.PropertyType;
  * <p>Hereda las operaciones CRUD de {@link JpaRepository}.
  */
 public interface PropertyRepository extends JpaRepository<Property, Long> {
+
+    /** Serializa solicitudes simultáneas para una misma propiedad. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select property from Property property where property.id = :propertyId")
+    java.util.Optional<Property> findByIdForReservation(@Param("propertyId") Long propertyId);
 
     List<Property> findByOwner_Id(Long ownerId);
 
