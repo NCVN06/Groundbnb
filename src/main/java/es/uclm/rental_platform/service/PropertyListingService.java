@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.Propietario;
 import es.uclm.rental_platform.repository.PropertyRepository;
+import java.util.Optional;
 
 /**
  * Proporciona el listado de inmuebles sin habilitar búsquedas por texto.
@@ -22,6 +23,11 @@ public class PropertyListingService extends AbstractPropertyService {
     @Transactional(readOnly = true)
     public List<Property> listProperties() {
         return propertyRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Property> findProperty(Long propertyId) {
+        return propertyRepository.findById(propertyId);
     }
 
     /**
