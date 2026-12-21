@@ -15,8 +15,14 @@ import es.uclm.rental_platform.web.PropertySearchFilters;
 class PropertySearchFiltersTests {
 
     private static PropertySearchFilters prices(String min, String max) {
-        return new PropertySearchFilters(null, min == null ? null : new BigDecimal(min),
-                max == null ? null : new BigDecimal(max), null, null);
+        return new PropertySearchFilters(null, toPrice(min), toPrice(max), null, null);
+    }
+
+    private static BigDecimal toPrice(String value) {
+        if (value == null) {
+            return null;
+        }
+        return new BigDecimal(value);
     }
 
     @Test
