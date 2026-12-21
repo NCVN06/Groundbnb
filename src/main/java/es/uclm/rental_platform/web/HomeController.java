@@ -34,11 +34,17 @@ public class HomeController {
 
     /**
      * Muestra el catálogo de propiedades y, si se indica, los resultados de una
-     * búsqueda por texto.
+     * búsqueda por texto y filtros avanzados.
      *
      * @param query texto opcional para buscar propiedades
-     * @param model modelo que se completa con las propiedades y la consulta
-     * @return nombre lógico de la vista de la página principal
+     * @param minPrice precio mínimo por noche, opcional
+     * @param maxPrice precio máximo por noche, opcional
+     * @param type tipo de alojamiento, opcional
+     * @param amenities comodidades buscadas, opcional
+     * @param authenticatedUser usuario de la sesión, o {@code null} si es anónimo
+     * @param model modelo que se completa con las propiedades y los filtros
+     * @return nombre lógico de la vista de la página principal, o la redirección
+     *         a sus propiedades si el usuario es propietario
      */
     @GetMapping("/")
     public String home(@RequestParam(required = false) String query,
@@ -52,54 +58,44 @@ public class HomeController {
             return "redirect:/properties/mine";
         }
 
-        boolean searchSubmitted = query != null || minPrice != null || maxPrice != null || type != null
-                || (amenities != null && !amenities.isBlank());
-        boolean hasAdvancedFilters = minPrice != null || maxPrice != null || type != null
-                || (amenities != null && !amenities.isBlank());
-        boolean invalidPriceRange = (minPrice != null && minPrice.signum() < 0)
-                || (maxPrice != null && maxPrice.signum() < 0)
-                || (minPrice != null && maxPrice != null && maxPrice.compareTo(minPrice) < 0);
-        String searchText = query == null ? "" : query;
-        boolean hasQuery = !searchText.isBlank();
+        PropertySearchFilters filters = new PropertySearchFilters(query, minPrice, maxPrice, type, amenities);
         boolean canSearchProperties = authenticatedUser == null || authenticatedUser instanceof Inquilino;
+        List<Property> properties = findProperties(canSearchProperties, filters);
 
-        List<Property> properties;
-        if (!canSearchProperties || invalidPriceRange || (searchSubmitted && !hasQuery && !hasAdvancedFilters)) {
-            properties = List.of();
-        } else {
-            properties = searchProperties(authenticatedUser, searchText, minPrice, maxPrice, type, amenities);
-        }
-        model.addAttribute("properties", properties);
-        model.addAttribute("query", searchText);
-        model.addAttribute("minPrice", minPrice);
-        model.addAttribute("maxPrice", maxPrice);
-        model.addAttribute("type", type);
-        model.addAttribute("amenities", amenities);
-        model.addAttribute("invalidPriceRange", invalidPriceRange);
-        model.addAttribute("propertyTypes", PropertyType.values());
-        model.addAttribute("searchSubmitted", searchSubmitted);
-        model.addAttribute("hasAdvancedFilters", hasAdvancedFilters);
-        model.addAttribute("hasQuery", hasQuery);
-        model.addAttribute("canSearchProperties", canSearchProperties);
-        model.addAttribute("canViewProperties", canSearchProperties);
-        Set<Long> favoritePropertyIds;
-        if (authenticatedUser instanceof Inquilino inquilino && inquilino.getId() != null) {
-            favoritePropertyIds = wishlistService.listPropertyIds(inquilino.getId());
-        } else {
-            favoritePropertyIds = Set.of();
-        }
-        model.addAttribute("favoritePropertyIds", favoritePropertyIds);
+        addSearchAttributes(model, filters, properties, canSearchProperties);
+        model.addAttribute("favoritePropertyIds", favoritePropertyIds(authenticatedUser));
         return "home";
     }
 
-    private List<Property> searchProperties(Usuario usuario, String query, BigDecimal minPrice, BigDecimal maxPrice,
-            PropertyType type, String amenities) {
-        if (usuario == null) {
-            return propertySearchService.searchProperties(query, minPrice, maxPrice, type, amenities);
+    private List<Property> findProperties(boolean canSearchProperties, PropertySearchFilters filters) {
+        if (!canSearchProperties || filters.hasInvalidPriceRange() || filters.isEmptySubmission()) {
+            return List.of();
         }
-        if (usuario instanceof Inquilino inquilino) {
-            return propertySearchService.searchProperties(query, minPrice, maxPrice, type, amenities);
+        return propertySearchService.searchProperties(filters.searchText(), filters.minPrice(),
+                filters.maxPrice(), filters.type(), filters.amenities());
+    }
+
+    private void addSearchAttributes(Model model, PropertySearchFilters filters, List<Property> properties,
+            boolean canSearchProperties) {
+        model.addAttribute("properties", properties);
+        model.addAttribute("query", filters.searchText());
+        model.addAttribute("minPrice", filters.minPrice());
+        model.addAttribute("maxPrice", filters.maxPrice());
+        model.addAttribute("type", filters.type());
+        model.addAttribute("amenities", filters.amenities());
+        model.addAttribute("invalidPriceRange", filters.hasInvalidPriceRange());
+        model.addAttribute("propertyTypes", PropertyType.values());
+        model.addAttribute("searchSubmitted", filters.isSubmitted());
+        model.addAttribute("hasAdvancedFilters", filters.hasAdvancedFilters());
+        model.addAttribute("hasQuery", filters.hasQuery());
+        model.addAttribute("canSearchProperties", canSearchProperties);
+        model.addAttribute("canViewProperties", canSearchProperties);
+    }
+
+    private Set<Long> favoritePropertyIds(Usuario authenticatedUser) {
+        if (authenticatedUser instanceof Inquilino inquilino && inquilino.getId() != null) {
+            return wishlistService.listPropertyIds(inquilino.getId());
         }
-        return List.of();
+        return Set.of();
     }
 }
