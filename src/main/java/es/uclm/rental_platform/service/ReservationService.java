@@ -85,9 +85,14 @@ public class ReservationService {
             throw new IllegalArgumentException("No se ha encontrado la propiedad.");
         }
         List<LocalDate> dates = new ArrayList<>();
-        for (Reservation reservation : reservationRepository.findByProperty_IdAndStatusIn(propertyId, BLOCKING_STATUSES)) {
-            LocalDate occupied = reservation.getCheckIn().isBefore(LocalDate.now().plusDays(1))
-                    ? LocalDate.now().plusDays(1) : reservation.getCheckIn();
+        for (Reservation reservation : reservationRepository.findByProperty_IdAndStatusIn(
+                propertyId, BLOCKING_STATUSES)) {
+            LocalDate occupied;
+            if (reservation.getCheckIn().isBefore(LocalDate.now().plusDays(1))) {
+                occupied = LocalDate.now().plusDays(1);
+            } else {
+                occupied = reservation.getCheckIn();
+            }
             LocalDate end = reservation.getCheckOut();
             while (occupied.isBefore(end)) {
                 dates.add(occupied);
@@ -105,7 +110,11 @@ public class ReservationService {
         if (reservation.getStatus() != ReservationStatus.PENDING) {
             throw new IllegalArgumentException("Solo se pueden gestionar solicitudes pendientes.");
         }
-        reservation.setStatus(accept ? ReservationStatus.CONFIRMED : ReservationStatus.REJECTED);
+        if (accept) {
+            reservation.setStatus(ReservationStatus.CONFIRMED);
+        } else {
+            reservation.setStatus(ReservationStatus.REJECTED);
+        }
         if (!accept) {
             reservation.refund();
         }
