@@ -96,6 +96,7 @@ Funcionalidades modificadas o susceptibles de regresión.
 | FP-03 | Inicializar programa con datos cargados | 35 | Comprobar que la web muestre las propiedades | Cubierto  |
 | FP-04 | Gestionar la lista de deseos | 21 | Proteger el guardado y retirada de favoritos, su autorización y la integridad de sus relaciones | Cubierto |
 | FP-05 | Aplicar filtros avanzados a la búsqueda de propiedades | 19 | Proteger la combinación de criterios, la validación del rango de precios y los resultados sin consulta textual | Cubierto |
+| FP-06 | Reservar propiedades y gestionar solicitudes | 20 | Proteger el pago simulado, la disponibilidad, las decisiones del propietario y la devolución simulada | En progreso |
 
 
 
@@ -140,6 +141,11 @@ Funcionalidades modificadas o susceptibles de regresión.
 | CP-18 | FP-05 | Los filtros avanzados se pueden aplicar sin texto y se ofrece limpiarlos | Válido | Se aplica un filtro de precio sin indicar ciudad o nombre | Se muestran las coincidencias, no aparece el aviso de búsqueda vacía y se muestra el enlace para limpiar filtros | Alta |
 | CP-19 | FP-05 | El precio máximo no puede ser menor que el mínimo | Inválido | Se envía un mínimo de 100 y un máximo de 50 | Se muestra un error de validación y no se listan propiedades | Alta |
 | CP-20 | FP-05 | El precio mínimo no puede ser negativo | Inválido | Se envía un precio mínimo de -1 | Se muestra un error de validación | Alta |
+| CP-21 | FP-06 | Una reserva inmediata se confirma con el importe calculado por noche | Válido | Un inquilino elige fechas y método de pago | Se crea la reserva confirmada con el importe correspondiente | Alta |
+| CP-22 | FP-06 | Una solicitud pendiente bloquea fechas solapadas y el rechazo devuelve el pago | Válido / conflicto | Un propietario rechaza una solicitud pendiente tras un intento solapado | Se rechaza, queda registrada la devolución simulada y el periodo se libera | Alta |
+| CP-23 | FP-06 | La fecha de salida debe ser posterior a la de entrada | Inválido | Se envía una fecha de salida anterior a la fecha de entrada | El formulario vuelve a mostrarse con un mensaje y no se crea la reserva | Alta |
+| CP-24 | FP-06 | Las fechas ocupadas por reservas pendientes o confirmadas no se pueden seleccionar | Integración / Web | Se consulta la disponibilidad de una propiedad con una reserva activa | El calendario recibe como no disponibles las noches reservadas | Alta |
+| CP-25 | FP-06 | El pago correcto muestra confirmación y el inquilino puede consultar sus reservas | Válido / autorización | Un inquilino completa una reserva; un propietario intenta abrir su listado | Se muestra el éxito y el listado del inquilino; el propietario recibe 403 | Alta |
 
 
 
@@ -219,6 +225,11 @@ Funcionalidades modificadas o susceptibles de regresión.
 | CP-18 | `PropertySearchTests.advancedFiltersWithoutTextQueryAreApplied` | Integración / Web | Aplica filtros sin consulta textual, omite el aviso de búsqueda vacía y muestra el enlace para limpiar | Implementada |
 | CP-19 | `PropertySearchTests.maximumPriceBelowMinimumShowsValidationError` | Integración / Web | Rechaza un rango de precio imposible y no muestra propiedades | Implementada |
 | CP-20 | `PropertySearchTests.negativePriceShowsValidationError` | Integración / Web | Rechaza un precio mínimo negativo | Implementada |
+| CP-21 | `ReservationServiceTests.immediateBookingIsConfirmedAndUsesNightlyPrice` | Integración | Confirma automáticamente y calcula el importe total | Implementada |
+| CP-22 | `ReservationServiceTests.pendingRequestBlocksOverlappingDatesAndRejectionRefundsPayment` | Integración | Bloquea el solapamiento y registra devolución al rechazar | Implementada |
+| CP-23 | `ReservationServiceTests.checkoutDateBeforeCheckinReturnsToFormWithErrorMessage` | Integración / Web | Rechaza fechas inconsistentes y devuelve el mensaje al formulario | Implementada |
+| CP-24 | `ReservationServiceTests.reservedDatesAreReturnedAsUnavailable` | Integración / Web | Expone las fechas ocupadas para deshabilitarlas en el calendario | Implementada |
+| CP-25 | `ReservationServiceTests.validReservationReturnsToPropertyDetailsWithSuccessMessage` | Integración / Web | Confirma el pago y redirige al listado de reservas del inquilino | Implementada |
 
 
 
@@ -515,8 +526,8 @@ cambie la estrategia de pruebas del equipo.
 
 
 
-**Principales comportamientos protegidos:**  Creación y búsqueda normal y avanzada de propiedades, carga inicial y gestión autorizada de listas de deseos \
-**Pruebas automatizadas relevantes:**  CP-01, CP-03, CP-17 a CP-20 y CP-09 a CP-16 \
+**Principales comportamientos protegidos:**  Creación y búsqueda normal y avanzada de propiedades, carga inicial, favoritos y reserva con disponibilidad y gestión por el propietario \
+**Pruebas automatizadas relevantes:**  CP-01, CP-03, CP-17 a CP-25 y CP-09 a CP-16 \
 **Carencias actuales:**  El desplazamiento condicional no tiene cobertura automatizada y el precio máximo negativo no tiene un caso específico \
-**Próxima prioridad de pruebas:**  Verificar el desplazamiento en navegador y añadir una prueba para el precio máximo negativo \
+**Próxima prioridad de pruebas:**  Verificar el desplazamiento en navegador, precio máximo negativo y el flujo web completo de creación/decisión de reserva \
 **Estado general:**  En progreso
