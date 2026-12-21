@@ -114,14 +114,22 @@ public class ReservationController {
     }
 
     private Inquilino requireTenant(Usuario user) {
-        if (user == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        if (!(user instanceof Inquilino tenant)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        if (!(user instanceof Inquilino tenant)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
         return tenant;
     }
 
     private Propietario requireOwner(Usuario user) {
-        if (user == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        if (!(user instanceof Propietario owner)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        if (!(user instanceof Propietario owner)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
         return owner;
     }
 }
