@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -57,12 +56,6 @@ public class ReservationController {
             return "redirect:/properties/" + propertyId;
         }
         return "redirect:/payment/success";
-    }
-
-    @GetMapping("/properties/{propertyId}/reservations/unavailable")
-    @ResponseBody
-    public java.util.List<LocalDate> unavailableDates(@PathVariable Long propertyId) {
-        return reservationService.unavailableDates(propertyId);
     }
 
     @GetMapping("/payment/success")
