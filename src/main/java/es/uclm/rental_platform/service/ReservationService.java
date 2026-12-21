@@ -57,8 +57,12 @@ public class ReservationService {
         }
         BigDecimal amount = property.getPricePerNight()
                 .multiply(BigDecimal.valueOf(ChronoUnit.DAYS.between(checkIn, checkOut)));
-        ReservationStatus status = property.isInstantBooking()
-                ? ReservationStatus.CONFIRMED : ReservationStatus.PENDING;
+        ReservationStatus status;
+        if (property.isInstantBooking()) {
+            status = ReservationStatus.CONFIRMED;
+        } else {
+            status = ReservationStatus.PENDING;
+        }
         return reservationRepository.save(new Reservation(property, tenant, checkIn,
                 checkOut, amount, paymentMethod, status));
     }
@@ -102,7 +106,9 @@ public class ReservationService {
             throw new IllegalArgumentException("Solo se pueden gestionar solicitudes pendientes.");
         }
         reservation.setStatus(accept ? ReservationStatus.CONFIRMED : ReservationStatus.REJECTED);
-        if (!accept) reservation.refund();
+        if (!accept) {
+            reservation.refund();
+        }
     }
 
     @Transactional
