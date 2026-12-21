@@ -133,6 +133,8 @@ Criterios actuales:
 | Uso de ternario al asignar `searchText` en `HomeController` (`java:S1774`) | Mantenibilidad | Sustituirlo por `if/else` conservando el comportamiento y verificarlo con `PropertySearchTests` y SonarQube | Pablo | **Hecho** |
 | Expresiones ternarias en `HomeController` al asignar `searchText` y `favoritePropertyIds` (`java:S1774`) | Mantenibilidad | Sustituirlas por estructuras `if/else`, preservando el comportamiento, y verificar con `PropertySearchTests` y `WishlistControllerTests`; confirmar la resolución en SonarQube | Pablo | **Hecho**|
 | Uso de `UUID.randomUUID()` en `PropertySearchTests` (`java:S2119`) | Mantenibilidad | Sustituir el valor aleatorio por el login fijo `owner-home-redirect` y limpiar esa cuenta antes del test; verificar con `PropertySearchTests` y confirmar la resolución tras un nuevo análisis de SonarQube | Pablo | **Hecho** |
+| Autoinvocación de método `@Transactional` en `PropertySearchService` (`java:S6809`) | Mantenibilidad | Extraer la búsqueda común a un método privado y mantener la transacción de solo lectura en los métodos públicos; verificar con `PropertySearchTests` y confirmar la resolución en SonarQube | Pablo | **Hecho** |
+| Uso de operador ternario en `PropertySearchService.normalize` (`java:S1774`) | Mantenibilidad | Sustituir el ternario por `if/else`, conservando la normalización de valores nulos, en blanco y con espacios; verificar con `PropertySearchTests` y confirmar la resolución en SonarQube | Pablo | **Hecho** |
 
 
 > El equipo debe adaptar esta tabla a los problemas, limitaciones o dependencias reales de su proyecto. No es necesario conservar ejemplos que no apliquen.
@@ -242,10 +244,6 @@ Este documento debe actualizarse cuando:
 
 ### 11 Evolución de cobertura y métricas de calidad — Después del Hito 3
 
-### 11 Evolución de cobertura y métricas de calidad — Después del Hito 3
-
-### 11 Evolución de cobertura y métricas de calidad — Después del Hito 3
-
 Se conservan las mediciones por herramienta y alcance; la cobertura SonarQube de código nuevo no se compara directamente con la cobertura global de JaCoCo.
 
 | Fecha | Rama | Herramienta y alcance | Cobertura | Líneas de referencia | Otras métricas | Evidencia |
@@ -255,3 +253,5 @@ Se conservan las mediciones por herramienta y alcance; la cobertura SonarQube de
 | 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — análisis 3 | 84,0 % | 514 nuevas | Duplicación: 3,0 %; 12 incidencias abiertas de mantenibilidad | ![Cobertura tras la tercera issue](../ai/assets/coverage_mejorada_tercera_issue.png) |
 | 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — código nuevo, análisis 4 | 84,0 % | 514 nuevas |  Duplicación: 3,0 %, 11 incidencias abiertas de mantenibilidad | ![Cobertura tras la cuarta issue](../ai/assets/coverage_mejorada_cuarta_issue.png) |
 | 20/12/2026 | `feat/08-Agregar-lista-de-deseos` | SonarQube — captura del análisis 5 | 84,0 % | 514 nuevas | Duplicación: 3,0 %, 10 incidencias abiertas de mantenibilidad | ![Cobertura tras la quinta revisión](../ai/assets/coverage_mejorada_quinta_vez.png) |
+| 21/12/2026 | `feat/09-Aplicar-filtros-avanzados` | SonarQube — análisis posterior a la refactorización de `PropertySearchService` | 83,1 % | 531 nuevas | Duplicación: 2,9 %, 14 incidencias de mantenibilidad | ![Cobertura tras la sexta revisión, higth impact](../ai/assets/coverage_mejorada_higth_impact_1.png) |
+| 21/12/2026 | `feat/09-Aplicar-filtros-avanzados` | SonarQube — captura del análisis 6 | 83,1 % | 533 nuevas | Duplicación: 2,9 %; 13 incidencias abiertas de mantenibilidad | ![Cobertura tras la sexta revisión](../ai/assets/coverage_mejorada_sexta_vez.png) |
