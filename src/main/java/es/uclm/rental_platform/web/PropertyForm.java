@@ -61,7 +61,7 @@ public class PropertyForm {
 
     /** Código postal; no puede estar vacío. */
     @NotBlank
-    @Pattern(regexp = "[0-9]{5}", message = "Introduce un código postal de 5 dígitos.")
+    @Pattern(regexp = "\\d{5}", message = "Introduce un código postal de 5 dígitos.")
     private String postalCode;
 
     /** Ciudad donde se encuentra la propiedad; no puede estar vacía. */
@@ -329,10 +329,14 @@ public class PropertyForm {
     }
 
     public List<MultipartFile> getImages() {
-        return images;
+        return new ArrayList<>(images);
     }
 
     public void setImages(List<MultipartFile> images) {
-        this.images = images == null ? new ArrayList<>() : images;
+        if (images == null) {
+            this.images = new ArrayList<>();
+        } else {
+            this.images = new ArrayList<>(images);
+        }
     }
 }
