@@ -104,16 +104,31 @@ class ReservationServiceTests {
         Property property = createProperty(owner, false);
         MockHttpSession tenantSession = session(tenant);
         MockHttpSession ownerSession = session(owner);
+        LocalDate checkIn = LocalDate.now().plusDays(10);
+        reservationService.request(tenant.getId(), property.getId(), checkIn, checkIn.plusDays(2), "PAYPAL");
 
         mockMvc.perform(get("/properties/{id}", property.getId()).session(tenantSession))
                 .andExpect(status().isOk())
                 .andExpect(view().name("property-details"))
+                .andExpect(content().string(containsString("Vivienda completa")))
+                .andExpect(content().string(containsString("Volver a alojamientos")))
+                .andExpect(content().string(not(containsString("Volver a mis propiedades"))))
                 .andExpect(content().string(containsString("Reservar este alojamiento")))
                 .andExpect(content().string(containsString("paymentMethod")))
                 .andExpect(content().string(not(containsString("(simulación)"))));
+
+        mockMvc.perform(get("/properties/{id}", property.getId()).session(ownerSession))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Volver a mis propiedades")))
+                .andExpect(content().string(containsString("aria-current=\"page\"")));
+
         mockMvc.perform(get("/reservations/manage").session(ownerSession))
                 .andExpect(status().isOk())
-                .andExpect(view().name("reservation-management"));
+                .andExpect(view().name("reservation-management"))
+                .andExpect(content().string(containsString("Pendiente de confirmación")))
+                .andExpect(content().string(containsString("PayPal")))
+                .andExpect(content().string(not(containsString("PENDING"))))
+                .andExpect(content().string(not(containsString("PAYPAL"))));
     }
 
     @Test
