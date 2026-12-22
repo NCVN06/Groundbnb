@@ -195,7 +195,7 @@
                     <div class="field col-2">
                         <label for="postalCode">Código postal<span class="req" aria-hidden="true">*</span></label>
                         <input id="postalCode" type="text" th:field="*{postalCode}"
-                               inputmode="numeric" pattern="[0-9]{5}" maxlength="5"
+                               inputmode="numeric" pattern="\d{5}" maxlength="5"
                                placeholder="Se completará al elegir la ciudad"
                                autocomplete="postal-code" required readonly>
                         <select id="postalCodeOptions" autocomplete="postal-code" required disabled hidden>

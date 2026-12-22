@@ -56,7 +56,7 @@ class PropertyAddressTests {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Portal / Escalera (opcional)")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Piso o planta (opcional)")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Puerta / Letra (opcional)")))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("pattern=\"[0-9]{5}\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("pattern=\"\\d{5}\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Ciudad / Municipio")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString(
                         "<select id=\"city\" autocomplete=\"address-level2\" required disabled name=\"city\">")))
