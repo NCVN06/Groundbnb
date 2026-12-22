@@ -106,10 +106,10 @@ Durante este periodo no se avanzó en el desarrollo del proyecto.
 - Implementación de entidades de usuario.
 - Agregada la funcionalidad de lista de deseos. 
 - Agregada la funcionalidad de búsqueda con filtros avanzados.
+- Agregada la funcionalidad de reserva de propiedades.
+- Mejoras generales de frontend.
 - Actualizar la documentación y el Plan de Calidad de las issues restantes, ejecutar las pruebas de regresión y analizar en SonarQube.
 - Revisar las PR, integrar los cambios aprobados, verificar que el proyecto compila y funciona desde limpio, cerrar las issues y el proyecto.
-
-> Contenido por determianr.
 
 ## Documentación del proyecto
 
