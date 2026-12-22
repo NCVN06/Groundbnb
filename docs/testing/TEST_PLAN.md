@@ -117,18 +117,12 @@ Funcionalidades modificadas o susceptibles de regresión.
 |---|---|---|---|---|---|---|
 | CP-01 | FP-01 | Las propiedades deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece. | Válido | Rellenamos los campos con valores validos para crear una propiedad  | Se crea la propiedad | Alta |
 | CP-02 | FP-01 | Deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece | Inválido | Rellenamos los campos con valores incorrectos al crear la vivienda | El sistema informa que los datos introducidos no son correctos | Alta |
-| CP-03 | FP-02 | El sistema debe devolver y mostrar el listado de propiedades resultantes que coincidan con la búsqueda
- | Valido | Introducimos los datos de una propiedad que existe en la base de datos | Se recupera la información de la propiedad | Alta |
-| CP-04 | FP-03 | El sistema debe mostrar al menos cinco propiedades en la pestaña de inicio de la aplicción
- | Regresión | Hay datos cargados en la base de datos | Se recupera la información | Baja |
-| CP-05 | FP-01 | Las propiedades deben tener un precio por noche
- | Valido | Introducimos un valor valido en el campo de precio por noche | Se crea la propiedad | Alta |
-| CP-06 | FP-01 | Las propiedades deben tener un precio por noche
- | Limite | Introducimos un valor limite en el campo de precio por noche | Se crea la propiedad | Media |
-| CP-07 | FP-01 | Las propiedades deben tener un precio por noche
- | Invalido | Introducimos un valor invalido en el campo de precio por noche | No se crea la propiedad | Alta |
-| CP-08 | FP-01 | Las propiedades pueden tener de manera opcional una dirección extendida 
- | Valido | Introducimos los datos en los campos opcionales de dirección | Se crea la propiedad | Media |
+| CP-03 | FP-02 | El sistema debe devolver y mostrar el listado de propiedades resultantes que coincidan con la búsqueda | Valido | Introducimos los datos de una propiedad que existe en la base de datos | Se recupera la información de la propiedad | Alta |
+| CP-04 | FP-03 | El sistema debe mostrar al menos cinco propiedades en la pestaña de inicio de la aplicción | Regresión | Hay datos cargados en la base de datos | Se recupera la información | Baja |
+| CP-05 | FP-01 | Las propiedades deben tener un precio por noche | Valido | Introducimos un valor valido en el campo de precio por noche | Se crea la propiedad | Alta |
+| CP-06 | FP-01 | Las propiedades deben tener un precio por noche | Limite | Introducimos un valor limite en el campo de precio por noche | Se crea la propiedad | Media |
+| CP-07 | FP-01 | Las propiedades deben tener un precio por noche | Invalido | Introducimos un valor invalido en el campo de precio por noche | No se crea la propiedad | Alta |
+| CP-08 | FP-01 | Las propiedades pueden tener de manera opcional una dirección extendida | Valido | Introducimos los datos en los campos opcionales de dirección | Se crea la propiedad | Media |
 | CP-09 | FP-04 | Guardar sin login abre las opciones de acceso y registro | Inválido | Un visitante pulsa el favorito de una propiedad | Se muestra el modal y no se persiste ningún favorito | Alta |
 | CP-10 | FP-04 | Un inquilino autenticado puede guardar una propiedad | Válido | El inquilino pulsa el botón de favorito | Se crea la relación y el icono queda marcado | Alta |
 | CP-11 | FP-04 | Pulsar de nuevo elimina el favorito | Válido | El inquilino pulsa el botón de una propiedad ya guardada | Se elimina solo la relación; la propiedad y la cuenta permanecen | Alta |
