@@ -4,6 +4,8 @@
 <article th:fragment="card(property, favoritePropertyIds, origin)" class="property-card"
          th:id="'property-' + ${property.id}">
     <div class="property-media" th:classappend="${property.type?.name() == 'ROOM'} ? 'is-room'">
+        <img class="property-image" th:if="${!#lists.isEmpty(property.imagePaths)}"
+             th:src="${property.imagePaths[0]}" th:alt="'Imagen de ' + ${property.title}">
         <form th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Inquilino)}"
               th:action="@{/wishlist/{propertyId}/toggle(propertyId=${property.id})}" method="post">
             <input type="hidden" name="origin" th:value="${origin}">
@@ -29,8 +31,8 @@
                 Reserva inmediata
             </span>
         </div>
-        <svg th:if="${property.type?.name() == 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>
-        <svg th:unless="${property.type?.name() == 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+        <svg th:if="${#lists.isEmpty(property.imagePaths) and property.type?.name() == 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>
+        <svg th:if="${#lists.isEmpty(property.imagePaths) and property.type?.name() != 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
     </div>
     <div class="property-body">
         <h3 th:text="${property.title}">T&iacute;tulo</h3>

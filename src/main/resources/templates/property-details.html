@@ -3,16 +3,23 @@
 <head th:replace="~{fragments/layout :: head('Detalle del alojamiento')}"><title>Detalle</title></head>
 <body>
 <a th:replace="~{fragments/layout :: skipLink}"></a>
-<header th:replace="~{fragments/layout :: header('home')}"></header>
+<header th:replace="~{fragments/layout :: header(${ownerView} ? 'my-properties' : 'home')}"></header>
 <div th:replace="~{fragments/layout :: brandBand}"></div>
 <main id="main" class="section container">
-    <p><a th:href="@{/}">&larr; Volver a alojamientos</a></p>
+    <p><a th:href="${ownerView} ? @{/properties/mine} : @{/}"
+          th:text="${ownerView} ? '← Volver a mis propiedades' : '← Volver a alojamientos'">Volver a alojamientos</a></p>
     <article class="property-detail">
         <h1 th:text="${property.title}">Alojamiento</h1>
+        <div class="property-detail-images" th:if="${!#lists.isEmpty(property.imagePaths)}">
+            <img class="property-detail-image" th:each="imagePath, imageStat : ${property.imagePaths}"
+                 th:src="${imagePath}" th:alt="'Imagen ' + ${imageStat.count} + ' de ' + ${property.title}">
+        </div>
         <p class="property-location" th:text="${property.address}">Direcci&oacute;n</p>
         <p th:text="${property.description}">Descripci&oacute;n</p>
         <p><strong>Comodidades:</strong> <span th:text="${property.amenities}">Wi-Fi</span></p>
-        <p><strong>Tipo:</strong> <span th:text="${property.type}">HOME</span></p>
+        <p><strong>Tipo:</strong>
+            <span th:text="${property.type?.name() == 'ROOM'} ? 'Habitación' : 'Vivienda completa'">Vivienda completa</span>
+        </p>
         <p><strong>Modalidad:</strong>
             <span th:text="${property.instantBooking} ? 'Reserva inmediata' : 'Pendiente de confirmaci&oacute;n del propietario'">Modalidad</span>
         </p>

@@ -29,19 +29,19 @@ public class InitialPropertyDataLoader implements ApplicationRunner {
             propertyRepository.saveAll(List.of(
                     new Property("Casa junto al mar", "Terraza con vistas al Mediterráneo",
                             "Calle del Mar 12, Alicante", new BigDecimal("120.00"), "Wi-Fi, terraza",
-                            PropertyType.HOME, true),
+                            PropertyType.HOME, true, List.of("/img/properties/casa_junto_al_mar.png")),
                     new Property("Piso en el centro", "Apartamento luminoso cerca de los museos",
                             "Calle Mayor 8, Madrid", new BigDecimal("95.00"), "Wi-Fi, ascensor",
-                            PropertyType.HOME, false),
+                            PropertyType.HOME, false, List.of("/img/properties/piso_en_el_centro.jpg")),
                     new Property("Cabaña en la montaña", "Alojamiento tranquilo rodeado de naturaleza",
                             "Camino del Bosque 3, Cuenca", new BigDecimal("80.00"), "Chimenea, jardín",
-                            PropertyType.HOME, true),
+                            PropertyType.HOME, true, List.of("/img/properties/cabana_en_la_montana.png")),
                     new Property("Casa de campo con jardín", "Vivienda rural con un amplio jardín",
                             "Avenida de la Estación 21, Valencia", new BigDecimal("110.00"), "Wi-Fi, jardín",
-                            PropertyType.HOME, false),
+                            PropertyType.HOME, false, List.of("/img/properties/casa_de_campo_con_jardin.jpeg")),
                     new Property("Estudio junto al río", "Estudio acogedor con cocina equipada",
                             "Paseo del Río 5, Toledo", new BigDecimal("68.00"), "Cocina, Wi-Fi",
-                            PropertyType.HOME, true)));
+                            PropertyType.HOME, true, List.of("/img/properties/estudio_junto_al_rio.jpg"))));
         }
     }
 }
