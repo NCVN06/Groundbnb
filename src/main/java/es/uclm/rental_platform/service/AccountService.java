@@ -101,6 +101,6 @@ public class AccountService {
     }
 
     private IllegalArgumentException invalidCredentials() {
-        return new IllegalArgumentException("Login o contraseña incorrectos.");
+        return new IllegalArgumentException("Usuario o contraseña incorrectos.");
     }
 }

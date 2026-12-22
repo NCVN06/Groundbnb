@@ -586,6 +586,11 @@ img, svg { display: block; max-width: 100%; }
 .breadcrumbs li + li::before { content: "›"; margin-right: .35rem; }
 .page-head p { color: var(--gb-muted); max-width: 640px; }
 .account-form { max-width: 720px; margin: 0 auto 3rem; }
+.account-form .required-note { margin: 0 0 .75rem; color: var(--gb-muted); font-size: .92rem; }
+.account-form .field-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+    .account-form .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .form-layout { display: grid; gap: 1.5rem; align-items: start; }
 @media (min-width: 980px) { .form-layout { grid-template-columns: 240px 1fr; } }
@@ -801,8 +806,8 @@ img, svg { display: block; max-width: 100%; }
     place-items: center;
     width: 40px; height: 40px;
     border-radius: 10px;
-    background: var(--gb-sea-soft);
-    color: var(--gb-sea);
+    background: var(--gb-green-soft);
+    color: var(--gb-green-dark);
     flex: none;
 }
 .option-card .option-icon svg { width: 22px; height: 22px; }

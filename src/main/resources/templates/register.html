@@ -15,6 +15,7 @@
     </div>
 
     <form class="account-form" th:action="@{/register}" th:object="${registrationForm}" method="post">
+        <p class="required-note"><span class="req" aria-hidden="true">*</span> Todos los campos son obligatorios.</p>
         <input th:if="${returnPropertyId != null}" type="hidden" name="returnPropertyId"
                th:value="${returnPropertyId}">
         <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
@@ -25,43 +26,52 @@
             <legend>Datos de la cuenta</legend>
             <div class="field-grid">
                 <div class="field">
-                    <label for="accountType">Tipo de cuenta</label>
-                    <select id="accountType" th:field="*{accountType}" required>
+                    <label for="accountType">Tipo de cuenta <span class="req" aria-hidden="true">*</span></label>
+                    <select id="accountType" th:field="*{accountType}" required
+                            th:attr="aria-invalid=${#fields.hasErrors('accountType')}, aria-describedby=${#fields.hasErrors('accountType')} ? 'accountType-error' : null">
                         <option value="">Selecciona un tipo</option>
                         <option th:each="type : ${accountTypes}" th:value="${type}"
                                 th:text="${type.name() == 'INQUILINO' ? 'Inquilino' : 'Propietario'}">
                             Inquilino
                         </option>
                     </select>
-                    <span class="field-error" th:if="${#fields.hasErrors('accountType')}"
-                          th:errors="*{accountType}"></span>
+                    <span id="accountType-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('accountType')}" th:errors="*{accountType}"></span>
                 </div>
                 <div class="field">
-                    <label for="login">Login</label>
-                    <input id="login" type="text" th:field="*{login}" autocomplete="username" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('login')}" th:errors="*{login}"></span>
+                    <label for="login">Nombre de usuario <span class="req" aria-hidden="true">*</span></label>
+                    <input id="login" type="text" th:field="*{login}" autocomplete="username" required
+                           th:attr="aria-invalid=${#fields.hasErrors('login')}, aria-describedby=${#fields.hasErrors('login')} ? 'login-error' : null">
+                    <span id="login-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('login')}" th:errors="*{login}"></span>
                 </div>
                 <div class="field">
-                    <label for="password">Contraseña</label>
+                    <label for="password">Contraseña <span class="req" aria-hidden="true">*</span></label>
                     <input id="password" type="password" th:field="*{password}"
-                           autocomplete="new-password" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                           autocomplete="new-password" required
+                           th:attr="aria-invalid=${#fields.hasErrors('password')}, aria-describedby=${#fields.hasErrors('password')} ? 'password-error' : null">
+                    <span id="password-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
                 </div>
                 <div class="field">
-                    <label for="nombre">Nombre</label>
-                    <input id="nombre" type="text" th:field="*{nombre}" autocomplete="given-name" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                    <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+                    <input id="nombre" type="text" th:field="*{nombre}" autocomplete="given-name" required
+                           th:attr="aria-invalid=${#fields.hasErrors('nombre')}, aria-describedby=${#fields.hasErrors('nombre')} ? 'nombre-error' : null">
+                    <span id="nombre-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
                 </div>
                 <div class="field">
-                    <label for="apellidos">Apellidos</label>
-                    <input id="apellidos" type="text" th:field="*{apellidos}" autocomplete="family-name" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('apellidos')}"
+                    <label for="apellidos">Apellidos <span class="req" aria-hidden="true">*</span></label>
+                    <input id="apellidos" type="text" th:field="*{apellidos}" autocomplete="family-name" required
+                           th:attr="aria-invalid=${#fields.hasErrors('apellidos')}, aria-describedby=${#fields.hasErrors('apellidos')} ? 'apellidos-error' : null">
+                    <span id="apellidos-error" class="field-error" role="alert" th:if="${#fields.hasErrors('apellidos')}"
                           th:errors="*{apellidos}"></span>
                 </div>
                 <div class="field">
-                    <label for="direccion">Dirección</label>
-                    <input id="direccion" type="text" th:field="*{direccion}" autocomplete="street-address" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('direccion')}"
+                    <label for="direccion">Dirección <span class="req" aria-hidden="true">*</span></label>
+                    <input id="direccion" type="text" th:field="*{direccion}" autocomplete="street-address" required
+                           th:attr="aria-invalid=${#fields.hasErrors('direccion')}, aria-describedby=${#fields.hasErrors('direccion')} ? 'direccion-error' : null">
+                    <span id="direccion-error" class="field-error" role="alert" th:if="${#fields.hasErrors('direccion')}"
                           th:errors="*{direccion}"></span>
                 </div>
             </div>
