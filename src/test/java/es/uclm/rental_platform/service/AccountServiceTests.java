@@ -70,6 +70,6 @@ class AccountServiceTests {
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> accountService.login("existing", "wrong-secret"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("Login o contraseña incorrectos.");
+                .hasMessage("Usuario o contraseña incorrectos.");
     }
 }
