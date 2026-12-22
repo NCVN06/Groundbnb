@@ -64,7 +64,7 @@ class PropertyPricePerNightTest{
                 .param("type", "HOME")
                 .param("instantBooking", "true"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/properties/new?created=true"));
+                .andExpect(redirectedUrl("/properties/confirmation"));
 
         // Assert
         assertThat(propertyRepository.findAll())
@@ -91,7 +91,7 @@ class PropertyPricePerNightTest{
                 .param("type", "HOME")
                 .param("instantBooking", "true"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/properties/new?created=true"));
+                .andExpect(redirectedUrl("/properties/confirmation"));
 
         // Assert
         assertThat(propertyRepository.findAll())

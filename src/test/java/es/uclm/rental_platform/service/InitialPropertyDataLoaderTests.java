@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.ClassPathResource;
 
 import es.uclm.rental_platform.domain.Inquilino;
 import es.uclm.rental_platform.domain.Propietario;
@@ -37,6 +38,17 @@ class InitialPropertyDataLoaderTests {
                 .filter(property -> property.getType() == PropertyType.HOME)
                 .count();
         assertTrue(homes >= 5);
+        var imagePathsByTitle = propertyRepository.findAll().stream()
+                .collect(java.util.stream.Collectors.toMap(
+                        property -> property.getTitle(), property -> property.getImagePaths().get(0)));
+        assertEquals("/img/properties/casa_junto_al_mar.png", imagePathsByTitle.get("Casa junto al mar"));
+        assertEquals("/img/properties/piso_en_el_centro.jpg", imagePathsByTitle.get("Piso en el centro"));
+        assertEquals("/img/properties/cabana_en_la_montana.png", imagePathsByTitle.get("Cabaña en la montaña"));
+        assertEquals("/img/properties/casa_de_campo_con_jardin.jpeg",
+                imagePathsByTitle.get("Casa de campo con jardín"));
+        assertEquals("/img/properties/estudio_junto_al_rio.jpg", imagePathsByTitle.get("Estudio junto al río"));
+        assertTrue(imagePathsByTitle.values().stream()
+                .allMatch(imagePath -> new ClassPathResource("static" + imagePath).exists()));
     }
 
     @Test
