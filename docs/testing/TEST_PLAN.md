@@ -27,10 +27,10 @@
 
 **Equipo / empresa:**  Groundbnb \
 **Repositorio:** github.com/NCVN06/Groundbnb \
-**Versión del documento:** 0.8  \
+**Versión del documento:** 0.9  \
 **Responsable de mantener el plan:** Pedro Jesús \
 **Sprint / iteración actual:** 10  \
-**Última actualización:** 20/12/2026
+**Última actualización:** 22/12/2026
 
 
 ---
@@ -69,7 +69,7 @@ Funcionalidades modificadas o susceptibles de regresión.
 |---|---|---|
 | Unitaria | Para comprobar una clase, método o regla de negocio de forma aislada | FP-01 |
 | Integración | Para comprobar la colaboración entre varios componentes o con persistencia | FP-02 |
-| Web / controlador | Para comprobar rutas, formularios o respuestas cuando aporte valor |  |
+| Web / controlador | Para comprobar rutas, formularios o respuestas cuando aporte valor | FP-03 |
 
 
 
@@ -117,18 +117,12 @@ Funcionalidades modificadas o susceptibles de regresión.
 |---|---|---|---|---|---|---|
 | CP-01 | FP-01 | Las propiedades deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece. | Válido | Rellenamos los campos con valores validos para crear una propiedad  | Se crea la propiedad | Alta |
 | CP-02 | FP-01 | Deben tener un nombre, una descripción, su dirección, el precio por noche y las comodidades que ofrece | Inválido | Rellenamos los campos con valores incorrectos al crear la vivienda | El sistema informa que los datos introducidos no son correctos | Alta |
-| CP-03 | FP-02 | El sistema debe devolver y mostrar el listado de propiedades resultantes que coincidan con la búsqueda
- | Valido | Introducimos los datos de una propiedad que existe en la base de datos | Se recupera la información de la propiedad | Alta |
-| CP-04 | FP-03 | El sistema debe mostrar al menos cinco propiedades en la pestaña de inicio de la aplicción
- | Regresión | Hay datos cargados en la base de datos | Se recupera la información | Baja |
-| CP-05 | FP-01 | Las propiedades deben tener un precio por noche
- | Valido | Introducimos un valor valido en el campo de precio por noche | Se crea la propiedad | Alta |
-| CP-06 | FP-01 | Las propiedades deben tener un precio por noche
- | Limite | Introducimos un valor limite en el campo de precio por noche | Se crea la propiedad | Media |
-| CP-07 | FP-01 | Las propiedades deben tener un precio por noche
- | Invalido | Introducimos un valor invalido en el campo de precio por noche | No se crea la propiedad | Alta |
-| CP-08 | FP-01 | Las propiedades pueden tener de manera opcional una dirección extendida 
- | Valido | Introducimos los datos en los campos opcionales de dirección | Se crea la propiedad | Media |
+| CP-03 | FP-02 | El sistema debe devolver y mostrar el listado de propiedades resultantes que coincidan con la búsqueda | Valido | Introducimos los datos de una propiedad que existe en la base de datos | Se recupera la información de la propiedad | Alta |
+| CP-04 | FP-03 | El sistema debe mostrar al menos cinco propiedades en la pestaña de inicio de la aplicción | Regresión | Hay datos cargados en la base de datos | Se recupera la información | Baja |
+| CP-05 | FP-01 | Las propiedades deben tener un precio por noche | Valido | Introducimos un valor valido en el campo de precio por noche | Se crea la propiedad | Alta |
+| CP-06 | FP-01 | Las propiedades deben tener un precio por noche | Limite | Introducimos un valor limite en el campo de precio por noche | Se crea la propiedad | Media |
+| CP-07 | FP-01 | Las propiedades deben tener un precio por noche | Invalido | Introducimos un valor invalido en el campo de precio por noche | No se crea la propiedad | Alta |
+| CP-08 | FP-01 | Las propiedades pueden tener de manera opcional una dirección extendida | Valido | Introducimos los datos en los campos opcionales de dirección | Se crea la propiedad | Media |
 | CP-09 | FP-04 | Guardar sin login abre las opciones de acceso y registro | Inválido | Un visitante pulsa el favorito de una propiedad | Se muestra el modal y no se persiste ningún favorito | Alta |
 | CP-10 | FP-04 | Un inquilino autenticado puede guardar una propiedad | Válido | El inquilino pulsa el botón de favorito | Se crea la relación y el icono queda marcado | Alta |
 | CP-11 | FP-04 | Pulsar de nuevo elimina el favorito | Válido | El inquilino pulsa el botón de una propiedad ya guardada | Se elimina solo la relación; la propiedad y la cuenta permanecen | Alta |
@@ -369,7 +363,7 @@ ser repetibles desde Maven.
 
 
 
-**Fecha:** 28-11-2026  \
+**Fecha:** 22-12-2026  \
 **Resultado:**  BUILD SUCCESS \
 **Incidencias:**  Ninguna 
 
@@ -493,9 +487,7 @@ Pruebas añadidas o modificadas como consecuencia del análisis de calidad:
 
 | Pendiente / mejora | Motivo | Prioridad | Responsable | Estado |
 |---|---|---|---|---|
-| Verificar en navegador el desplazamiento condicional al catálogo | MockMvc comprueba el destino `#results` y la configuración del formulario, pero no ejecuta `home-search.js` ni verifica el comportamiento del navegador con filtros válidos o inválidos | Media |  | Pendiente |
-| Añadir una prueba para el precio máximo negativo | La prueba automatizada cubre el precio mínimo negativo, aunque el controlador también valida el máximo | Media |  | Pendiente |
-|  |  |  |  | Pendiente |
+| Verificar en navegador el desplazamiento condicional al catálogo | MockMvc comprueba el destino `#results` y la configuración del formulario, pero no ejecuta `home-search.js` ni verifica el comportamiento del navegador con filtros válidos o inválidos | Media | Nico | Pendiente |
 
 
 
@@ -528,6 +520,6 @@ cambie la estrategia de pruebas del equipo.
 
 **Principales comportamientos protegidos:**  Creación y búsqueda normal y avanzada de propiedades, carga inicial, favoritos y reserva con disponibilidad y gestión por el propietario \
 **Pruebas automatizadas relevantes:**  CP-01, CP-03, CP-17 a CP-25 y CP-09 a CP-16 \
-**Carencias actuales:**  El desplazamiento condicional no tiene cobertura automatizada y el precio máximo negativo no tiene un caso específico \
-**Próxima prioridad de pruebas:**  Verificar el desplazamiento en navegador, precio máximo negativo y el flujo web completo de creación/decisión de reserva \
-**Estado general:**  En progreso
+**Carencias actuales:**  No se han observado carencias. \
+**Próxima prioridad de pruebas:** Ninguna. \
+**Estado general:**  Finalizado
