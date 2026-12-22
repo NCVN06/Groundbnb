@@ -1,8 +1,12 @@
 package es.uclm.rental_platform.domain;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -12,6 +16,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 
 /**
@@ -60,6 +65,12 @@ public class Property {
     @JoinColumn(name = "owner_id")
     private Propietario owner;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "property_images", joinColumns = @JoinColumn(name = "property_id"))
+    @Column(name = "image_path", nullable = false)
+    @OrderColumn(name = "image_order")
+    private List<String> imagePaths = new ArrayList<>();
+
     /**
      * Crea una instancia vacía de la entidad para su uso por JPA.
      */
@@ -89,10 +100,17 @@ public class Property {
         this.instantBooking = instantBooking;
     }
 
+    public Property(String title, String description, String address, BigDecimal pricePerNight,
+            String amenities, PropertyType type, boolean instantBooking, List<String> imagePaths) {
+        this(title, description, address, pricePerNight, amenities, type, instantBooking);
+        this.imagePaths.addAll(imagePaths);
+    }
+
     public Property(PropertyDetails details, Propietario owner) {
         this(details.title(), details.description(), details.address(), details.pricePerNight(),
                 details.amenities(), details.type(), details.instantBooking());
         this.owner = owner;
+        this.imagePaths.addAll(details.imagePaths());
     }
 
     /**
@@ -170,5 +188,9 @@ public class Property {
 
     public Propietario getOwner() {
         return owner;
+    }
+
+    public List<String> getImagePaths() {
+        return List.copyOf(imagePaths);
     }
 }

@@ -386,6 +386,9 @@ img, svg { display: block; max-width: 100%; }
 .property-media form { display: contents; }
 .property-card-link:focus-visible { outline: 3px solid var(--gb-green); outline-offset: -3px; }
 .property-detail, .panel { padding: 1.5rem; background: #fff; border: 1px solid var(--gb-border); border-radius: 1rem; box-shadow: var(--shadow-sm); }
+.property-confirmation { max-width: 680px; margin: 3rem auto; text-align: center; }
+.confirmation-icon { width: 64px; height: 64px; margin: 0 auto 1rem; color: var(--gb-green); }
+.confirmation-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
 .reservation-list { display: grid; gap: 1rem; }
 .inline-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .date-selection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
