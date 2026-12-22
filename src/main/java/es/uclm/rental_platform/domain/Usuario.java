@@ -44,6 +44,43 @@ public class Usuario {
     @Transient
     protected PropertyCreationService propertyCreationService;
 
+    public Usuario() {
+    }
+
+    public Usuario(PropertySearchService propertySearchService) {
+        this.propertySearchService = propertySearchService;
+    }
+
+    public Usuario(PropertyCreationService propertyCreationService) {
+        this.propertyCreationService = propertyCreationService;
+    }
+
+    public Usuario(PropertySearchService propertySearchService,
+            PropertyCreationService propertyCreationService) {
+        this.propertySearchService = propertySearchService;
+        this.propertyCreationService = propertyCreationService;
+    }
+
+    public Usuario(PropertySearchService propertySearchService, String login, String pass,
+            String nombre, String apellidos, String direccion) {
+        this.propertySearchService = propertySearchService;
+        this.login = login;
+        this.pass = pass;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.direccion = direccion;
+    }
+
+    public Usuario(PropertyCreationService propertyCreationService, String login, String pass,
+            String nombre, String apellidos, String direccion) {
+        this.propertyCreationService = propertyCreationService;
+        this.login = login;
+        this.pass = pass;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.direccion = direccion;
+    }
+
     /**
      * Devuelve el identificador generado por la base de datos.
      *
@@ -93,45 +130,8 @@ public class Usuario {
         this.direccion = direccion;
     }
 
-    public Usuario() {
-    }
-
-    public Usuario(PropertySearchService propertySearchService) {
-        this.propertySearchService = propertySearchService;
-    }
-
     public void setPropertySearchService(PropertySearchService propertySearchService) {
         this.propertySearchService = propertySearchService;
-    }
-
-    public Usuario(PropertyCreationService propertyCreationService) {
-        this.propertyCreationService = propertyCreationService;
-    }
-
-    public Usuario(PropertySearchService propertySearchService,
-            PropertyCreationService propertyCreationService) {
-        this.propertySearchService = propertySearchService;
-        this.propertyCreationService = propertyCreationService;
-    }
-
-    public Usuario(PropertySearchService propertySearchService, String login, String pass,
-            String nombre, String apellidos, String direccion) {
-        this.propertySearchService = propertySearchService;
-        this.login = login;
-        this.pass = pass;
-        this.nombre = nombre;
-        this.apellidos = apellidos;
-        this.direccion = direccion;
-    }
-
-    public Usuario(PropertyCreationService propertyCreationService, String login, String pass,
-            String nombre, String apellidos, String direccion) {
-        this.propertyCreationService = propertyCreationService;
-        this.login = login;
-        this.pass = pass;
-        this.nombre = nombre;
-        this.apellidos = apellidos;
-        this.direccion = direccion;
     }
 
     /**
