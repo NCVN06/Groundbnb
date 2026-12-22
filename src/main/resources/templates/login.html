@@ -15,6 +15,7 @@
     </div>
 
     <form class="account-form" th:action="@{/login}" th:object="${loginForm}" method="post">
+        <p class="required-note"><span class="req" aria-hidden="true">*</span> Todos los campos son obligatorios.</p>
         <input th:if="${returnPropertyId != null}" type="hidden" name="returnPropertyId"
                th:value="${returnPropertyId}">
         <div th:if="${param.registered}" class="alert alert-success" role="status">
@@ -28,15 +29,19 @@
             <legend>Datos de acceso</legend>
             <div class="field-grid">
                 <div class="field">
-                    <label for="login">Login</label>
-                    <input id="login" type="text" th:field="*{login}" autocomplete="username" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('login')}" th:errors="*{login}"></span>
+                    <label for="login">Nombre de usuario <span class="req" aria-hidden="true">*</span></label>
+                    <input id="login" type="text" th:field="*{login}" autocomplete="username" required
+                           th:attr="aria-invalid=${#fields.hasErrors('login')}, aria-describedby=${#fields.hasErrors('login')} ? 'login-error' : null">
+                    <span id="login-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('login')}" th:errors="*{login}"></span>
                 </div>
                 <div class="field">
-                    <label for="password">Contraseña</label>
+                    <label for="password">Contraseña <span class="req" aria-hidden="true">*</span></label>
                     <input id="password" type="password" th:field="*{password}"
-                           autocomplete="current-password" required>
-                    <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                           autocomplete="current-password" required
+                           th:attr="aria-invalid=${#fields.hasErrors('password')}, aria-describedby=${#fields.hasErrors('password')} ? 'password-error' : null">
+                    <span id="password-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
                 </div>
             </div>
         </fieldset>
