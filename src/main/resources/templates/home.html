@@ -1,43 +1,153 @@
 <!DOCTYPE html>
-<html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <title>Alojamientos disponibles</title>
-    </head>
-    <body>
-        <h1>Plataforma de alquiler de viviendas</h1>
-        <form action="/" method="get">
-            <label for="query">Buscar alojamientos</label>
-            <input id="query" name="query" type="search" th:value="${query}">
-            <button type="submit">Buscar</button>
-        </form>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Alojamientos disponibles')}">
+    <title>Alojamientos disponibles · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('home')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
 
-        <h2>Alojamientos disponibles</h2>
-        <p th:if="${searchSubmitted and !hasQuery}" role="alert">
-            No has introducido una búsqueda.
-        </p>
-        <p th:if="${searchSubmitted and hasQuery and #lists.isEmpty(properties)}" role="alert">
-            No se ha encontrado ninguna propiedad que coincida con la búsqueda.
-        </p>
-        <p th:if="${!searchSubmitted and #lists.isEmpty(properties)}" role="status">
-            Todavía no hay alojamientos publicados.
-        </p>
-        <ul th:unless="${#lists.isEmpty(properties)}">
+<main id="main">
+    <!-- Hero con buscador -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-content">
+            <h1 id="hero-title">Encuentra tu alojamiento ideal</h1>
+            <p class="hero-lead">
+                Viviendas completas y habitaciones en toda España, publicadas por sus propietarios.
+            </p>
+            <form th:if="${canSearchProperties}" th:action="@{/}" method="get" role="search" data-search-form>
+                <label for="query" class="visually-hidden">Buscar alojamientos</label>
+                <div class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="query" name="query" type="search" th:value="${query}"
+                           placeholder="Ciudad, dirección o palabra clave" autocomplete="off">
+                    <button type="submit" class="btn btn-primary btn-lg">Buscar</button>
+                </div>
+                <details class="advanced-filters" th:open="${searchSubmitted}">
+                    <summary>Filtros avanzados</summary>
+                    <div class="filter-grid">
+                        <div class="field">
+                            <label for="minPrice">Precio mínimo por noche (€)</label>
+                            <input id="minPrice" name="minPrice" type="number" min="0" step="0.01" th:value="${minPrice}">
+                        </div>
+                        <div class="field">
+                            <label for="maxPrice">Precio máximo por noche (€)</label>
+                            <input id="maxPrice" name="maxPrice" type="number" min="0" step="0.01"
+                                   th:attr="min=${minPrice != null ? minPrice : 0}" th:value="${maxPrice}">
+                        </div>
+                        <div class="field">
+                            <label for="type">Tipo de inmueble</label>
+                            <select id="type" name="type">
+                                <option value="">Todos</option>
+                                <option th:each="propertyType : ${propertyTypes}" th:value="${propertyType}"
+                                        th:text="${propertyType == T(es.uclm.rental_platform.domain.PropertyType).HOME ? 'Vivienda' : 'Habitación'}"
+                                        th:selected="${type == propertyType}">Vivienda</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="amenities">Comodidad</label>
+                            <input id="amenities" name="amenities" type="search" th:value="${amenities}"
+                                   placeholder="Ej.: Wi-Fi, terraza">
+                        </div>
+                    </div>
+                    <p class="search-hint">La ubicación se busca en el campo principal. Puedes combinar los filtros.</p>
+                    <p th:if="${invalidPriceRange}" class="alert alert-danger filter-error" role="alert">
+                        Los precios deben ser iguales o superiores a 0 y el máximo no puede ser menor que el mínimo.
+                    </p>
+                    <a class="clear-link filter-clear" th:href="@{/}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        Limpiar filtros
+                    </a>
+                </details>
+            </form>
+            <p th:if="${canSearchProperties}" class="search-hint">Prueba con «Madrid», «terraza» o «Calle Mayor».</p>
+            <p th:if="${!canSearchProperties}" class="alert alert-danger" role="alert">
+                Tu tipo de cuenta no tiene acceso a la búsqueda de propiedades.
+            </p>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section th:if="${canViewProperties}" id="results" tabindex="-1" class="section container" aria-labelledby="catalog-title">
+        <div class="section-head">
+            <div>
+                <h2 id="catalog-title">Alojamientos disponibles</h2>
+                <p th:if="${hasQuery}">Resultados para «<strong th:text="${query}">consulta</strong>»</p>
+                <p th:unless="${searchSubmitted}">Descubre todas las propiedades publicadas en GroundBnB.</p>
+            </div>
+            <div class="result-meta" th:unless="${#lists.isEmpty(properties)}">
+                <span class="result-count"
+                      th:text="${#lists.size(properties) == 1 ? '1 alojamiento' : #lists.size(properties) + ' alojamientos'}">5 alojamientos</span>
+                <a th:if="${searchSubmitted}" class="clear-link" th:href="@{/}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    Limpiar filtros
+                </a>
+            </div>
+        </div>
+
+        <!-- Estado: búsqueda vacía -->
+        <div th:if="${searchSubmitted and !hasQuery and !hasAdvancedFilters}" class="empty-state">
+            <span class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v3M11 14h.01"/></svg>
+            </span>
+            <p role="alert">No has introducido una búsqueda.</p>
+            <span class="hint">Escribe una ciudad, una dirección o una palabra clave en el buscador.</span>
+            <div class="empty-actions">
+                <a class="btn btn-primary" th:href="@{/}">Ver todos los alojamientos</a>
+            </div>
+        </div>
+
+        <!-- Estado: búsqueda sin resultados -->
+        <div th:if="${searchSubmitted and #lists.isEmpty(properties)}" class="empty-state">
+            <span class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="m10 13 4 4m0-4-4 4"/></svg>
+            </span>
+            <p role="alert">No se han encontrado alojamientos que coincidan con los criterios seleccionados.</p>
+            <span class="hint">Revisa la ortografía o prueba con términos más generales.</span>
+            <div class="empty-actions">
+                <a class="btn btn-primary" th:href="@{/}">Ver todos</a>
+                <a class="btn btn-secondary" th:href="@{/}">Limpiar filtros</a>
+            </div>
+        </div>
+
+        <!-- Estado: catálogo vacío -->
+        <div th:if="${!searchSubmitted and #lists.isEmpty(properties)}" class="empty-state">
+            <span class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M12 11v6M9 14h6"/></svg>
+            </span>
+            <p role="status">Todavía no hay alojamientos publicados.</p>
+            <div class="empty-actions">
+                <a class="btn btn-primary" th:href="@{/}">Volver a explorar</a>
+            </div>
+        </div>
+
+        <!-- Listado de propiedades -->
+        <ul class="property-grid" th:unless="${#lists.isEmpty(properties)}">
             <li th:each="property : ${properties}">
-                <article>
-                    <h3 th:text="${property.title}"></h3>
-                    <p th:text="${property.description}"></p>
-                    <p>
-                        <span th:text="${property.address}"></span>,
-                        <span th:text="${property.city}"></span>
-                    </p>
-                    <p>
-                        Precio por noche:
-                        <span th:text="${property.pricePerNight}"></span>
-                    </p>
-                </article>
+                <article th:replace="~{fragments/property-card :: card(${property}, ${favoritePropertyIds}, 'home')}"></article>
             </li>
         </ul>
-        <a href="/properties/new">Publicar una propiedad</a>
-    </body>
+
+    </section>
+
+</main>
+
+<dialog id="wishlistLoginDialog" class="wishlist-dialog"
+        th:data-login-url="@{/login}" th:data-register-url="@{/register}"
+        aria-labelledby="wishlist-dialog-title">
+    <button type="button" class="dialog-close" data-dialog-close aria-label="Cerrar">&times;</button>
+    <span class="dialog-heart" aria-hidden="true">&#9825;</span>
+    <h2 id="wishlist-dialog-title">Guarda este alojamiento</h2>
+    <p>Inicia sesi&oacute;n o crea una cuenta de inquilino para a&ntilde;adirlo a tu lista de deseos.</p>
+    <div class="dialog-actions">
+        <a class="btn btn-secondary" data-register-link th:href="@{/register}">Registrarse</a>
+        <a class="btn btn-primary" data-login-link th:href="@{/login}">Iniciar sesi&oacute;n</a>
+    </div>
+</dialog>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/home-search.js}" defer></script>
+<script th:src="@{/js/wishlist.js}" defer></script>
+</body>
 </html>

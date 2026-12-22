@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis reservas')}"><title>Mis reservas</title></head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('reservations')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+<main id="main" class="section container">
+    <h1>Mis reservas</h1>
+    <p>Consulta las solicitudes y reservas realizadas con tu cuenta.</p>
+    <div th:if="${#lists.isEmpty(reservations)}" class="empty-state">
+        <p role="status">Todav&iacute;a no has realizado ninguna reserva.</p>
+        <a class="btn btn-primary" th:href="@{/}">Explorar alojamientos</a>
+    </div>
+    <div class="reservation-list" th:unless="${#lists.isEmpty(reservations)}">
+        <article class="panel" th:each="reservation : ${reservations}">
+            <h2><a th:href="@{/properties/{id}(id=${reservation.property.id})}"
+                   th:text="${reservation.property.title}">Alojamiento</a></h2>
+            <p class="property-location" th:text="${reservation.property.address}">Direcci&oacute;n</p>
+            <p>Fechas: <time th:text="${reservation.checkIn}">Entrada</time> &ndash;
+                <time th:text="${reservation.checkOut}">Salida</time></p>
+            <p>Importe: <strong th:text="${#numbers.formatDecimal(reservation.amount, 1, 'POINT', 2, 'COMMA')} + ' &euro;'">0,00 &euro;</strong></p>
+            <p>Estado:
+                <strong th:text="${reservation.status.name() == 'PENDING' ? 'Pendiente de confirmaci&oacute;n'
+                    : reservation.status.name() == 'CONFIRMED' ? 'Confirmada'
+                    : reservation.status.name() == 'REJECTED' ? 'Rechazada' : 'Cancelada'}">Estado</strong>
+            </p>
+            <p th:if="${reservation.refunded}" role="status">El pago ha sido devuelto.</p>
+        </article>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

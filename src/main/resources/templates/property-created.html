@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Propiedad registrada')}">
+    <title>Propiedad registrada · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('publish')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+
+<main id="main" class="container">
+    <section class="property-confirmation panel" aria-labelledby="confirmation-title">
+        <svg class="confirmation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m7.5 12.5 3 3 6-6.5"/>
+        </svg>
+        <h1 id="confirmation-title" role="status">La propiedad se ha registrado correctamente.</h1>
+        <p>Ya está disponible en el catálogo de GroundBnB.</p>
+        <div class="confirmation-actions">
+            <a class="btn btn-primary" th:href="@{/}">Ver catálogo</a>
+            <a class="btn btn-secondary" th:href="@{/properties/new}">Publicar otra propiedad</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

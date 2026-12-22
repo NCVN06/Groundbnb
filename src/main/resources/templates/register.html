@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Crear cuenta')}">
+    <title>Crear cuenta · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('register')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+
+<main id="main" class="container">
+    <div class="page-head">
+        <h1>Crear cuenta</h1>
+        <p>Regístrate para empezar a usar GroundBnB.</p>
+    </div>
+
+    <form class="account-form" th:action="@{/register}" th:object="${registrationForm}" method="post">
+        <p class="required-note"><span class="req" aria-hidden="true">*</span> Todos los campos son obligatorios.</p>
+        <input th:if="${returnPropertyId != null}" type="hidden" name="returnPropertyId"
+               th:value="${returnPropertyId}">
+        <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
+            <p th:each="error : ${#fields.globalErrors()}" th:text="${error}">No se ha podido crear la cuenta.</p>
+        </div>
+
+        <fieldset class="form-card">
+            <legend>Datos de la cuenta</legend>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="accountType">Tipo de cuenta <span class="req" aria-hidden="true">*</span></label>
+                    <select id="accountType" th:field="*{accountType}" required
+                            th:attr="aria-invalid=${#fields.hasErrors('accountType')}, aria-describedby=${#fields.hasErrors('accountType')} ? 'accountType-error' : null">
+                        <option value="">Selecciona un tipo</option>
+                        <option th:each="type : ${accountTypes}" th:value="${type}"
+                                th:text="${type.name() == 'INQUILINO' ? 'Inquilino' : 'Propietario'}">
+                            Inquilino
+                        </option>
+                    </select>
+                    <span id="accountType-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('accountType')}" th:errors="*{accountType}"></span>
+                </div>
+                <div class="field">
+                    <label for="login">Nombre de usuario <span class="req" aria-hidden="true">*</span></label>
+                    <input id="login" type="text" th:field="*{login}" autocomplete="username" required
+                           th:attr="aria-invalid=${#fields.hasErrors('login')}, aria-describedby=${#fields.hasErrors('login')} ? 'login-error' : null">
+                    <span id="login-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('login')}" th:errors="*{login}"></span>
+                </div>
+                <div class="field">
+                    <label for="password">Contraseña <span class="req" aria-hidden="true">*</span></label>
+                    <input id="password" type="password" th:field="*{password}"
+                           autocomplete="new-password" required
+                           th:attr="aria-invalid=${#fields.hasErrors('password')}, aria-describedby=${#fields.hasErrors('password')} ? 'password-error' : null">
+                    <span id="password-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                </div>
+                <div class="field">
+                    <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+                    <input id="nombre" type="text" th:field="*{nombre}" autocomplete="given-name" required
+                           th:attr="aria-invalid=${#fields.hasErrors('nombre')}, aria-describedby=${#fields.hasErrors('nombre')} ? 'nombre-error' : null">
+                    <span id="nombre-error" class="field-error" role="alert"
+                          th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                </div>
+                <div class="field">
+                    <label for="apellidos">Apellidos <span class="req" aria-hidden="true">*</span></label>
+                    <input id="apellidos" type="text" th:field="*{apellidos}" autocomplete="family-name" required
+                           th:attr="aria-invalid=${#fields.hasErrors('apellidos')}, aria-describedby=${#fields.hasErrors('apellidos')} ? 'apellidos-error' : null">
+                    <span id="apellidos-error" class="field-error" role="alert" th:if="${#fields.hasErrors('apellidos')}"
+                          th:errors="*{apellidos}"></span>
+                </div>
+                <div class="field">
+                    <label for="direccion">Dirección <span class="req" aria-hidden="true">*</span></label>
+                    <input id="direccion" type="text" th:field="*{direccion}" autocomplete="street-address" required
+                           th:attr="aria-invalid=${#fields.hasErrors('direccion')}, aria-describedby=${#fields.hasErrors('direccion')} ? 'direccion-error' : null">
+                    <span id="direccion-error" class="field-error" role="alert" th:if="${#fields.hasErrors('direccion')}"
+                          th:errors="*{direccion}"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <a class="btn btn-secondary"
+               th:href="${returnPropertyId == null} ? @{/login} : @{/login(returnPropertyId=${returnPropertyId})}">Ya tengo una cuenta</a>
+            <button type="submit" class="btn btn-primary">Registrarme</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
