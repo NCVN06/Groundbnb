@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article th:fragment="card(property, favoritePropertyIds, origin)" class="property-card"
+         th:id="'property-' + ${property.id}">
+    <div class="property-media" th:classappend="${property.type?.name() == 'ROOM'} ? 'is-room'">
+        <img class="property-image" th:if="${!#lists.isEmpty(property.imagePaths)}"
+             th:src="${property.imagePaths[0]}" th:alt="'Imagen de ' + ${property.title}">
+        <form th:if="${session.authenticatedUser instanceof T(es.uclm.rental_platform.domain.Inquilino)}"
+              th:action="@{/wishlist/{propertyId}/toggle(propertyId=${property.id})}" method="post">
+            <input type="hidden" name="origin" th:value="${origin}">
+            <button type="submit" class="wishlist-button"
+                    th:classappend="${favoritePropertyIds.contains(property.id)} ? ' is-favorite'"
+                    th:attr="aria-pressed=${favoritePropertyIds.contains(property.id)}"
+                    th:aria-label="${favoritePropertyIds.contains(property.id)
+                        ? 'Quitar ' + property.title + ' de la lista de deseos'
+                        : 'Guardar ' + property.title + ' en la lista de deseos'}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+            </button>
+        </form>
+        <button th:if="${session.authenticatedUser == null}" type="button"
+                class="wishlist-button wishlist-login-trigger"
+                th:attr="data-property-id=${property.id}"
+                th:aria-label="'Inicia sesi&oacute;n para guardar ' + ${property.title} + ' en la lista de deseos'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+        </button>
+        <div class="property-badges">
+            <span class="badge" th:text="${property.type?.name() == 'ROOM'} ? 'Habitaci&oacute;n' : 'Vivienda completa'">Vivienda completa</span>
+            <span class="badge badge-gold" th:if="${property.instantBooking}">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+                Reserva inmediata
+            </span>
+        </div>
+        <svg th:if="${#lists.isEmpty(property.imagePaths) and property.type?.name() == 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>
+        <svg th:if="${#lists.isEmpty(property.imagePaths) and property.type?.name() != 'ROOM'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+    </div>
+    <div class="property-body">
+        <h3 th:text="${property.title}">T&iacute;tulo</h3>
+        <p class="property-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span th:text="${property.address}">Direcci&oacute;n</span>
+        </p>
+        <p class="property-description" th:text="${property.description}">Descripci&oacute;n</p>
+        <ul class="chips" aria-label="Comodidades" th:if="${!#strings.isEmpty(property.amenities)}">
+            <li class="chip" th:each="amenity : ${#strings.arraySplit(property.amenities, ',')}"
+                th:text="${#strings.trim(amenity)}">Wi-Fi</li>
+        </ul>
+        <p class="property-price">
+            <strong th:text="${#numbers.formatDecimal(property.pricePerNight, 1, 'POINT', 2, 'COMMA')} + ' &euro;'">95,00 &euro;</strong>
+            <span>/ noche</span>
+        </p>
+    </div>
+    <a class="property-card-link" th:href="@{/properties/{id}(id=${property.id})}"
+       th:aria-label="'Ver detalles de ' + ${property.title}"></a>
+</article>
+</body>
+</html>

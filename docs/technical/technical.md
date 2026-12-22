@@ -33,6 +33,7 @@ Al iniciar la aplicación se cargan cinco propiedades de ejemplo si la base de d
 - spring-boot-starter-thymeleaf-test → soporte para pruebas de Thymeleaf.
 - spring-boot-starter-data-jpa -> infraestructura necesaria para trabajar con entidades.
 - h2 -> motor de base de datos embebido.
+- spring-security-crypto -> utilidades criptográficas de Spring Security; se usa BCrypt para codificar las contraseñas de las cuentas.
 - spring-boot-h2console -> consola web de H2.
 - spring-boot-starter-validation -> Soporte para la validación de datos basada en especificaciones de Java Bean Validation (Jakarta Validation).
 
@@ -40,3 +41,5 @@ Al iniciar la aplicación se cargan cinco propiedades de ejemplo si la base de d
 **Plugins**
 
 - spring-boot-maven-plugin -> permite utilizar las funcionalidades que ofrece maven (clean/test/package/verify/spring-boot:run ...) y añadir al JAR las dependencias del proyecto.
+- jacoco-maven-plugin -> analiza la cobertura en las pruebas del proyecto. Genera un archivo HTML con los resultados .
+- sonar-maven-plugin -> ejecuta el análisis del proyecto en SonarQube mediante Maven (por ejemplo, con `sonar:sonar`).

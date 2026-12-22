@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pago completado')}"><title>Pago completado</title></head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('reservations')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+<main id="main" class="section container payment-result">
+    <div class="payment-success-mark" aria-hidden="true">&#10003;</div>
+    <h1>Todo ha ido bien con el pago</h1>
+    <p>Tu reserva se ha registrado correctamente.</p>
+    <div class="inline-actions">
+        <a class="btn btn-primary" th:href="@{/}">Volver a la p&aacute;gina de inicio</a>
+        <a class="btn btn-secondary" th:href="@{/reservations}">Ir a mis reservas</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gestión de reservas')}"><title>Gestión de reservas</title></head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('reservations')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+<main id="main" class="section container">
+    <h1>Gestión de reservas</h1>
+    <p>Solicitudes pendientes y reservas confirmadas de tus propiedades.</p>
+    <p th:if="${#lists.isEmpty(reservations)}" role="status">Todavía no tienes reservas.</p>
+    <div class="reservation-list" th:unless="${#lists.isEmpty(reservations)}">
+        <article class="panel" th:each="reservation : ${reservations}">
+            <h2 th:text="${reservation.property.title}">Propiedad</h2>
+            <p>Inquilino: <span th:text="${reservation.tenant.nombre + ' ' + reservation.tenant.apellidos}">Nombre</span></p>
+            <p>Fechas: <time th:text="${reservation.checkIn}">Entrada</time> – <time th:text="${reservation.checkOut}">Salida</time></p>
+            <p>Importe pagado: <strong th:text="${reservation.amount} + ' €'">0 €</strong>
+                (<span th:text="${reservation.paymentMethod == 'CARD' ? 'Tarjeta'
+                    : reservation.paymentMethod == 'PAYPAL' ? 'PayPal' : 'Transferencia bancaria'}">Método</span>)</p>
+            <p>Estado: <strong th:text="${reservation.status.name() == 'PENDING' ? 'Pendiente de confirmación'
+                : reservation.status.name() == 'CONFIRMED' ? 'Confirmada'
+                : reservation.status.name() == 'REJECTED' ? 'Rechazada' : 'Cancelada'}">Estado</strong></p>
+            <p th:if="${reservation.refunded}" role="status">Devolución simulada registrada.</p>
+            <div class="inline-actions" th:if="${reservation.status.name() == 'PENDING'}">
+                <form th:action="@{/reservations/{id}/decision(id=${reservation.id})}" method="post">
+                    <input type="hidden" name="accept" value="true">
+                    <button class="btn btn-primary" type="submit">Aceptar solicitud</button>
+                </form>
+                <form th:action="@{/reservations/{id}/decision(id=${reservation.id})}" method="post">
+                    <input type="hidden" name="accept" value="false">
+                    <button class="btn btn-secondary" type="submit">Rechazar y devolver pago</button>
+                </form>
+            </div>
+            <form th:if="${reservation.status.name() == 'CONFIRMED'}"
+                  th:action="@{/reservations/{id}/cancel(id=${reservation.id})}" method="post">
+                <button class="btn btn-secondary" type="submit">Cancelar reserva y devolver pago</button>
+            </form>
+        </article>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

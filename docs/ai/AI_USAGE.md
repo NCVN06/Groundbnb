@@ -56,3 +56,25 @@ No hagas cambios hasta aprobar el plan.
 Contexto: Java + Spring Boot + Maven,
 capas domain/repository/service/web.
 
+### Implementacion de front end hasta 
+
+Quiero modernizar el frontend de este proyecto (Groundbnb, plataforma de alquiler en Spring Boot).
+
+Detecta problemas actuales: estilos duplicados o en línea, falta de diseño responsive, incoherencias visuales, accesibilidad, formularios poco claros, mensajes de error mal mostrados.
+Propón un plan con:
+   - Un sistema de diseño sencillo: paleta de colores, tipografía, espaciados, bordes y sombras definidos como variables CSS en un único archivo.
+   - Los componentes base a crear: botones, tarjetas de alojamiento, formularios, alertas, navegación, paginación, estados vacíos.
+   - El orden de las vistas a rediseñar, empezando por las más visibles (inicio/listado de alojamientos, detalle, formulario de publicar propiedad, login/registro).
+   - Si hace falta añadir alguna librería, justifícala y espera mi aprobación.
+Espera a que apruebe el plan antes de continuar.
+
+
+- Primero crea el sistema de diseño y los fragmentos comunes (layout, cabecera, pie). Después rediseña vista por vista, y al terminar cada una muéstrame un resumen de los cambios.
+- Diseño mobile-first y responsive (móvil, tablet y escritorio).
+- Accesibilidad: HTML semántico, contraste suficiente, foco visible, labels en todos los campos, textos alternativos en imágenes, navegable con teclado.
+- Formularios: errores de validación junto a cada campo usando los mensajes que ya existen en el backend, estados de carga y mensajes de éxito claros.
+- Las imágenes de alojamientos deben verse bien en cualquier tamaño (proporción fija, sin deformarse).
+- Añade estados vacíos ("No hay alojamientos que coincidan con tu búsqueda") y páginas de error coherentes con el diseño.
+- No cambies controladores, servicios, entidades, rutas, nombres de atributos del modelo ni la lógica de negocio: solo la capa de presentación (plantillas, CSS, JS de interfaz).
+- No elimines funcionalidades existentes. Si algo parece no usarse, pregúntame.
+- No hagas commits; yo reviso y confirmo los cambios.

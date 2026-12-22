@@ -1,14 +1,22 @@
 package es.uclm.rental_platform.domain;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 
 /**
@@ -32,13 +40,9 @@ public class Property {
     @Column(nullable = false)
     private String description;
 
-    /** Dirección de la propiedad. */
+    /** Dirección postal completa de la propiedad, incluida la ciudad. */
     @Column(nullable = false)
     private String address;
-
-    /** Ciudad donde se encuentra la propiedad. */
-    @Column(nullable = false)
-    private String city;
 
     /** Precio cobrado por una noche. */
     @Column(nullable = false, precision = 19, scale = 2)
@@ -57,6 +61,16 @@ public class Property {
     @Column(nullable = false)
     private boolean instantBooking;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    private Propietario owner;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "property_images", joinColumns = @JoinColumn(name = "property_id"))
+    @Column(name = "image_path", nullable = false)
+    @OrderColumn(name = "image_order")
+    private List<String> imagePaths = new ArrayList<>();
+
     /**
      * Crea una instancia vacía de la entidad para su uso por JPA.
      */
@@ -68,24 +82,33 @@ public class Property {
      *
      * @param title título visible de la propiedad
      * @param description texto descriptivo de la propiedad
-     * @param address dirección de la propiedad
-     * @param city ciudad donde se encuentra la propiedad
+     * @param address dirección postal completa de la propiedad, incluida la ciudad
      * @param pricePerNight precio cobrado por una noche
      * @param amenities descripción de las comodidades de la propiedad
      * @param type tipo de la propiedad
      * @param instantBooking indica si los huéspedes pueden reservar la propiedad
      *        de forma inmediata
      */
-    public Property(String title, String description, String address, String city, BigDecimal pricePerNight,
+    public Property(String title, String description, String address, BigDecimal pricePerNight,
             String amenities, PropertyType type, boolean instantBooking) {
         this.title = title;
         this.description = description;
         this.address = address;
-        this.city = city;
         this.pricePerNight = pricePerNight;
         this.amenities = amenities;
         this.type = type;
         this.instantBooking = instantBooking;
+    }
+
+    public Property(PropertyDetails details) {
+        this(details.title(), details.description(), details.address(), details.pricePerNight(),
+                details.amenities(), details.type(), details.instantBooking());
+        this.imagePaths.addAll(details.imagePaths());
+    }
+
+    public Property(PropertyDetails details, Propietario owner) {
+        this(details);
+        this.owner = owner;
     }
 
     /**
@@ -125,15 +148,6 @@ public class Property {
     }
 
     /**
-     * Devuelve la ciudad donde se encuentra la propiedad.
-     *
-     * @return la ciudad
-     */
-    public String getCity() {
-        return city;
-    }
-
-    /**
      * Devuelve el precio cobrado por una noche.
      *
      * @return el precio por noche
@@ -168,5 +182,13 @@ public class Property {
      */
     public boolean isInstantBooking() {
         return instantBooking;
+    }
+
+    public Propietario getOwner() {
+        return owner;
+    }
+
+    public List<String> getImagePaths() {
+        return List.copyOf(imagePaths);
     }
 }

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Lista de deseos')}">
+    <title>Lista de deseos &middot; GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('wishlist')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+
+<main id="main" class="section container">
+    <div class="section-head">
+        <div>
+            <h1>Lista de deseos</h1>
+            <p>Consulta los alojamientos que has guardado.</p>
+        </div>
+        <a class="btn btn-secondary" th:href="@{/}">Explorar alojamientos</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(properties)}" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">&#9825;</span>
+        <p role="status">Todav&iacute;a no has guardado ning&uacute;n alojamiento.</p>
+        <span class="hint">Pulsa el coraz&oacute;n de una propiedad para a&ntilde;adirla a esta lista.</span>
+        <div class="empty-actions">
+            <a class="btn btn-primary" th:href="@{/}">Explorar alojamientos</a>
+        </div>
+    </div>
+
+    <ul class="property-grid" th:unless="${#lists.isEmpty(properties)}">
+        <li th:each="property : ${properties}">
+            <article th:replace="~{fragments/property-card :: card(${property}, ${favoritePropertyIds}, 'wishlist')}"></article>
+        </li>
+    </ul>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

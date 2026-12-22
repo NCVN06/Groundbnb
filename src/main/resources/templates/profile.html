@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi perfil')}">
+    <title>Mi perfil · GroundBnB</title>
+</head>
+<body>
+<a th:replace="~{fragments/layout :: skipLink}"></a>
+<header th:replace="~{fragments/layout :: header('profile')}"></header>
+<div th:replace="~{fragments/layout :: brandBand}"></div>
+
+<main id="main" class="container">
+    <div class="page-head">
+        <h1>Mi perfil</h1>
+        <p>Consulta tus datos personales.</p>
+    </div>
+
+    <section class="account-form">
+        <div th:if="${updated}" class="alert alert-success" role="status">
+            El perfil se ha actualizado correctamente.
+        </div>
+        <div class="form-card">
+            <h2>Datos personales</h2>
+            <p class="form-card-intro">
+                Nombre de usuario: <strong th:text="${session.authenticatedUser.login}">usuario</strong>
+            </p>
+            <div class="field-grid">
+                <div class="field">
+                    <span>Nombre</span>
+                    <strong th:text="${session.authenticatedUser.nombre}">Nombre</strong>
+                </div>
+                <div class="field">
+                    <span>Apellidos</span>
+                    <strong th:text="${session.authenticatedUser.apellidos}">Apellidos</strong>
+                </div>
+                <div class="field">
+                    <span>Dirección</span>
+                    <strong th:text="${session.authenticatedUser.direccion}">Dirección</strong>
+                </div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-secondary" th:href="@{/}">Cancelar</a>
+            <a class="btn btn-primary" th:href="@{/profile/edit}">Editar perfil</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
