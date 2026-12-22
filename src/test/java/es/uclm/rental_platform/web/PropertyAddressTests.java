@@ -101,7 +101,7 @@ class PropertyAddressTests {
                 .param("type", "HOME")
                 .param("instantBooking", "true"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/properties/new?created=true"));
+                .andExpect(redirectedUrl("/properties/confirmation"));
 
         assertThat(propertyRepository.count()).isEqualTo(1);
         var property = propertyRepository.findAll().get(0);
