@@ -86,7 +86,7 @@ public class PropertyController {
     public String createProperty(@Valid @ModelAttribute("propertyForm") PropertyForm propertyForm,
             BindingResult bindingResult, RedirectAttributes redirectAttributes,
             @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
-        Propietario propietario = requireOwner(authenticatedUser);
+        requireOwner(authenticatedUser);
         if (bindingResult.hasErrors()) {
             return "property-form";
         }
@@ -110,7 +110,7 @@ public class PropertyController {
                 .imagePaths(imagePaths)
                 .build();
         try {
-            propietario.crearPropiedad(details);
+            requireOwner(authenticatedUser).crearPropiedad(details);
         } catch (IllegalArgumentException exception) {
             imageStorage.delete(imagePaths);
             bindingResult.reject("property.creation", exception.getMessage());
