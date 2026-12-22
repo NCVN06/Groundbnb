@@ -26,6 +26,8 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
 
     List<Property> findByOwner_Id(Long ownerId);
 
+    boolean existsByAddressIgnoreCase(String address);
+
     /**
      * Busca propiedades cuyo título, descripción, dirección o ciudad contenga el
      * texto indicado, sin distinguir entre mayúsculas y minúsculas.

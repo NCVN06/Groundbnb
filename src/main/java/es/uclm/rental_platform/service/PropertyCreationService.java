@@ -38,6 +38,10 @@ public class PropertyCreationService extends AbstractPropertyService {
         if (owner == null || owner.getId() == null) {
             throw new IllegalArgumentException("La propiedad debe tener un propietario registrado.");
         }
+        if (propertyRepository.existsByAddressIgnoreCase(details.address())) {
+            throw new IllegalArgumentException(
+                    "Ya existe un alojamiento en esa dirección. Cambia la dirección para registrar otro.");
+        }
         Property property = new Property(details, owner);
         return propertyRepository.save(property);
     }
