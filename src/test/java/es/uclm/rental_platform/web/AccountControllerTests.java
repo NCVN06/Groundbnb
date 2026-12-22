@@ -143,6 +143,8 @@ class AccountControllerTests {
                 .param("login", "missing")
                 .param("password", "wrong"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("login"));
+                .andExpect(view().name("login"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString(
+                        "Usuario o contraseña incorrectos")));
     }
 }
