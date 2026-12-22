@@ -100,17 +100,15 @@ public class Property {
         this.instantBooking = instantBooking;
     }
 
-    public Property(String title, String description, String address, BigDecimal pricePerNight,
-            String amenities, PropertyType type, boolean instantBooking, List<String> imagePaths) {
-        this(title, description, address, pricePerNight, amenities, type, instantBooking);
-        this.imagePaths.addAll(imagePaths);
+    public Property(PropertyDetails details) {
+        this(details.title(), details.description(), details.address(), details.pricePerNight(),
+                details.amenities(), details.type(), details.instantBooking());
+        this.imagePaths.addAll(details.imagePaths());
     }
 
     public Property(PropertyDetails details, Propietario owner) {
-        this(details.title(), details.description(), details.address(), details.pricePerNight(),
-                details.amenities(), details.type(), details.instantBooking());
+        this(details);
         this.owner = owner;
-        this.imagePaths.addAll(details.imagePaths());
     }
 
     /**
