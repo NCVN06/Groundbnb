@@ -33,10 +33,12 @@ public class ReservationController {
     }
 
     @GetMapping("/properties/{propertyId}")
-    public String propertyDetails(@PathVariable Long propertyId, Model model) {
+    public String propertyDetails(@PathVariable Long propertyId, Model model,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
         Property property = propertyListingService.findProperty(propertyId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         model.addAttribute("property", property);
+        model.addAttribute("ownerView", authenticatedUser instanceof Propietario);
         model.addAttribute("minimumBookingDate", LocalDate.now().plusDays(1));
         return "property-details";
     }

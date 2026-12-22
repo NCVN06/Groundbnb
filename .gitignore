@@ -25,3 +25,6 @@ replay_pid*
 
 # Maven
 target/
+
+# Uploaded property images
+/uploads/
