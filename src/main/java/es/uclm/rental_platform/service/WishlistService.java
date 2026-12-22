@@ -37,16 +37,16 @@ public class WishlistService {
      */
     @Transactional
     public boolean toggle(Long userId, Long propertyId) {
-        Inquilino inquilino = requireTenant(userId);
-        Property property = propertyRepository.findById(propertyId)
-                .orElseThrow(() -> new IllegalArgumentException("No se ha encontrado la propiedad."));
-
         var existingItem = wishlistItemRepository.findByInquilino_IdAndProperty_Id(userId, propertyId);
         if (existingItem.isPresent()) {
+            requireTenant(userId);
             wishlistItemRepository.delete(existingItem.get());
             return false;
         }
 
+        Inquilino inquilino = requireTenant(userId);
+        Property property = propertyRepository.findById(propertyId)
+                .orElseThrow(() -> new IllegalArgumentException("No se ha encontrado la propiedad."));
         wishlistItemRepository.save(new WishlistItem(inquilino, property));
         return true;
     }
