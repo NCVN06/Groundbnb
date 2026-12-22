@@ -2,6 +2,7 @@ package es.uclm.rental_platform.domain;
 
 import java.math.BigDecimal;
 import java.util.Objects;
+import java.util.List;
 
 /**
  * Datos inmutables de una propiedad, agrupados para su creación.
@@ -22,6 +23,7 @@ public final class PropertyDetails {
     private final String amenities;
     private final PropertyType type;
     private final boolean instantBooking;
+    private final List<String> imagePaths;
 
     private PropertyDetails(Builder builder) {
         this.title = builder.title;
@@ -31,6 +33,7 @@ public final class PropertyDetails {
         this.amenities = builder.amenities;
         this.type = Objects.requireNonNull(builder.type, "type must not be null");
         this.instantBooking = builder.instantBooking;
+        this.imagePaths = List.copyOf(builder.imagePaths);
     }
 
     public String title() {
@@ -61,6 +64,10 @@ public final class PropertyDetails {
         return instantBooking;
     }
 
+    public List<String> imagePaths() {
+        return imagePaths;
+    }
+
     /** Crea un builder para construir el comando de forma legible. */
     public static Builder builder() {
         return new Builder();
@@ -75,6 +82,7 @@ public final class PropertyDetails {
         private String amenities;
         private PropertyType type;
         private boolean instantBooking;
+        private List<String> imagePaths = List.of();
 
         private Builder() {
         }
@@ -111,6 +119,11 @@ public final class PropertyDetails {
 
         public Builder instantBooking(boolean instantBooking) {
             this.instantBooking = instantBooking;
+            return this;
+        }
+
+        public Builder imagePaths(List<String> imagePaths) {
+            this.imagePaths = List.copyOf(imagePaths);
             return this;
         }
 

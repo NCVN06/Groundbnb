@@ -9,7 +9,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -19,6 +18,7 @@ import es.uclm.rental_platform.domain.Property;
 import es.uclm.rental_platform.domain.PropertyDetails;
 import es.uclm.rental_platform.domain.Usuario;
 import es.uclm.rental_platform.service.PropertyListingService;
+import es.uclm.rental_platform.service.PropertyImageStorageService;
 import jakarta.validation.Valid;
 
 /**
@@ -28,9 +28,12 @@ import jakarta.validation.Valid;
 public class PropertyController {
 
     private final PropertyListingService propertyListingService;
+    private final PropertyImageStorageService imageStorage;
 
-    public PropertyController(PropertyListingService propertyListingService) {
+    public PropertyController(PropertyListingService propertyListingService,
+            PropertyImageStorageService imageStorage) {
         this.propertyListingService = propertyListingService;
+        this.imageStorage = imageStorage;
     }
 
     @GetMapping("/properties/mine")
@@ -45,17 +48,25 @@ public class PropertyController {
     /**
      * Muestra el formulario para registrar una propiedad.
      *
-     * @param created indica si el registro anterior se completó correctamente
-     * @param model modelo que se completa con el formulario y el estado del registro
+     * @param model modelo que se completa con el formulario
      * @return nombre lógico de la vista de registro de propiedades
      */
     @GetMapping("/properties/new")
-    public String newProperty(@RequestParam(defaultValue = "false") boolean created, Model model,
+    public String newProperty(Model model,
             @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
         requireOwner(authenticatedUser);
         model.addAttribute("propertyForm", new PropertyForm());
-        model.addAttribute("created", created);
         return "property-form";
+    }
+
+    @GetMapping("/properties/confirmation")
+    public String propertyConfirmation(Model model,
+            @SessionAttribute(name = "authenticatedUser", required = false) Usuario authenticatedUser) {
+        requireOwner(authenticatedUser);
+        if (!model.containsAttribute("propertyCreated")) {
+            return "redirect:/properties/new";
+        }
+        return "property-created";
     }
 
     /**
@@ -66,8 +77,8 @@ public class PropertyController {
      *        {@code propertyForm}
      * @param redirectAttributes atributos que se incluirán en la solicitud de
      *        redirección
-     * @return la vista del formulario si falla la validación, o una redirección al
-     *         formulario tras completar el registro
+     * @return la vista del formulario si falla la validación, o una redirección a
+     *         la confirmación tras completar el registro
      * @throws org.springframework.dao.DataAccessException si no se puede persistir
      *         la propiedad
      */
@@ -80,6 +91,14 @@ public class PropertyController {
             return "property-form";
         }
 
+        List<String> imagePaths;
+        try {
+            imagePaths = imageStorage.store(propertyForm.getImages());
+        } catch (IllegalArgumentException exception) {
+            bindingResult.rejectValue("images", "property.images", exception.getMessage());
+            return "property-form";
+        }
+
         PropertyDetails details = PropertyDetails.builder()
                 .title(propertyForm.getTitle())
                 .description(propertyForm.getDescription())
@@ -88,11 +107,21 @@ public class PropertyController {
                 .amenities(propertyForm.getAmenities())
                 .type(propertyForm.getType())
                 .instantBooking(propertyForm.getInstantBooking())
+                .imagePaths(imagePaths)
                 .build();
-        propietario.crearPropiedad(details);
+        try {
+            propietario.crearPropiedad(details);
+        } catch (IllegalArgumentException exception) {
+            imageStorage.delete(imagePaths);
+            bindingResult.reject("property.creation", exception.getMessage());
+            return "property-form";
+        } catch (RuntimeException exception) {
+            imageStorage.delete(imagePaths);
+            throw exception;
+        }
 
-        redirectAttributes.addAttribute("created", true);
-        return "redirect:/properties/new";
+        redirectAttributes.addFlashAttribute("propertyCreated", true);
+        return "redirect:/properties/confirmation";
     }
 
     private Propietario requireOwner(Usuario usuario) {

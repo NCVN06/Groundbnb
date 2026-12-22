@@ -2,6 +2,9 @@ package es.uclm.rental_platform.web;
 
 import java.math.BigDecimal;
 import java.util.StringJoiner;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.web.multipart.MultipartFile;
 
 import es.uclm.rental_platform.domain.PropertyType;
 import jakarta.validation.constraints.DecimalMin;
@@ -95,6 +98,9 @@ public class PropertyForm {
     /** Indica si los huéspedes pueden reservar la propiedad de forma inmediata. */
     @NotNull
     private Boolean instantBooking;
+
+    /** Imágenes opcionales subidas para la propiedad. */
+    private List<MultipartFile> images = new ArrayList<>();
 
     /**
      * Devuelve el título visible de la propiedad.
@@ -320,5 +326,13 @@ public class PropertyForm {
      */
     public void setInstantBooking(Boolean instantBooking) {
         this.instantBooking = instantBooking;
+    }
+
+    public List<MultipartFile> getImages() {
+        return images;
+    }
+
+    public void setImages(List<MultipartFile> images) {
+        this.images = images == null ? new ArrayList<>() : images;
     }
 }
