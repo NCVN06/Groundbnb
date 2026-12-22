@@ -20,6 +20,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.multipart.MultipartFile;
 
 import es.uclm.rental_platform.domain.Inquilino;
 import es.uclm.rental_platform.domain.Propietario;
@@ -29,6 +30,7 @@ import es.uclm.rental_platform.repository.UsuarioRepository;
 import es.uclm.rental_platform.service.AccountService;
 import es.uclm.rental_platform.service.AccountType;
 import es.uclm.rental_platform.service.PropertyImageStorageService;
+import java.util.ArrayList;
 import java.util.Base64;
 
 @SpringBootTest
@@ -54,6 +56,22 @@ class PropertyRegistrationTests {
     void clearProperties() {
         propertyRepository.deleteAll();
         usuarioRepository.deleteAll();
+    }
+
+    @Test
+    void propertyFormDefensivelyCopiesImagesList() {
+        var image = new MockMultipartFile("images", "image.png", "image/png", new byte[] { 1 });
+        var submittedImages = new ArrayList<MultipartFile>();
+        submittedImages.add(image);
+        PropertyForm propertyForm = new PropertyForm();
+
+        propertyForm.setImages(submittedImages);
+        submittedImages.clear();
+
+        assertThat(propertyForm.getImages()).containsExactly(image);
+        var returnedImages = propertyForm.getImages();
+        returnedImages.clear();
+        assertThat(propertyForm.getImages()).containsExactly(image);
     }
 
     @Test
