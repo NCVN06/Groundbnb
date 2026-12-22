@@ -74,10 +74,11 @@ class PropertyPricePerNightTest{
                 });
 
     }
-
+    @Test
     void shouldAcceptPricePerNightWhenDataIsLimitValue() throws Exception {
     String precio = "0.01";
     mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", "Casa rural")
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
@@ -101,10 +102,11 @@ class PropertyPricePerNightTest{
                 });
 
     }
-
+    @Test
      void shouldRejectPricePerNightWhenDataIsInvalid() throws Exception {
         String precio = "0.00";
     mockMvc.perform(post("/properties")
+                .session(ownerSession())
                 .param("title", "Casa rural")
                 .param("description", "Casa junto al parque")
                 .param("streetType", "Calle")
