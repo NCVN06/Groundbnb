@@ -40,9 +40,6 @@ public class ReservationService {
     @Transactional
     public Reservation request(Long tenantId, Long propertyId, LocalDate checkIn,
             LocalDate checkOut, String paymentMethod) {
-        Inquilino tenant = requireTenant(tenantId);
-        Property property = propertyRepository.findByIdForReservation(propertyId)
-                .orElseThrow(() -> new IllegalArgumentException("No se ha encontrado la propiedad."));
         if (checkIn == null || !checkIn.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de entrada debe ser posterior a hoy.");
         }
@@ -55,6 +52,8 @@ public class ReservationService {
         if (reservationRepository.existsOverlapping(propertyId, checkIn, checkOut, BLOCKING_STATUSES)) {
             throw new IllegalArgumentException("La propiedad ya está reservada en esas fechas.");
         }
+        Property property = propertyRepository.findByIdForReservation(propertyId)
+                .orElseThrow(() -> new IllegalArgumentException("No se ha encontrado la propiedad."));
         BigDecimal amount = property.getPricePerNight()
                 .multiply(BigDecimal.valueOf(ChronoUnit.DAYS.between(checkIn, checkOut)));
         ReservationStatus status;
@@ -63,6 +62,7 @@ public class ReservationService {
         } else {
             status = ReservationStatus.PENDING;
         }
+        Inquilino tenant = requireTenant(tenantId);
         return reservationRepository.save(new Reservation(property, tenant, checkIn,
                 checkOut, amount, paymentMethod, status));
     }
