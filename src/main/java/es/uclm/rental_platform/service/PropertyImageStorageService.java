@@ -34,12 +34,12 @@ public class PropertyImageStorageService {
                 if (image == null || image.isEmpty()) {
                     continue;
                 }
-                String extension = supportedExtension(image.getContentType());
                 byte[] content = image.getBytes();
                 BufferedImage decoded = ImageIO.read(new ByteArrayInputStream(content));
                 if (decoded == null) {
                     throw new IllegalArgumentException("Cada archivo debe ser una imagen PNG o JPEG válida.");
                 }
+                String extension = supportedExtension(image.getContentType());
                 String fileName = UUID.randomUUID() + extension;
                 Files.write(uploadDirectory.resolve(fileName), content);
                 storedPaths.add("/uploads/" + fileName);
